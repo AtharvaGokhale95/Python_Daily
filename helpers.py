@@ -30,9 +30,9 @@ class Approach:
         self.style = style    # approach name only, e.g. "brute_force" or "hash_map"
         self._func = func
 
-    def __call__(self, *args):
+    def __call__(self, *args, **kwargs):
         try:
-            return self._func(*args)
+            return self._func(*args, **kwargs)
         except NotImplementedError:
             pytest.skip(f"{self.name} is not written yet")
 
