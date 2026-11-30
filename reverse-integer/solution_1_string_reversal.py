@@ -10,8 +10,11 @@ Example: 123 -> 321; -123 -> -321; 120 -> 21.
 
 Python integers never overflow, so you have to check the range yourself.
 
-Idea: TODO (str(abs(x))[::-1] reverses the digits as text (a slice with step -1); int() turns it back and drops leading zeros; put the sign back, then check the 32-bit range)
-Time: O(?) | Space: O(?)
+Idea: Reverse the digits as text: str(abs(x))[::-1] drops the sign and reverses
+the characters, and int() turns them back into a number (leading zeros vanish).
+Put the sign back, then check the 32-bit range on the reversed number and
+return 0 when it doesn't fit.
+Time: O(d) | Space: O(d), d = number of digits (at most 10 here, so effectively O(1))
 """
 
 
@@ -31,9 +34,18 @@ class Solution:
             would be below -2**31 or above 2**31 - 1.
         """
         self._validate(x)
-        # TODO: write your solution here
-        raise NotImplementedError
-
+        
+        # int is not iterable, so convert x to string in order to reverse it and determine the absolute value of x
+        x_rev = int(str(abs(x))[::-1])
+        
+        # check for negative integers
+        result = -x_rev if x < 0 else x_rev
+        
+        # 32-bit range check
+        if -2**31 <= result <= 2**31 - 1:
+            return result
+        return 0
+        
     @staticmethod
     def _validate(x: int) -> None:
         if not isinstance(x, int):

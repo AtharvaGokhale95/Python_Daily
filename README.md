@@ -26,6 +26,7 @@ One Python DSA problem a day. For each problem I write a brute-force solution fi
 | 11 | 2026-11-24 | Parse Log Lines (data Python): split | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
 | 12 | 2026-11-25 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): brute force | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
 | 13 | 2026-11-26 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): sort, then compare neighbours | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
+| 14 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): string reversal | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
 
 ## How the repo is organized
 

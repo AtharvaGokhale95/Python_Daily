@@ -94,6 +94,12 @@ Gotcha: equal ints are not always the same object: only small ints (-5 to 256) a
 return s == s[::-1]
 ```
 
+**`abs(x)`**: the absolute value (drops the sign): `abs(-123)` → `123`. Handy to work on the digits of a negative number and put the sign back at the end: `-n if x < 0 else n`.
+
+**`**` binds tighter than a unary minus**: `-2**31` means `-(2**31)` = `-2147483648`, while `(-2)**31` raises the base to the power first. Same trap: `-2**2` is `-4`, `(-2)**2` is `4`.
+
+**32-bit range**: a signed 32-bit integer runs from `-2**31` to `2**31 - 1` (`-2147483648` to `2147483647`). Python ints never overflow, so when a problem says "return 0 if it overflows", check the finished result yourself: `if -2**31 <= result <= 2**31 - 1:`.
+
 **Floor division `//` and modulo `%`**: `n % 10` is the last digit and `n // 10` drops it, so you can take a number apart digit by digit without a string. Build a reversed number with `rev = rev * 10 + digit`.
 Gotcha: `//` rounds **down**, not toward zero, so with negatives `-7 // 2 == -4` and `-7 % 10 == 3`. Handle negatives first. `divmod(n, 10)` returns both at once: `(n // 10, n % 10)`.
 ```python
