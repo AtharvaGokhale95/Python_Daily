@@ -17,6 +17,7 @@ A signed 32-bit integer is stored in 32 bits, one of which is the sign, so it ru
 | # | Approach | Time | Space |
 |---|----------|------|-------|
 | 1 | String reversal (Day 14) | O(d) | O(d) |
+| 2 | Digit by digit with math, range check at the end (Day 17) | O(d) | O(1) |
 
 d = number of digits (at most 10 for a 32-bit number, so in practice constant).
 
@@ -100,6 +101,44 @@ Review notes:
 - `x_rev` is a number, not text, once `int(...)` has run; the name is a little misleading (`reversed_digits` or `magnitude` reads better).
 - `True` passes `_validate` because `bool` is a subclass of `int` (`reverse(True)` returns `1`). Harmless here.
 
+### 2. Digit by digit with math, range check at the end
+_Idea:_ Do what the string version does without any strings. The last digit of a number is `n % 10` and `n // 10` removes it, so a loop can peel digits off the right end of `abs(x)` while the reversed number grows on the right: `rev = rev * 10 + digit` shifts what is already in `rev` one place left and adds the new digit. Put the sign back at the end and check the 32-bit range once on that finished number.
+
+**Complexity:** one loop round per digit: O(d) time. Only a few integer variables (`rev`, `n`, `result`): O(1) extra space. Timing (best of 3): a 10-digit input took 0.63 µs against 0.25 µs for Approach 1, because the loop runs in Python while `str()`, `[::-1]` and `int()` run in C; for 3 digits they are equal (0.25 µs).
+
+#### Code walkthrough: Approach 2
+
+`_validate` and the docstring are the same as in Approach 1. New in this approach:
+
+| Element | Where | What it does |
+|---|---|---|
+| `rev = 0` | setup | The reversed number being built, starting empty. |
+| `n = abs(x)` | setup | The working copy, without sign, that the loop eats away. `x` itself is kept because its sign is needed at the end. Working on a positive number avoids Python's rounding-down behaviour for negatives (`-123 // 10` is `-13`, `-123 % 10` is `7`). |
+| `while n > 0:` | loop | Repeats while there are digits left. A `for` loop does not fit because there is nothing to iterate over: a number of unknown length is eaten from the right. `while n:` means the same (0 is falsy). |
+| `n % 10` | loop body | Remainder after dividing by 10 = the last digit: `123 % 10` → `3`. |
+| `rev * 10 + n % 10` | loop body | `rev * 10` makes room on the right by shifting every digit one place left (`32 * 10` → `320`); `+ digit` fills the new place. `%` runs before `+`. |
+| `n = n // 10` | loop body | Integer division: drops the last digit, `123 // 10` → `12`. When `n` becomes `0` the loop stops. |
+| `result = -rev if x < 0 else rev` | after loop | Conditional expression: re-apply the sign. |
+| `return result if -2**31 <= result <= 2**31 - 1 else 0` | end | The conditional expression in the `return` line: the chained comparison is the condition (same range check as Approach 1), `result` when it fits, `0` when it doesn't. |
+| `x = 0` | edge case | `n = 0`, so the loop never runs and `rev` stays `0`. |
+
+**Trace for `x = 120`**
+
+| Round | `n` before | `n % 10` | `rev` after | `n // 10` |
+|---|---|---|---|---|
+| 1 | 120 | 0 | 0 * 10 + 0 = 0 | 12 |
+| 2 | 12 | 2 | 0 * 10 + 2 = 2 | 1 |
+| 3 | 1 | 1 | 2 * 10 + 1 = 21 | 0 |
+
+The loop ends with `n = 0`, `result = 21`, which fits the range → `21`. The trailing zero disappeared by itself: `rev * 10 + 0` with `rev` still `0` stays `0`.
+
+Passes the same reference tests as Approach 1 (24 tests per approach, 48 together). 300,000 random numbers give the same answer as Approach 1, and the 32-bit limits, `0` and `1000000003` were checked by hand.
+
+Review notes:
+- The comments in the file explain the idea well; one small typo (`this condition end only when...`) and a few stray blank lines.
+- `n = n // 10` can be written `n //= 10`.
+- Python can compute `rev` past the limit without trouble, which is why checking once at the end works here. In C or Java the multiplication itself would overflow; Approach 3 does the check before each step instead.
+
 ## Mistakes / edge cases
 - Checking the range on the input instead of on the result: the input always fits, the result may not.
 - Returning from inside the sign branch before the range check: negative and positive results both need the check.
@@ -109,4 +148,4 @@ Review notes:
 - The edge: the largest reversible value is `2147483641` (from `1463847412`); nothing in the valid input range reverses to exactly `2147483647` or `-2147483648`.
 
 ## Key takeaway
-Build the final answer first (reverse, then re-apply the sign), then check the range once at the end. Python has no overflow, so "return 0 if it overflows" is always an explicit comparison with `-2**31` and `2**31 - 1`. Approaches 2 and 3 (digit by digit with `%` and `//`) do the same without strings; approach 3 is the interview version that checks before each step.
+Build the final answer first (reverse, then re-apply the sign), then check the range once at the end. Python has no overflow, so "return 0 if it overflows" is always an explicit comparison with `-2**31` and `2**31 - 1`. Approach 2 does the same without strings (`% 10` takes the last digit, `// 10` drops it, `rev * 10 + digit` appends it); Approach 3 is the interview version that checks before each step so the value never grows past the limit.

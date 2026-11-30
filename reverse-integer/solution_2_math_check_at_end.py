@@ -10,8 +10,10 @@ Example: 123 -> 321; -123 -> -321; 120 -> 21.
 
 Python integers never overflow, so you have to check the range yourself.
 
-Idea: TODO (peel digits off with % 10 and // 10 and build rev = rev * 10 + digit; work on abs(x) and put the sign back at the end, because % and // behave differently for negatives; check the 32-bit range once at the end)
-Time: O(?) | Space: O(?)
+Idea: Take the digits off the end of abs(x) with n % 10, drop them with n // 10,
+and build the reversed number with rev = rev * 10 + digit. Put the sign back
+afterwards, then check the 32-bit range once on the finished number.
+Time: O(d) | Space: O(1), d = number of digits (at most 10 here)
 """
 
 
@@ -31,8 +33,27 @@ class Solution:
             would be below -2**31 or above 2**31 - 1.
         """
         self._validate(x)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        
+        # create a new x_rev without converting x into string and using slicing
+        # Use:
+        # x % 10: returns the value from units place - remainder
+        # x // 10: drops the value in units place - integer division
+        
+        # we will construct a new rev using % and // along with rev = rev * 10 + x
+        rev = 0
+        
+        n = abs(x)          # we will retain x for the sign and create a new variable to run the while loop
+        
+        # cannot use for loop as x is int - need to use while loop
+        while n > 0:            # this condition end only when there is nothing to work
+            rev = rev * 10 + n % 10
+            n = n // 10
+        
+        result = -rev if x < 0 else rev
+        
+        return result if -2**31 <= result <= 2**31 - 1 else 0
+            
 
     @staticmethod
     def _validate(x: int) -> None:
