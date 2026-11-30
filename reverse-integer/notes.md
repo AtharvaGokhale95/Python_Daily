@@ -18,6 +18,7 @@ A signed 32-bit integer is stored in 32 bits, one of which is the sign, so it ru
 |---|----------|------|-------|
 | 1 | String reversal (Day 14) | O(d) | O(d) |
 | 2 | Digit by digit with math, range check at the end (Day 15) | O(d) | O(1) |
+| 3 | Digit by digit with math, overflow check before each step (Day 16) | O(d) | O(1) |
 
 d = number of digits (at most 10 for a 32-bit number, so in practice constant).
 
@@ -138,6 +139,32 @@ Review notes:
 - The comments in the file explain the idea well; one small typo (`this condition end only when...`) and a few stray blank lines.
 - `n = n // 10` can be written `n //= 10`.
 - Python can compute `rev` past the limit without trouble, which is why checking once at the end works here. In C or Java the multiplication itself would overflow; Approach 3 does the check before each step instead.
+
+### 3. Digit by digit with math, overflow check before each step
+_Idea:_ The same loop as Approach 2, but the range is guarded **before** each step instead of once at the end. This is how it has to be done in C or Java, where `rev * 10 + digit` would overflow and wrap around before you could look at it. Here only the positive limit is tested, `INT_MAX = 2**31 - 1 = 2147483647`: `rev * 10 + digit` is past it exactly when `rev > INT_MAX // 10` (`214748364`), or when `rev == INT_MAX // 10` and `digit > 7` (the last digit of `2147483647`). Otherwise the step is safe.
+
+**Complexity:** one loop round per digit: O(d) time, a few integer variables: O(1) space.
+
+#### Code walkthrough: Approach 3
+
+| Element | Where | What it does |
+|---|---|---|
+| `INT_MAX = 2**31 - 1` | setup | Named constant for the upper limit, so the check reads like the rule. |
+| `digit = n % 10` | loop body | Saves the last digit before `n` changes (`%` = remainder after dividing by 10). |
+| `n = n // 10` | loop body | Integer division drops the last digit. |
+| `INT_MAX // 10` | check | `2147483647 // 10` → `214748364`: the biggest `rev` that can still take another digit. |
+| `rev > INT_MAX // 10 or (...)` | check | `or` is true if either side is. Bigger than `214748364`: any digit overflows. |
+| `rev == INT_MAX // 10 and digit > 7` | check | `and` needs both. At exactly `214748364` only digits `0`–`7` fit, since the limit ends in `7`. `==` compares; a single `=` would assign. |
+| `return 0` inside the loop | check | Leaves the function at once. Nothing is built past the limit. |
+| `return -rev if x < 0 else rev` | after loop | Conditional expression: re-apply the sign. |
+
+Only the positive limit is tested, even for negative `x`, because the loop works on `abs(x)`. That is safe here: a valid input has at most 10 digits and starts with 1 or 2 (at most `2147483648`), so its reversal never ends in 8 or 9 at the critical step.
+
+Passes the same reference tests (24 per approach) and the repo test file (63 tests in all).
+
+Review notes:
+- First version compared `rev == INT_MAX` instead of `rev == INT_MAX // 10`. With `_validate` bypassed, `reverse(8463847412)` returned `2147483648`. The tests couldn't catch it because valid inputs never reach that branch; found by reading the code. Fixed before logging.
+- Comment wording: `2**31` is a count of values, not bits, and the `# 2**32 =` line is unfinished.
 
 ## Mistakes / edge cases
 - Checking the range on the input instead of on the result: the input always fits, the result may not.

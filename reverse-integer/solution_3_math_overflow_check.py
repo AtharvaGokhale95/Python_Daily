@@ -10,8 +10,11 @@ Example: 123 -> 321; -123 -> -321; 120 -> 21.
 
 Python integers never overflow, so you have to check the range yourself.
 
-Idea: TODO (the same loop, but before rev = rev * 10 + digit test whether that step would pass INT_MAX = 2**31 - 1 (rev > INT_MAX // 10, or equal to it with a digit above 7) and return 0 early, the way it must be done where integers overflow)
-Time: O(?) | Space: O(?)
+Idea: The same digit loop as approach 2, but before each rev = rev * 10 + digit it
+tests whether that step would pass INT_MAX = 2**31 - 1 (rev > INT_MAX // 10, or
+rev == INT_MAX // 10 with a digit above 7) and returns 0 early, the way it must
+be done where integers overflow.
+Time: O(d) | Space: O(1), d = number of digits (at most 10 here)
 """
 
 
@@ -31,8 +34,33 @@ class Solution:
             would be below -2**31 or above 2**31 - 1.
         """
         self._validate(x)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # signed integers use 1 bit for the sign "-". so we are left with 2**31 bits for the integers in a 32-bit range
+        # as this problem can contain signed integers, the condition will be - 2**31 <= x <= 2**31 - 1
+        # 0 takes one of the positive slot so the upper limit is 2**31 - 1
+        
+        # Example: 3 bit integer: 2**3 = 8
+        # -4, -3, -2, -1, 0, 1, 2, 3 (so we need to stop at 2**3 - 1: 8 - 1 = 7)
+        
+        # 2**32 = 
+        INT_MAX = 2**31 - 1                 # (2**31 - 1) = 2147483647
+        
+        n = abs(x)
+        rev = 0
+        
+        while n > 0:
+            
+            digit = n % 10                  # we secure the last digit of n before updating n
+            n = n // 10
+            
+            # would rev * 10 + digit go past INT_MAX? stop before it happens
+            if rev > INT_MAX // 10 or (rev == INT_MAX// 10 and digit > 7):
+                return 0
+            
+            rev = rev * 10 + digit
+            
+        return -rev if x < 0 else rev
+            
 
     @staticmethod
     def _validate(x: int) -> None:
