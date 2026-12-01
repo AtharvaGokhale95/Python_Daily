@@ -36,6 +36,10 @@ str("3")    # '3'
 
 **`min(items, key=len)` / `max(..., key=...)`**: `key` picks what to compare by and returns the original item: `min(["flow", "fl", "flower"], key=len)` → `'fl'`.
 
+**`min(iterable)` / `max(iterable)` / `sum(iterable)`**: also work on a generator or a list comprehension: `min(v for v, c in counts.items() if c == top)` is the smallest of the tied values (square brackets are optional). `max(d.values())` is the largest value stored in a dict.
+
+**`/` always returns a float**: `5 / 2` → `2.5` and even `4 / 2` → `2.0`; `//` is integer division (rounds down). `float(x)` turns an int into a float. Powers: `x ** 2` squares, `x ** 0.5` is a square root (same as `math.sqrt(x)`).
+
 **`map(function, iterable)`**: applies the function to every item and returns a **lazy iterator**; wrap it in `list(...)` to get a list. It can only be consumed once.
 ```python
 list(map(int, "130"))          # [1, 3, 0]
@@ -150,6 +154,10 @@ seen = {}            # {} is an empty dict; an empty set is set()
 seen[num] = i        # add or overwrite
 if target - num in seen: ...
 ```
+
+**`dict.get(key, default)`, `.items()`, `.values()`**: `d.get(k, 0)` reads a key without a `KeyError` (the default when it's missing), the counting idiom is `count[v] = count.get(v, 0) + 1`. `.items()` gives `(key, value)` pairs to unpack in a loop or comprehension; `.values()` just the values.
+
+**Linear interpolation with `divmod`**: `lo, rem = divmod(q * (n - 1), 100)` splits a position into the index below (`lo`) and the hundredths of the way to the next one (`rem`); `s[lo] + (s[lo + 1] - s[lo]) * rem / 100` blends the two neighbours. Cap `lo + 1` at `n - 1`.
 
 **Variable type hint:** `seen: dict[int, int] = {}` documents keys → values. It isn't enforced at runtime.
 

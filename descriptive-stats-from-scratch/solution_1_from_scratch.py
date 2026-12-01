@@ -28,42 +28,82 @@ Rules for every approach:
 - A non-list or a non-number element raises TypeError; an empty list raises
   ValueError.
 
-Idea: TODO (no statistics module: mean = sum / count; median from sorted(data); mode with a dict of counts; std = square root of (sum of squared distances from the mean) / (n or n - 1), using ** 0.5 or math.sqrt; percentile by interpolating between sorted values)
-Time: O(?) | Space: O(?)
+Idea: No statistics module. mean is a loop that adds up the values, divided by the count; median takes the middle of sorted(data) (the mean of the two middle values when the count is even); mode counts each value in a dict and returns the smallest value among those with the highest count; std is the square root of (the sum of squared distances from the mean) / (n - 1 for a sample, n for a population); percentile finds the position (n - 1) * q / 100 in the sorted data and blends the two neighbouring values.
+Time: O(n log n) (sorting in median and percentile; the others O(n)) | Space: O(n)
 """
-
 
 class Solution:
     def mean(self, data: list[float]) -> float:
         """Return the arithmetic mean of data."""
         self._validate(data)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # mean = sum/ n
+        n = len(data)
+        total = 0 
+        for value in data:
+            total += value
+        return total/ n
 
     def median(self, data: list[float]) -> float:
-        """Return the median of data (the mean of the two middle values when n is even)."""
+        """Return the median of data (the mean of the two middle values when n is even - when data is sorted)."""
         self._validate(data)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # first sort the list
+        data_sorted = sorted(data)
+        n = len(data_sorted)
+        
+        # mid// 2: how many whole times 2 fits into n - center value
+        mid = n // 2
+        
+        if n % 2 == 1:          # n is odd
+            return float(data_sorted[mid])
+        
+        # len(data_sorted) returns value which starts counting from 1
+        # so n // 2 return the index where right half starts, so the second center value is left of mid
+        return ((data_sorted[mid - 1] + data_sorted[mid])/ 2)
+            
 
     def mode(self, data: list[float]):
         """Return the most frequent value; on a tie, the smallest of the tied values."""
         self._validate(data)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # empty dict 
+        count = {}
+        
+        # each value in data is the key, and its count is the value 
+        # for eevery unique value in data that gets repeated, its value gets incremented by 1
+        for value in data:
+            count[value] = count.get(value, 0) + 1
+        
+        # returns the key with highest value 
+        highest = max(count.values())
+        
+        return min([value for value, c in count.items() if c == highest])
+        
+        
 
     def std(self, data: list[float], sample: bool = True) -> float:
         """Return the standard deviation: sample (n - 1) by default, population (n) if sample=False."""
         self._validate(data)
-        # TODO: write your solution here (sample=True with fewer than 2 values must raise ValueError)
-        raise NotImplementedError
+        
+        n = len(data)
+        if sample and n < 2:
+            raise ValueError("sample standard deviation needs at least 2 values")
+
+        mean = sum(data) / n
+        squared_diffs = [(x - mean) ** 2 for x in data]                 # distance from the mean, squared
+        variance = sum(squared_diffs) / (n - 1 if sample else n)        # n - 1 for a sample, n for a population
+        return variance ** 0.5                                          # square root of the variance
 
     def percentile(self, data: list[float], q: int) -> float:
         """Return the q-th percentile (q = 0..100) with linear interpolation."""
         self._validate(data)
         self._validate_q(q)
-        # TODO: write your solution here
-        raise NotImplementedError
+
+        s = sorted(data)                                # sorted copy, so data is not modified
+        lo, rem = divmod(q * (len(s) - 1), 100)         # lo = index just below the position
+        hi = min(lo + 1, len(s) - 1)                    # index just above (capped at the last one)
+        return s[lo] + (s[hi] - s[lo]) * (rem / 100)    # blend the two neighbors
 
     @staticmethod
     def _validate(data: list[float]) -> None:
