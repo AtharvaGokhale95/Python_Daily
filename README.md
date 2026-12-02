@@ -55,7 +55,7 @@ Re-solves (revisits) go in `problem-name/revisits/revisit_N_YYYY-MM-DD.py`: writ
 ## Running the tests
 
 ```bash
-pip install pytest
+pip install -r requirements.txt   # pytest, and numpy for the stats cross-checks
 pytest                  # every problem
 pytest two-sum          # one problem
 pytest two-sum -v       # one line per approach and test case

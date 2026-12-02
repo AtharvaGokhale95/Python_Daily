@@ -195,7 +195,7 @@ SKIPPED [1] helpers.py:37: solution_2_carry is not written yet
 When you push, `.github/workflows/tests.yml` runs:
 1. `actions/checkout`: a fresh copy of the repo on a clean Ubuntu machine.
 2. `actions/setup-python`: Python 3.12.
-3. `pip install pytest`
+3. `pip install -r requirements.txt` (pytest, and numpy for the stats cross-checks)
 4. `pytest`, with no folder, so `testpaths = .` → **every problem**.
 
 Exit code 0 → green check on the commit. Anything else → red X (see the Actions tab).
