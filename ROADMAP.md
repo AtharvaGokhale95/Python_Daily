@@ -2,7 +2,7 @@
 
 100 Python DSA problems, grouped by pattern, plus 14 testing and A/B-testing problems (groups 17–18, done 1–2 a week alongside the DSA groups), to finish before applying for Data Scientist and Data Engineer roles. I solve them top to bottom, one group at a time: the easy problems teach the pattern's template, the mediums teach its variations. Most are LeetCode problems; the rest are data-Python problems (group-by, dedupe, sessionizing …), object-oriented Python exercises (classes, inheritance, exceptions, special methods) and data structures built from scratch. Machine learning is practised separately, not here.
 
-**Progress:** 9 / 114 solved · 3 in progress · 0 mastered
+**Progress:** 10 / 114 solved · 2 in progress · 0 mastered
 
 **Mastery rule:** every solved problem is re-solved from a blank file, without notes, 7, 14 and 21 days after I first solve it. Three clean re-solves = mastered; needing help restarts the schedule. At most one revisit a day: when two fall on the same day, the later one moves to the next free day.
 
@@ -10,7 +10,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 
 | # | Pattern group | Solved |
 |--:|---|--:|
-| 1 | [Math & Strings](#1-math--strings) | 7/10 |
+| 1 | [Math & Strings](#1-math--strings) | 8/10 |
 | 2 | [Dictionaries (Hash Maps)](#2-dictionaries-hash-maps) | 0/8 |
 | 3 | [Arrays & Hashing](#3-arrays--hashing) | 1/10 |
 | 4 | [Two Pointers](#4-two-pointers) | 1/7 |
@@ -31,7 +31,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 
 ## 1. Math & Strings
 
-**Spot it:** Digits with % and //, building or scanning a string, parsing text. · 7/10 solved
+**Spot it:** Digits with % and //, building or scanning a string, parsing text. · 8/10 solved
 
 | # | Problem | Pattern | Difficulty | Status | Solution |
 |--:|---|---|---|:-:|---|
@@ -44,7 +44,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) · LC 7 | Digit reversal + overflow check | Medium | ✅ | [reverse-integer](reverse-integer/) |
 | 8 | [String Compression](https://leetcode.com/problems/string-compression/) · LC 443 | Run-length encoding, read/write pointers | Medium | ⬜ |  |
 | 9 | Parse Log Lines · data Python `DE` | re / split parsing into records | Easy | 🚧 | [parse-log-lines](parse-log-lines/) |
-| 10 | Descriptive Stats from Scratch · data Python `DS` | Mean, median, mode, std, percentile by hand | Easy | 🚧 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
+| 10 | Descriptive Stats from Scratch · data Python `DS` | Mean, median, mode, std, percentile by hand | Easy | ✅ | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
 
 ## 2. Dictionaries (Hash Maps)
 

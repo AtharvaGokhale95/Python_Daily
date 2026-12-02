@@ -28,8 +28,8 @@ Rules for every approach:
 - A non-list or a non-number element raises TypeError; an empty list raises
   ValueError.
 
-Idea: TODO (statistics.mean, statistics.median, min(statistics.multimode(data)), statistics.stdev (sample) / statistics.pstdev (population), and statistics.quantiles(data, n=100, method='inclusive') for percentile (q = 0 and q = 100 are the min and the max))
-Time: O(?) | Space: O(?)
+Idea: Let the statistics module do the work. fmean() for the mean, median() for the median (wrapped in float()), min(multimode(data)) for the mode (multimode returns every most frequent value; the smallest wins the tie), stdev() for a sample and pstdev() for a population, and quantiles(data, n=100, method='inclusive') for percentiles (it gives 99 cut points, so q = 0 and q = 100 are the min and the max, and one value is a special case).
+Time: O(n log n) (median and quantiles sort; the others O(n)) | Space: O(n)
 """
 
 
@@ -40,33 +40,39 @@ class Solution:
     def mean(self, data: list[float]) -> float:
         """Return the arithmetic mean of data."""
         self._validate(data)
-        # TODO: write your solution here
-        raise NotImplementedError
+
+        # fmean() returns a float and is faster
+        return statistics.fmean(data)
 
     def median(self, data: list[float]) -> float:
         """Return the median of data (the mean of the two middle values when n is even)."""
         self._validate(data)
-        # TODO: write your solution here
-        raise NotImplementedError
+        return float(statistics.median(data))
+        
 
     def mode(self, data: list[float]):
         """Return the most frequent value; on a tie, the smallest of the tied values."""
         self._validate(data)
-        # TODO: write your solution here
-        raise NotImplementedError
+        return min(statistics.multimode(data))
 
     def std(self, data: list[float], sample: bool = True) -> float:
         """Return the standard deviation: sample (n - 1) by default, population (n) if sample=False."""
         self._validate(data)
-        # TODO: write your solution here (sample=True with fewer than 2 values must raise ValueError)
-        raise NotImplementedError
+        return statistics.stdev(data) if sample else statistics.pstdev(data)
 
     def percentile(self, data: list[float], q: int) -> float:
         """Return the q-th percentile (q = 0..100) with linear interpolation."""
         self._validate(data)
         self._validate_q(q)
-        # TODO: write your solution here
-        raise NotImplementedError
+
+        if q == 0:
+            return float(min(data))                                     # quantiles() has no 0th percentile
+        if q == 100:
+            return float(max(data))                                     # ... and no 100th
+        if len(data) == 1:
+            return float(data[0])                                       # quantiles() needs 2+ values
+        cuts = statistics.quantiles(data, n=100, method="inclusive")
+        return cuts[q - 1]
 
     @staticmethod
     def _validate(data: list[float]) -> None:

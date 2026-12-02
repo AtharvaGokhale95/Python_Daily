@@ -40,6 +40,9 @@ str("3")    # '3'
 
 **`/` always returns a float**: `5 / 2` → `2.5` and even `4 / 2` → `2.0`; `//` is integer division (rounds down). `float(x)` turns an int into a float. Powers: `x ** 2` squares, `x ** 0.5` is a square root (same as `math.sqrt(x)`).
 
+**`statistics` module**: `fmean(data)` (always a float, fast) vs `mean(data)` (keeps the input type); `median(data)` (an odd count returns the item itself, so an int stays an int); `multimode(data)` returns a **list of every** most frequent value (`mode(data)` gives only the first); `stdev` (n - 1) vs `pstdev` (n); `quantiles(data, n=100, method="inclusive")` returns 99 cut points, the 1st to 99th percentile (numpy's default linear rule), so `cuts[q - 1]` is the q-th percentile, with the 0th and 100th being `min` and `max`.
+Gotcha: `cuts[-1]` is not an error, it is the last item (the 99th percentile): a negative index counts from the end. `StatisticsError` is a subclass of `ValueError`.
+
 **`map(function, iterable)`**: applies the function to every item and returns a **lazy iterator**; wrap it in `list(...)` to get a list. It can only be consumed once.
 ```python
 list(map(int, "130"))          # [1, 3, 0]

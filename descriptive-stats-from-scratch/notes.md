@@ -20,7 +20,7 @@ Rules in this repo: `data` must be a non-empty list of ints/floats and is never 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
 | 1 | From scratch: loops, `sorted()`, a dict of counts (Day 17) | O(n log n) | O(n) |
-| 2 | The `statistics` module | not started | |
+| 2 | The `statistics` module (Day 18) | O(n log n) | O(n) |
 
 ### 1. From scratch (loops and sorted)
 _Idea:_ Build each statistic from its definition. `mean` adds the values in a loop and divides by the count. `median` sorts a copy and takes the middle (or the mean of the two middle values). `mode` counts each value in a dict and returns the smallest value that has the highest count. `std` is the square root of the average squared distance from the mean. `percentile` finds a position in the sorted data and blends the two neighbouring values.
@@ -69,12 +69,46 @@ All 73 tests pass for this approach.
 - First try: `mode` returned a **list** (`[2]` instead of `2`), so the tie rule was never applied (6 tests failed), and `median` returned an int for an odd count (`7` instead of `7.0`, 3 tests failed).
 - Fix: `min([...])` around the comprehension in `mode`, `float(...)` in the odd case of `median`, and the duplicated validation lines in `percentile` removed.
 
+### 2. The `statistics` module
+_Idea:_ Python's standard library already has every statistic except percentile-by-rank. `statistics.fmean` for the mean, `statistics.median`, `min(statistics.multimode(data))` for the mode, `statistics.stdev` / `statistics.pstdev` for the sample / population standard deviation, and `statistics.quantiles(data, n=100, method="inclusive")` for percentiles.
+
+**Complexity:** `fmean`, `multimode`, `stdev`, `pstdev` are one pass: O(n). `median` and `quantiles` sort: O(n log n). Extra space O(n) (the sorted copy, the list of 99 cut points).
+
+#### Code walkthrough
+
+| Element | Where | What it does |
+|---|---|---|
+| `import statistics` | top | Loads the standard-library module; its functions are called as `statistics.<name>(...)`. `# noqa: F401` tells the linter not to warn about an "unused import". |
+| `statistics.fmean(data)` | `mean` | Mean as a **float**, faster than `statistics.mean`, which keeps the input type (`mean([1, 2, 3])` gives `2`, an int). |
+| `float(statistics.median(data))` | `median` | `median` returns the middle item itself for an odd count (`2`, an int); `float(...)` makes it match the rule "returns a float". |
+| `statistics.multimode(data)` | `mode` | A list of **every** most frequent value (`[1, 2]` for a tie). `statistics.mode` returns only the first one it meets, so it can't be trusted for the "smallest" rule. |
+| `min(...)` | `mode` | The smallest of the tied values. |
+| `statistics.stdev(data) if sample else statistics.pstdev(data)` | `std` | Conditional expression: `stdev` divides by `n - 1`, `pstdev` by `n`. `stdev` with one value raises `StatisticsError`, a subclass of `ValueError`, so `ValueError` is what callers see. |
+| `statistics.quantiles(data, n=100, method="inclusive")` | `percentile` | Cuts the data into 100 equal groups and returns the **99 cut points** between them (the 1st to the 99th percentile). `"inclusive"` treats the data as the whole population and interpolates linearly on position `(n - 1) * q / 100`, which is numpy's default. The default `"exclusive"` method gives different numbers. |
+| `cuts[q - 1]` | `percentile` | List positions start at 0, so the q-th percentile is at index `q - 1`. |
+| `if q == 0: return float(min(data))` | `percentile` | The list has no 0th percentile, and `cuts[-1]` would silently return the 99th (negative index counts from the end). The 0th percentile is the minimum. |
+| `if q == 100: return float(max(data))` | `percentile` | `cuts[99]` doesn't exist (`IndexError`); the 100th percentile is the maximum. |
+| `if len(data) == 1: return float(data[0])` | `percentile` | `quantiles` needs at least 2 values. |
+
+**Trace for `percentile([1, 2, 3, 4], 25)`:** `quantiles` returns 99 cut points; the inclusive 25th is at position `(4 - 1) * 25 / 100 = 0.75`, so `1 + (2 - 1) * 0.75 = 1.75`, found at `cuts[24]`.
+
+Passes the same reference tests as Approach 1 (72 tests per approach, 145 together with the numpy random check).
+
+#### Submission history (2026-12-01)
+- First try: the median of an odd count came back as an int (3 tests), and `percentile` was wrong at the edges: `q = 0` returned the 99th percentile instead of the minimum, `q = 100` raised `IndexError`, and a single value failed because `quantiles` needs 2+ values (6 tests, plus the random numpy comparison). 9 tests failed in all.
+- Fix: `float(...)` around `median`, and three early returns for `q == 0`, `q == 100` and one value.
+
+Review notes:
+- `statistics.mean`, `fmean`, `median`, `multimode`, `stdev`, `pstdev` and `quantiles` all raise `StatisticsError` for empty data, but `_validate` has already refused an empty list with `ValueError`.
+- Library code is the answer to use at work; the from-scratch version is what an interviewer wants to see.
+
 ## Mistakes / edge cases
 - A function's `return` type is part of the rules: returning a list where a value is expected fails every test even when the counting is right.
 - `median` of an odd count returns an item of the list, which can be an int; the even case is a float because of `/ 2`.
 - Sample vs population: sample divides by `n - 1` and needs 2+ values; population divides by `n` and works for one value (`0.0`).
 - Float comparison: use `pytest.approx` in tests; `0.1 + 0.2 + 0.3` is not exactly `0.6`.
 - `sorted()` for a copy, never `data.sort()`: the rules say the list is not changed.
+- Library edge cases: `quantiles` has no 0th or 100th cut point (a negative index like `cuts[-1]` silently gives the wrong one) and needs 2+ values; `statistics.median` of an odd count returns the item's own type.
 
 ## Key takeaway
-Every statistic is a few lines once you know the definition: sum and count for the mean, the middle of a sorted copy for the median, a dict of counts for the mode, squared distances from the mean for std, and interpolation between two sorted neighbours for percentiles. Read the return rule (value vs list, float vs int) as carefully as the maths.
+Every statistic is a few lines once you know the definition: sum and count for the mean, the middle of a sorted copy for the median, a dict of counts for the mode, squared distances from the mean for std, and interpolation between two sorted neighbours for percentiles. Read the return rule (value vs list, float vs int) as carefully as the maths. The `statistics` module does all of it in one line each, but check its edge cases (percentiles at 0 and 100, a single value, int vs float results) against your rules.
