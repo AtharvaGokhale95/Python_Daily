@@ -1,6 +1,6 @@
 # Contains Duplicate
 
-**Topic:** Arrays & Hashing · **Difficulty:** Easy · [Problem link](https://leetcode.com/problems/contains-duplicate/) · LC 217 · Roadmap #20
+**Topic:** Arrays & Hashing · **Difficulty:** Easy · [Problem link](https://leetcode.com/problems/contains-duplicate/) · LC 217 · Roadmap #28
 
 ## Problem
 Given an integer list `nums`, return `True` if any value appears at least twice, and `False` if every element is distinct.
