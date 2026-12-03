@@ -98,7 +98,7 @@ _Idea:_ Describe the whole line once as a pattern with named groups and let `re.
 
 Why the pattern needs exact digit counts: `strptime` alone would accept `2026-1-24` and `9:41:07` (it allows one digit), but the spec says `YYYY-MM-DD` and `HH:MM:SS`, so `\d{2}` rejects them first.
 
-**Tests:** passes all 37 tests in `test_parse_log_lines.py` for this approach (74 with Approach 1; Approach 3 is skipped until written).
+**Tests:** passes all 37 tests in `test_parse_log_lines.py` for this approach (74 with Approach 1).
 
 Review notes:
 - `\S+` is greedy and allows `]` and `[` inside the service: `[a]b] x` gives service `a]b`, and `[[x]] y` gives `[x]`. Same as Approach 1, and the spec only says "no spaces". A stricter service would be `[^\[\]\s]+` (anything except brackets and whitespace).
