@@ -224,6 +224,8 @@ def test_bad_input():
 
 ## Dates
 
+**`re` module basics**: `re.fullmatch(pattern, text)` returns a match only if the **whole** text fits (`re.match` checks just the start, `re.search` looks anywhere); no match gives `None`, so test `if match is None`. Write patterns as raw strings `r"..."` so backslashes survive. Pieces: `\d` digit, `\S` non-whitespace, `.` any character, `+` one or more, `{4}` exactly four, `A|B` either, `\[` a literal bracket, `(...)` a group. A **named group** `(?P<level>ERROR|INFO)` is read back with `match['level']` (same as `match.group('level')`). Adjacent string literals are joined, so a long pattern can be split over lines with comments.
+
 **`datetime.strptime(text, format)`**: text → `datetime`; raises `ValueError` if the text doesn't match or isn't a real moment (`2026-02-30`, `25:00:00`). Codes: `%Y` year, `%m` month, `%d` day, `%H` hour (24h), `%M` minute, `%S` second. Lenient: `%m`/`%d`/`%H` also accept ONE digit (`"2026-1-5"` passes), so check lengths/shape first. Slow (~10–25 µs a call).
 ```python
 from datetime import datetime

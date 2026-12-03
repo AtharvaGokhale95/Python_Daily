@@ -31,6 +31,7 @@ One Python DSA problem a day. For each problem I write a brute-force solution fi
 | 16 | 2026-11-29 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): digit by digit with math, overflow check before each step | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
 | 17 | 2026-11-30 | Descriptive Stats from Scratch (data Python): loops and sorted | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
 | 18 | 2026-12-01 | Descriptive Stats from Scratch (data Python): the statistics module | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
+| 19 | 2026-12-02 | Parse Log Lines (data Python): regular expression | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
 
 ## How the repo is organized
 

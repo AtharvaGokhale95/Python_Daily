@@ -16,6 +16,7 @@ Valid = single spaces between the parts; a real `YYYY-MM-DD HH:MM:SS` moment; LE
 | # | Approach | Time | Space |
 |---|----------|------|-------|
 | 1 | Split (Day 11) | O(total characters), dominated by `strptime` | O(output) |
+| 2 | Regular expression (Day 19) | O(total characters), dominated by `strptime` | O(output) |
 
 ### 1. Split
 _Idea:_ A helper `_parse_line` handles one line and returns a record or `None`. It strips the line and calls `split(" ", 4)`: at most 4 cuts, so there are at most 5 parts and the message (the 5th) stays whole even though it contains spaces. It then rejects the line on the first failed check: not exactly 5 parts, unknown level, service not wrapped in `[...]` with something inside, date/time not 10/8 characters, or `strptime` raising `ValueError`. `parseLogs` collects the non-`None` results.
@@ -61,9 +62,53 @@ Review notes:
 - Brackets inside the service aren't rejected: `[a]b]` → service `"a]b"`, `[[x]]` → `"[x]"`. The spec only says "no spaces", so this passes, but `"[" not in service_tag[1:-1] and "]" not in service_tag[1:-1]` would make it strict.
 - Speed: see Complexity; `fromisoformat` after the length checks is the cheap swap if you ever parse millions of lines.
 
+### 2. Regular expression
+_Idea:_ Describe the whole line once as a pattern with named groups and let `re.fullmatch` check it. If the line matches, the parts come out of the match by name; if it doesn't, the line is skipped. The pattern covers the shape (digit counts, the five valid levels, the brackets, the single spaces); it cannot know `2026-02-30` is not a real day, so `strptime` still validates the date and time afterwards.
+
+**Complexity:** the regex engine reads each line once: O(total characters) time, O(number of valid lines) space for the output. Timing: about 6.1 µs per line against 6.4 µs for the split version (100,000 lines, best of 3), so the two are equal in practice: `strptime` costs more than either parsing step.
+
+#### Code walkthrough: Approach 2
+
+`parseLogs`, `_validate` and the `TypeError` checks are the same as in Approach 1. New in this approach:
+
+| Element | Where | What it does |
+|---|---|---|
+| `import re`, `from datetime import datetime` | top | `re` is Python's regular-expression module; `datetime` is the class used to check and format the moment. |
+| `LEVELS = {...}` | top | A set of the five valid levels, left over from Approach 1: this approach never uses it (the pattern lists the levels itself). Safe to delete. |
+| `-> dict \| None` | `_parse_line` | Type hint: the function returns a dict or `None`. `\|` between types means "or" (Python 3.10+). |
+| `line.strip()` | `_parse_line` | Removes leading and trailing whitespace, including `\n` and `\r\n`, before matching. |
+| `re.fullmatch(pattern, text)` | `_parse_line` | Returns a match object if the **entire** text fits the pattern, otherwise `None`. (`re.match` only needs the start to fit; `re.search` finds it anywhere. Neither would reject `ERROR [auth] x EXTRA` junk at the end the way `fullmatch` does.) |
+| `r"..."` | pattern | A raw string: backslashes stay as written, so `\d` and `\[` reach the regex engine unchanged. |
+| Neighbouring strings `r"..." r"..."` | pattern | Python joins adjacent string literals into one; the pattern is split over lines so each part can have its own comment. |
+| `(?P<date>...)` | pattern | A **named group**: whatever the inside matches can be fetched later with `match['date']`. The brackets `( )` make the group; `?P<name>` names it. |
+| `\d{4}-\d{2}-\d{2}` | pattern | `\d` = one digit; `{4}` = exactly four of them; `-` is a literal dash. So `YYYY-MM-DD`, with exact digit counts. |
+| `\d{2}:\d{2}:\d{2}` | pattern | `HH:MM:SS`, two digits each. |
+| `DEBUG\|INFO\|WARNING\|ERROR\|CRITICAL` | pattern | `\|` means "or": exactly one of the five words, in uppercase. |
+| `\[` and `\]` | pattern | `[` and `]` have a special meaning in regex (a set of characters), so the backslash makes them literal brackets. |
+| `\S+` | pattern | `\S` = any character that is **not** whitespace; `+` = one or more. The service is non-empty and has no spaces. |
+| `.+` | pattern | `.` = any character; `+` = one or more. The message may contain anything and cannot be empty. |
+| A plain space between groups | pattern | One literal space: a double space or missing space makes the match fail. |
+| `match['date']` | after the match | A match object can be indexed by group name; same as `match.group('date')`. |
+| `if match is None: return None` | `_parse_line` | No match means the shape is wrong, so the line is skipped. |
+| `datetime.strptime(text, "%Y-%m-%d %H:%M:%S")` | `_parse_line` | Parses text into a real `datetime`; `ValueError` if it isn't a real moment (`2026-02-30`, `25:00:00`). |
+| `try: ... except ValueError: return None` | `_parse_line` | If `strptime` fails, catch the error and skip the line instead of crashing. |
+| `moment.isoformat()` | `_parse_line` | The `datetime` back as text: `2026-11-24T10:41:07`. |
+
+**Trace for `"2026-11-24 10:41:07 ERROR [auth] Invalid token for user=42\n"`:** `strip()` drops the newline; `fullmatch` succeeds with date `2026-11-24`, time `10:41:07`, level `ERROR`, service `auth` (the text between `[` and `]`), message `Invalid token for user=42`; `strptime` accepts the date and time; the record is built.
+
+Why the pattern needs exact digit counts: `strptime` alone would accept `2026-1-24` and `9:41:07` (it allows one digit), but the spec says `YYYY-MM-DD` and `HH:MM:SS`, so `\d{2}` rejects them first.
+
+**Tests:** passes all 37 tests in `test_parse_log_lines.py` for this approach (74 with Approach 1; Approach 3 is skipped until written).
+
+Review notes:
+- `\S+` is greedy and allows `]` and `[` inside the service: `[a]b] x` gives service `a]b`, and `[[x]] y` gives `[x]`. Same as Approach 1, and the spec only says "no spaces". A stricter service would be `[^\[\]\s]+` (anything except brackets and whitespace).
+- `LEVELS` is unused here; the comment next to it says it's for valid values, but the pattern lists the levels itself.
+- A regex matches a line in one step, but it is no faster than `split` here: see Complexity.
+
 ## Mistakes / edge cases
 - `strptime` is lenient about digit counts; check the shape (lengths) first.
 - Unpack `parts` only after checking `len(parts) == 5`.
+- Regex: use `re.fullmatch` for "the whole line must fit" (`re.match` only checks the start) and a raw string `r"..."` for the pattern.
 - `split(" ", 4)`, not `split()`: the no-argument form would merge double spaces (hiding a malformed line) and break the message apart.
 
 ## Key takeaway

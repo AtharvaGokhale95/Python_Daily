@@ -27,12 +27,12 @@ A line is VALID when all of these hold (anything else is skipped, not an error):
   spaces, brackets or colons.
 Blank lines are skipped too.
 
-Idea: TODO (one compiled pattern with named groups, e.g. (?P<level>...), and re.fullmatch(line) per line; match.group("level") or match.groupdict() gives the parts. The pattern checks the shape; strptime still checks the date is real)
-Time: O(?) | Space: O(?)
+Idea: One pattern with named groups describes the whole line, and re.fullmatch() checks the line against it in one go (the pattern covers the shape: digit counts, the five levels, the [service] brackets, the single spaces). A match gives the parts as match['date'], match['level'] and so on. The pattern can't know that 2026-02-30 is not a real day, so strptime still checks the date and time are real.
+Time: O(total characters), about 6 µs per line | Space: O(output)
 """
 import re
 from datetime import datetime
-
+LEVELS = {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}                                  # created a set for valid values for levels
 
 class Solution:
     def parseLogs(self, lines: list[str]) -> list[dict]:
@@ -49,8 +49,48 @@ class Solution:
             "message".
         """
         self._validate(lines)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        records = []                # empty list that will be returned as a final solution
+        
+        for line in lines:
+            record = self._parse_line(line)
+            if record is not None:
+                records.append(record)
+        return records
+        
+    @staticmethod
+    def _parse_line(line) -> dict | None:       # this function will return a dict or None
+        
+        # re.fullmatch(<pattern>, string, flag) -> line.strip() is the string without any leanding or trailing spaces and newline char
+        match = re.fullmatch(
+            
+            # we need a added space at the end of each group
+            r"(?P<date>\d{4}-\d{2}-\d{2}) "                      # r""" - raw string; ?<date> - Name the group as date 
+            r"(?P<time>\d{2}:\d{2}:\d{2}) "                      # names the group - time; 2 digits for HH:MM:SS
+            r"(?P<level>DEBUG|INFO|WARNING|ERROR|CRITICAL) "     # names the group - level; Tha values should be either of the 5
+            r"\[(?P<service>\S+)\] "                             # \[ and \]: as services are required to be in between square brackets; name of group - service and \S+ - non whitespace characters
+            r"(?P<message>.+)",                                  # name of the group - message; . -> any character; + -> one or more (message can't be empty)
+            line.strip()
+        )        
+        
+        if match is None:
+            return None
+        
+        # the regex checked the shape; strptime checks the date and time are real
+        try:
+            moment = datetime.strptime(f"{match['date']} {match['time']}", "%Y-%m-%d %H:%M:%S")         # space between date and time: added white space
+        except ValueError:
+            return None
+        
+        # we need to return a dict
+        return{
+            'timestamp': moment.isoformat(),            # timestamp in ISO format
+            'level': match['level'], 
+            'service': match['service'],
+            'message': match['message']
+        }
+            
+        
 
     @staticmethod
     def _validate(lines: list[str]) -> None:
