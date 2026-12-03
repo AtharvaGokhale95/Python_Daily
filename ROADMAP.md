@@ -72,7 +72,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 | 20 | Vectorize Instead of Looping · data Python | Array arithmetic, np.where, timing a loop against the vectorized version | Easy | ⬜ |  |
 | 21 | Broadcasting: Normalize Columns and Rows · data Python | Broadcasting rules, keepdims, z-score and min-max, pairwise distances without loops | Medium | ⬜ |  |
 | 22 | Aggregations by Axis and by Group · data Python | sum / mean / std with axis, np.unique(return_inverse), np.bincount, np.add.at | Medium | ⬜ |  |
-| 23 | Missing Data and Outliers with NaN · data Python | np.isnan, nanmean, nanpercentile, IQR clipping, filling with np.where | Medium | ⬜ |  |
+| 23 | Missing Values and Outliers · data Python | np.isnan, nanmean, nanpercentile, IQR clipping, filling with np.where | Medium | ⬜ |  |
 | 24 | Sort, Rank and Search Arrays · data Python | argsort, argpartition for top-k, searchsorted / digitize for binning | Medium | ⬜ |  |
 | 25 | Linear Algebra Essentials · data Python `DS` | @ / dot, np.linalg.solve, lstsq line fit, corrcoef | Medium | ⬜ |  |
 | 26 | NumPy Capstone: Analyze a Sensor Dataset · data Python | Seeded default_rng simulation, clean, normalize, group, rolling mean with cumsum, outliers | Hard | ⬜ |  |
