@@ -67,7 +67,7 @@ class Solution:
         # this method parses 1 line at a time
         
         # s.strip() - remove whitespace from both ends
-        # s.split(sep, maxsplit)  - split on sep, at most maxsplit cuts
+        # s.split(sep, maxsplit)  - split on sep, at most maxsplit cuts and returns an array
         
         # split into date, time, level, service, message - 5 parts
         parts = line.strip().split(" ", 4)                              # for a valid string, parts are separated by a single space
