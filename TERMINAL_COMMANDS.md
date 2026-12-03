@@ -1,14 +1,33 @@
 # Terminal commands I use
 
-Run every command from the repo root (`Python_Daily/`) with the virtual environment active. Add new commands here as I learn them.
+Run every command from the repo root (`Python_Daily/`) with the virtual environment active (section 0). Add new commands here as I learn them.
 
-## 0. Start a terminal session
+## 0. Virtual environment (`.venv`)
+
+The `.venv` folder holds the Python and the packages (pytest, numpy) for this repo. Activate it in every new terminal before running anything below.
 
 ```bash
-cd ~/Documents/GitHub/Python_Daily
-source .venv/bin/activate          # the prompt now starts with (.venv)
-deactivate                         # leave the environment when done
-pip install -r requirements.txt    # only the first time, or after requirements.txt changes
+cd ~/Documents/GitHub/Python_Daily     # go to the repo root first
+source .venv/bin/activate              # ACTIVATE: the prompt now starts with (.venv)
+deactivate                             # DEACTIVATE: the (.venv) disappears from the prompt
+```
+
+Check which Python you are using:
+
+```bash
+which python        # active:     .../Python_Daily/.venv/bin/python
+                    # not active: a system path such as /usr/bin/python3
+python --version
+```
+
+- Activation lasts only for that terminal window. A new terminal starts without it, so activate again.
+- `python` and `pip` mean the repo's Python and pip while it is active. Without it, `pytest` or `import numpy` may say "command not found" or "No module named ...".
+- Only if the `.venv` folder is missing (a fresh clone), create it once, then install the packages:
+
+```bash
+python3 -m venv .venv                  # create the environment
+source .venv/bin/activate
+pip install -r requirements.txt        # installs pytest and numpy; repeat if requirements.txt changes
 ```
 
 ## 1. Run a .py file directly
