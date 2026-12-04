@@ -1,5 +1,5 @@
 """
-Roman to Integer | Revisit 1 of 3 (due 2026-11-27)
+Roman to Integer | Revisit 1 (Saturday 2026-11-21)
 Topic: Math | Difficulty: Easy
 https://leetcode.com/problems/roman-to-integer/
 
@@ -11,9 +11,7 @@ right; a smaller symbol placed before a larger one is subtracted instead
 
 Re-solve EVERY approach from a blank file, without looking at earlier
 solutions or notes. One method per approach; they can share `_validate`.
-- single_pass: a dict of symbol values, one walk over the string; a symbol smaller than its right neighbour is subtracted.
-Validation: raise TypeError when s is not a string; raise ValueError when it
-is empty or has a character other than I, V, X, L, C, D, M.
+- single_pass: Approach 1, Single pass with a value map
 Run the tests: pytest roman-to-integer -k revisit -v
 
 Approach 1: Single pass with a value map | Time: O(?) | Space: O(?) | Result: TODO
@@ -29,5 +27,5 @@ class Solution:
 
     @staticmethod
     def _validate(s: str) -> None:
-        # TODO: write the validation here, then call self._validate(...) first in each method
+        # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
