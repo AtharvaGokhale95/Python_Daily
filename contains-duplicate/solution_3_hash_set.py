@@ -10,8 +10,8 @@ Rules for every approach:
 - nums must be left unchanged (the tests check this).
 - An empty list has no duplicates: return False.
 
-Idea: TODO (keep an empty set called seen; for each num, if it is already in seen return True, otherwise add it; set lookups take O(1) on average, and you stop at the first repeat)
-Time: O(?) | Space: O(?)
+Idea: Keep a set called seen. For each num: if it is already in seen, that value has appeared before, so return True at once; otherwise add it. If the loop ends, every value was new: return False. Set membership and add take O(1) on average, so one pass is enough, and the loop stops at the first repeat.
+Time: O(n) | Space: O(n) (the set holds up to n values)
 """
 
 
@@ -29,8 +29,15 @@ class Solution:
             True if some value appears two or more times, otherwise False.
         """
         self._validate(nums)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        seen = set()
+        
+        for num in nums:
+            if num in seen:
+                return True
+            seen.add(num)
+        return False
+        
 
     @staticmethod
     def _validate(nums: list[int]) -> None:

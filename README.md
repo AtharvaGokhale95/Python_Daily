@@ -32,6 +32,7 @@ One Python DSA problem a day. For each problem I write a brute-force solution fi
 | 17 | 2026-11-30 | Descriptive Stats from Scratch (data Python): loops and sorted | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
 | 18 | 2026-12-01 | Descriptive Stats from Scratch (data Python): the statistics module | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
 | 19 | 2026-12-02 | Parse Log Lines (data Python): regular expression | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
+| 20 | 2026-12-03 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): hash set, one pass | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
 
 ## How the repo is organized
 

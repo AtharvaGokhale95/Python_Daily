@@ -15,6 +15,7 @@ Rules in this repo: `nums` must be left unchanged, an empty list returns `False`
 |---|----------|------|-------|
 | 1 | Brute force (Day 12) | O(n²) | O(1) |
 | 2 | Sort, then compare neighbours (Day 13) | O(n log n) | O(n) |
+| 3 | Hash set, one pass (Day 20) | O(n) | O(n) |
 
 ### 1. Brute force
 _Idea:_ Compare every pair of elements. The outer loop picks an index `i`; the inner loop picks every index `j` **after** it, `range(i + 1, len(nums))`, so each pair is looked at once and no element is compared with itself. The moment `nums[i] == nums[j]`, return `True`. If both loops finish without a match, every element is distinct: return `False`. `nums` isn't sorted, so there is no shortcut: a duplicate can be anywhere.
@@ -159,6 +160,37 @@ Review notes:
 - `if not nums: return False` is correct but not needed: for an empty list `range(1, 0)` is empty, the loop never runs, and the method reaches `return False` anyway. Keeping the explicit check is fine as documentation.
 - `sorted()` was the right choice. `nums.sort()` would be O(1) extra space but changes the caller's list, which the tests reject.
 - Style nits: `sorted_nums[i -1]` reads better as `[i - 1]`, and the first comment line is indented one space too far.
+
+### 3. Hash set, one pass
+_Idea:_ Remember every value seen so far in a set. Before adding a value, ask the set whether it is already there: if yes, that is a duplicate and the answer is `True` immediately; if the loop finishes, every value was distinct.
+
+**Complexity:** one pass over `nums`, and each `in` / `add` on a set is O(1) on average (a set is a hash table): O(n) time. The set can grow to n values: O(n) extra space. It stops at the first repeat, so a duplicate near the front is found almost at once. Timing on 100,000 distinct numbers (worst case, no early exit, best of 3): 30.5 ms against 60.8 ms for sorting.
+
+#### Code walkthrough: Approach 3
+
+| Element | What it does |
+|---|---|
+| `seen = set()` | An empty set. `{}` would be an empty **dict**, so an empty set has to be written `set()`. |
+| `for num in nums:` | Visits each value once, left to right; `nums` itself is never changed. |
+| `if num in seen:` | Membership test. On a set it is a hash lookup, O(1) on average; on a list the same `in` would scan the whole list, O(n). |
+| `return True` | A repeat was found, so the function ends here without looking at the rest. |
+| `seen.add(num)` | Remember this value for the following rounds. Adding a value that is already there does nothing (sets hold each value once). |
+| `return False` | After the loop: no value was seen twice. An empty list skips the loop and lands here. |
+
+**Trace for `nums = [1, 2, 3, 1]`**
+
+| `num` | `seen` before | `num in seen`? | Action |
+|---|---|---|---|
+| 1 | `{}` | no | add → `{1}` |
+| 2 | `{1}` | no | add → `{1, 2}` |
+| 3 | `{1, 2}` | no | add → `{1, 2, 3}` |
+| 1 | `{1, 2, 3}` | yes | `return True` |
+
+**Tests:** passes all 22 tests in `test_contains_duplicate.py` for this approach (89 in all with approaches 1 and 2; approach 4 is skipped until written).
+
+Review notes:
+- Clean and idiomatic: this is the version an interviewer expects.
+- Trade-off against approach 2: twice as fast here and O(n) instead of O(n log n), and both use O(n) extra memory: the set here, the sorted copy from `sorted()` there (the in-place `nums.sort()` is not allowed because `nums` must stay unchanged).
 
 ## Mistakes / edge cases
 - Starting the inner loop at `0` (`range(len(nums))`) makes `j` reach `i`, and `nums[i] == nums[i]` is always true: every non-empty list would return `True`. Starting at `i + 1` is what makes it correct.
