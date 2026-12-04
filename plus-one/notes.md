@@ -11,9 +11,9 @@ Example: `[1, 2, 9]` → `[1, 3, 0]`; `[9, 9]` → `[1, 0, 0]`.
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | String conversion (Day 5) | O(n) | O(n) |
-| 2 | Using map() (Day 6) | O(n) | O(n) |
-| 3 | Carry from the right (in place) (Day 6) | O(n) worst, O(1) typical | O(1) extra (O(n) if all 9s) |
+| 1 | String conversion (Day 4) | O(n) | O(n) |
+| 2 | Using map() (Day 5) | O(n) | O(n) |
+| 3 | Carry from the right (in place) (Day 5) | O(n) worst, O(1) typical | O(1) extra (O(n) if all 9s) |
 
 ### 1. String conversion
 _Idea:_ Let Python do the arithmetic. Glue the digits into one string (`[1, 2, 9]` → `"129"`), convert it to an int, add 1 (`130`), convert back to a string, and turn each character into a digit (`[1, 3, 0]`). Carries, including the all-9s case where the number gets longer, are handled by `+ 1` for free. O(n) time and O(n) space for the string and the new list, n = number of digits.

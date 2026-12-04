@@ -13,8 +13,8 @@ n = number of strings, m = length of the common prefix (at most the shortest str
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | Nested loops (character by character) (Day 6) | O(S) | O(m) |
-| 2 | Shrink with startswith() (Day 6) | O(n · L) checks, O(L²) worst | O(L) |
+| 1 | Nested loops (character by character) (Day 5) | O(S) | O(m) |
+| 2 | Shrink with startswith() (Day 5) | O(n · L) checks, O(L²) worst | O(L) |
 
 ### 1. Nested loops (character by character)
 _Idea:_ This is **vertical scanning**: compare the strings one column at a time. The outer loop picks position `i` in the first string; the inner loop checks that every other string has the same character at `i`. The first string that is too short or has a different character ends the search, and everything matched so far is the answer. If the outer loop finishes, the whole first string is the prefix.

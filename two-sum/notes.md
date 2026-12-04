@@ -10,7 +10,7 @@ Given a list of integers `nums` and an integer `target`, return the indices of t
 | # | Approach | Time | Space |
 |---|----------|------|-------|
 | 1 | Brute force, check every pair (Day 1) | O(n²) | O(1) |
-| 2 | One-pass hash map (Day 2) | O(n) | O(n) |
+| 2 | One-pass hash map (Day 1) | O(n) | O(n) |
 
 ### 1. Brute force
 _Idea:_ Check every pair `(i, j)` with `i < j` and return the first pair whose values add up to `target`. Simple and needs no extra memory, but the nested loops make it O(n²).

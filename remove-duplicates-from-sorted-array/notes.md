@@ -11,9 +11,9 @@ Example: `[0, 0, 1, 1, 1, 2, 2, 3, 3, 4]` → `k = 5`, `nums[:5] = [0, 1, 2, 3, 
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | New list (not in place) (Day 4) | O(n²) | O(n) |
-| 2 | Two pointers (in place, sorted) (Day 4) | O(n) | O(1) |
-| 3 | In place, unsorted input (Day 5) | O(n) | O(n) |
+| 1 | New list (not in place) (Day 3) | O(n²) | O(n) |
+| 2 | Two pointers (in place, sorted) (Day 3) | O(n) | O(1) |
+| 3 | In place, unsorted input (Day 4) | O(n) | O(n) |
 
 ### 1. New list (not in place)
 _Idea:_ Start with an empty `new_list`. Walk `nums`, and append each value that isn't already in `new_list`. `nums` itself is never changed, and the method returns the new list.

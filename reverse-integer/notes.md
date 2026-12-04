@@ -16,9 +16,9 @@ A signed 32-bit integer is stored in 32 bits, one of which is the sign, so it ru
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | String reversal (Day 14) | O(d) | O(d) |
-| 2 | Digit by digit with math, range check at the end (Day 15) | O(d) | O(1) |
-| 3 | Digit by digit with math, overflow check before each step (Day 16) | O(d) | O(1) |
+| 1 | String reversal (Day 11) | O(d) | O(d) |
+| 2 | Digit by digit with math, range check at the end (Day 11) | O(d) | O(1) |
+| 3 | Digit by digit with math, overflow check before each step (Day 11) | O(d) | O(1) |
 
 d = number of digits (at most 10 for a 32-bit number, so in practice constant).
 

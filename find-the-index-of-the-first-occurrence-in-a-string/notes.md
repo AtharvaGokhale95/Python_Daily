@@ -11,8 +11,8 @@ Example: `haystack = "sadbutsad"`, `needle = "sad"` → `0`; `haystack = "leetco
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | Built-in method (Day 8) | O(n + m) in practice | O(1) |
-| 2 | For loop, slice and compare (Day 8) | O(n · m) worst case | O(m) |
+| 1 | Built-in method (Day 6) | O(n + m) in practice | O(1) |
+| 2 | For loop, slice and compare (Day 6) | O(n · m) worst case | O(m) |
 
 ### 1. Built-in method
 _Idea:_ `str.find(needle)` already does this search: it returns the index of the first match, or `-1` if there is none, which is exactly the required output. `str.index(needle)` does the same search but raises `ValueError` when nothing is found, so it would need a `try / except` to return `-1`.

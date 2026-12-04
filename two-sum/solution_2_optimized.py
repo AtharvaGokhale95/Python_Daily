@@ -1,5 +1,5 @@
 """
-Day 002 - Two Sum (Arrays & Hashing) | Approach 2: One-pass hash map.
+Day 1 - Two Sum (Arrays & Hashing) | Approach 2: One-pass hash map.
 Topic: Arrays & Hashing | Difficulty: Easy
 https://leetcode.com/problems/two-sum/
 

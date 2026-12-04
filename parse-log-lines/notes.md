@@ -15,8 +15,8 @@ Valid = single spaces between the parts; a real `YYYY-MM-DD HH:MM:SS` moment; LE
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | Split (Day 11) | O(total characters), dominated by `strptime` | O(output) |
-| 2 | Regular expression (Day 19) | O(total characters), dominated by `strptime` | O(output) |
+| 1 | Split (Day 8) | O(total characters), dominated by `strptime` | O(output) |
+| 2 | Regular expression (Day 14) | O(total characters), dominated by `strptime` | O(output) |
 
 ### 1. Split
 _Idea:_ A helper `_parse_line` handles one line and returns a record or `None`. It strips the line and calls `split(" ", 4)`: at most 4 cuts, so there are at most 5 parts and the message (the 5th) stays whole even though it contains spaces. It then rejects the line on the first failed check: not exactly 5 parts, unknown level, service not wrapped in `[...]` with something inside, date/time not 10/8 characters, or `strptime` raising `ValueError`. `parseLogs` collects the non-`None` results.

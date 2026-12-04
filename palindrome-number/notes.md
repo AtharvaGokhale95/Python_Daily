@@ -11,9 +11,9 @@ Given an integer `x`, return `True` if `x` is a palindrome, and `False` otherwis
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | String reversal (Day 3) | O(d) | O(d) |
-| 2 | Two pointers (Day 3) | O(d) | O(d) |
-| 3 | Reverse half the number (Day 3) | O(d) | O(1) |
+| 1 | String reversal (Day 2) | O(d) | O(d) |
+| 2 | Two pointers (Day 2) | O(d) | O(d) |
+| 3 | Reverse half the number (Day 2) | O(d) | O(1) |
 
 ### 1. String reversal
 _Idea:_ Turn `x` into a string with `str(x)`, reverse it with the slice `[::-1]`, and compare the two. Building the string and its reversed copy takes O(d) time and O(d) extra space.

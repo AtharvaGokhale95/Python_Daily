@@ -11,7 +11,7 @@ Example: `"LVIII"` → `58`; `"MCMXCIV"` → `1994`.
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | Single pass with a value map (Day 7) | O(n) | O(1) |
+| 1 | Single pass with a value map (Day 6) | O(n) | O(1) |
 
 ### 1. Single pass with a value map
 _Idea:_ Look each symbol up in a dict and walk the numeral **from right to left**, remembering the value just processed (`previous`). If the current symbol is at least as large as `previous`, add it; if it's smaller, it's the "before" part of a subtraction pair (the `I` in `IV`, the `X` in `XC`), so subtract it. Walking backwards means you never need to look ahead.

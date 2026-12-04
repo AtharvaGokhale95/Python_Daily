@@ -11,9 +11,9 @@ Example: `a = "11"`, `b = "1"` → `"100"`; `a = "1010"`, `b = "1011"` → `"101
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | Built-in conversion (Day 9) | O(n + m) | O(n + m) |
-| 2 | Carry from the right, padded with zfill (Day 10) | O(n) | O(n) |
-| 3 | Carry without padding, two indices (Day 11) | O(max(n, m)) | O(max(n, m)) |
+| 1 | Built-in conversion (Day 6) | O(n + m) | O(n + m) |
+| 2 | Carry from the right, padded with zfill (Day 7) | O(n) | O(n) |
+| 3 | Carry without padding, two indices (Day 8) | O(max(n, m)) | O(max(n, m)) |
 
 ### 1. Built-in conversion
 _Idea:_ Let Python do the base conversion both ways: `int(a, 2)` and `int(b, 2)` read the binary strings as ordinary integers, `+` adds them, `bin()` writes the sum back out in binary, and `.removeprefix("0b")` drops the `0b` that `bin()` puts in front.

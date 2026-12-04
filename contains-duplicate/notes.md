@@ -13,10 +13,10 @@ Rules in this repo: `nums` must be left unchanged, an empty list returns `False`
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | Brute force (Day 12) | O(n²) | O(1) |
-| 2 | Sort, then compare neighbours (Day 13) | O(n log n) | O(n) |
-| 3 | Hash set, one pass (Day 20) | O(n) | O(n) |
-| 4 | Set length comparison (Day 15, logged on 11-28 at his request) | O(n) | O(n) |
+| 1 | Brute force (Day 9) | O(n²) | O(1) |
+| 2 | Sort, then compare neighbours (Day 10) | O(n log n) | O(n) |
+| 3 | Hash set, one pass (Day 15) | O(n) | O(n) |
+| 4 | Set length comparison (Day 11, solved 12-03, logged on Fri 11-27) | O(n) | O(n) |
 
 ### 1. Brute force
 _Idea:_ Compare every pair of elements. The outer loop picks an index `i`; the inner loop picks every index `j` **after** it, `range(i + 1, len(nums))`, so each pair is looked at once and no element is compared with itself. The moment `nums[i] == nums[j]`, return `True`. If both loops finish without a match, every element is distinct: return `False`. `nums` isn't sorted, so there is no shortcut: a duplicate can be anywhere.

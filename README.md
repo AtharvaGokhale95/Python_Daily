@@ -1,8 +1,8 @@
 # Python_Daily
 
-One Python DSA problem a day. For each problem I write a brute-force solution first, then optimize it step by step, with time and space complexity for every approach.
+At least one Python DSA problem every weekday (Mon–Fri); weekends are for revisits. For each problem I write a brute-force solution first, then optimize it step by step, with time and space complexity for every approach. A problem solved on a Saturday or Sunday is logged on the Friday before, so the Day numbers count weekdays.
 
-**Started:** Nov 14, 2026
+**Started:** Nov 13, 2026
 
 **Roadmap:** [ROADMAP.md](ROADMAP.md) lists the 108 Python DSA problems (Set 1) I'm working through, grouped by pattern, plus 14 testing and A/B-testing problems I do 1–2 a week, with my progress.
 
@@ -10,30 +10,30 @@ One Python DSA problem a day. For each problem I write a brute-force solution fi
 
 | Day | Date | Problem | Topic | Pattern | Difficulty | Solutions | Folder |
 |----:|------|---------|-------|---------|------------|-----------:|--------|
-| 1 | 2026-11-14 | [Two Sum](https://leetcode.com/problems/two-sum/): brute force | Arrays & Hashing | Complement lookup in a dict | Easy | 1 | [two-sum](two-sum/) |
-| 2 | 2026-11-15 | [Two Sum](https://leetcode.com/problems/two-sum/): one-pass hash map | Arrays & Hashing | Complement lookup in a dict | Easy | 1 | [two-sum](two-sum/) |
-| 3 | 2026-11-16 | [Palindrome Number](https://leetcode.com/problems/palindrome-number/): string reversal, two pointers, reverse half | Math | Digit reversal with % and // | Easy | 3 | [palindrome-number](palindrome-number/) |
-| 4 | 2026-11-17 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/): new list, two pointers | Two Pointers | Read/write pointers | Easy | 2 | [remove-duplicates-from-sorted-array](remove-duplicates-from-sorted-array/) |
-| 5 | 2026-11-18 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/): in place, unsorted input | Two Pointers | Read/write pointers | Easy | 1 | [remove-duplicates-from-sorted-array](remove-duplicates-from-sorted-array/) |
-| 5 | 2026-11-18 | [Plus One](https://leetcode.com/problems/plus-one/): string conversion | Math | Carry from the right | Easy | 1 | [plus-one](plus-one/) |
-| 6 | 2026-11-19 | [Plus One](https://leetcode.com/problems/plus-one/): map, carry | Math | Carry from the right | Easy | 2 | [plus-one](plus-one/) |
-| 6 | 2026-11-19 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/): nested loops, startswith | Strings | Vertical / horizontal scan | Easy | 2 | [longest-common-prefix](longest-common-prefix/) |
-| 7 | 2026-11-20 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/): single pass | Math | Value map + look-ahead | Easy | 1 | [roman-to-integer](roman-to-integer/) |
-| 8 | 2026-11-21 | [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/): built-in method, for loop | Strings | Substring search: slide and compare | Easy | 2 | [find-the-index-of-the-first-occurrence-in-a-string](find-the-index-of-the-first-occurrence-in-a-string/) |
-| 9 | 2026-11-22 | [Add Binary](https://leetcode.com/problems/add-binary/): built-in conversion | Math | Carry from the right, base 2 | Easy | 1 | [add-binary](add-binary/) |
-| 10 | 2026-11-23 | [Add Binary](https://leetcode.com/problems/add-binary/): padded carry | Math | Carry from the right, base 2 | Easy | 1 | [add-binary](add-binary/) |
-| 11 | 2026-11-24 | [Add Binary](https://leetcode.com/problems/add-binary/): carry without padding | Math | Carry from the right, base 2 | Easy | 1 | [add-binary](add-binary/) |
-| 11 | 2026-11-24 | Parse Log Lines (data Python): split | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
-| 12 | 2026-11-25 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): brute force | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
-| 13 | 2026-11-26 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): sort, then compare neighbours | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
-| 14 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): string reversal | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
-| 15 | 2026-11-28 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): digit by digit with math, range check at the end | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
-| 15 | 2026-11-28 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): set length comparison | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
-| 16 | 2026-11-29 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): digit by digit with math, overflow check before each step | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
-| 17 | 2026-11-30 | Descriptive Stats from Scratch (data Python): loops and sorted | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
-| 18 | 2026-12-01 | Descriptive Stats from Scratch (data Python): the statistics module | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
-| 19 | 2026-12-02 | Parse Log Lines (data Python): regular expression | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
-| 20 | 2026-12-03 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): hash set, one pass | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
+| 1 | 2026-11-13 | [Two Sum](https://leetcode.com/problems/two-sum/): brute force | Arrays & Hashing | Complement lookup in a dict | Easy | 1 | [two-sum](two-sum/) |
+| 1 | 2026-11-13 | [Two Sum](https://leetcode.com/problems/two-sum/): one-pass hash map | Arrays & Hashing | Complement lookup in a dict | Easy | 1 | [two-sum](two-sum/) |
+| 2 | 2026-11-16 | [Palindrome Number](https://leetcode.com/problems/palindrome-number/): string reversal, two pointers, reverse half | Math | Digit reversal with % and // | Easy | 3 | [palindrome-number](palindrome-number/) |
+| 3 | 2026-11-17 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/): new list, two pointers | Two Pointers | Read/write pointers | Easy | 2 | [remove-duplicates-from-sorted-array](remove-duplicates-from-sorted-array/) |
+| 4 | 2026-11-18 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/): in place, unsorted input | Two Pointers | Read/write pointers | Easy | 1 | [remove-duplicates-from-sorted-array](remove-duplicates-from-sorted-array/) |
+| 4 | 2026-11-18 | [Plus One](https://leetcode.com/problems/plus-one/): string conversion | Math | Carry from the right | Easy | 1 | [plus-one](plus-one/) |
+| 5 | 2026-11-19 | [Plus One](https://leetcode.com/problems/plus-one/): map, carry | Math | Carry from the right | Easy | 2 | [plus-one](plus-one/) |
+| 5 | 2026-11-19 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/): nested loops, startswith | Strings | Vertical / horizontal scan | Easy | 2 | [longest-common-prefix](longest-common-prefix/) |
+| 6 | 2026-11-20 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/): single pass | Math | Value map + look-ahead | Easy | 1 | [roman-to-integer](roman-to-integer/) |
+| 6 | 2026-11-20 | [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/): built-in method, for loop | Strings | Substring search: slide and compare | Easy | 2 | [find-the-index-of-the-first-occurrence-in-a-string](find-the-index-of-the-first-occurrence-in-a-string/) |
+| 6 | 2026-11-20 | [Add Binary](https://leetcode.com/problems/add-binary/): built-in conversion | Math | Carry from the right, base 2 | Easy | 1 | [add-binary](add-binary/) |
+| 7 | 2026-11-23 | [Add Binary](https://leetcode.com/problems/add-binary/): padded carry | Math | Carry from the right, base 2 | Easy | 1 | [add-binary](add-binary/) |
+| 8 | 2026-11-24 | [Add Binary](https://leetcode.com/problems/add-binary/): carry without padding | Math | Carry from the right, base 2 | Easy | 1 | [add-binary](add-binary/) |
+| 8 | 2026-11-24 | Parse Log Lines (data Python): split | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
+| 9 | 2026-11-25 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): brute force | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
+| 10 | 2026-11-26 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): sort, then compare neighbours | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
+| 11 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): string reversal | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
+| 11 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): digit by digit with math, range check at the end | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
+| 11 | 2026-11-27 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): set length comparison | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
+| 11 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): digit by digit with math, overflow check before each step | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
+| 12 | 2026-11-30 | Descriptive Stats from Scratch (data Python): loops and sorted | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
+| 13 | 2026-12-01 | Descriptive Stats from Scratch (data Python): the statistics module | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
+| 14 | 2026-12-02 | Parse Log Lines (data Python): regular expression | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
+| 15 | 2026-12-03 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): hash set, one pass | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
 
 ## How the repo is organized
 

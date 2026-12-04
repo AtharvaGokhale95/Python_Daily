@@ -19,8 +19,8 @@ Rules in this repo: `data` must be a non-empty list of ints/floats and is never 
 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
-| 1 | From scratch: loops, `sorted()`, a dict of counts (Day 17) | O(n log n) | O(n) |
-| 2 | The `statistics` module (Day 18) | O(n log n) | O(n) |
+| 1 | From scratch: loops, `sorted()`, a dict of counts (Day 12) | O(n log n) | O(n) |
+| 2 | The `statistics` module (Day 13) | O(n log n) | O(n) |
 
 ### 1. From scratch (loops and sorted)
 _Idea:_ Build each statistic from its definition. `mean` adds the values in a loop and divides by the count. `median` sorts a copy and takes the middle (or the mean of the two middle values). `mode` counts each value in a dict and returns the smallest value that has the highest count. `std` is the square root of the average squared distance from the mean. `percentile` finds a position in the sorted data and blends the two neighbouring values.
