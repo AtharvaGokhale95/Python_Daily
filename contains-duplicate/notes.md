@@ -16,6 +16,7 @@ Rules in this repo: `nums` must be left unchanged, an empty list returns `False`
 | 1 | Brute force (Day 12) | O(n²) | O(1) |
 | 2 | Sort, then compare neighbours (Day 13) | O(n log n) | O(n) |
 | 3 | Hash set, one pass (Day 20) | O(n) | O(n) |
+| 4 | Set length comparison (Day 15, logged on 11-28 at his request) | O(n) | O(n) |
 
 ### 1. Brute force
 _Idea:_ Compare every pair of elements. The outer loop picks an index `i`; the inner loop picks every index `j` **after** it, `range(i + 1, len(nums))`, so each pair is looked at once and no element is compared with itself. The moment `nums[i] == nums[j]`, return `True`. If both loops finish without a match, every element is distinct: return `False`. `nums` isn't sorted, so there is no shortcut: a duplicate can be anywhere.
@@ -191,6 +192,27 @@ _Idea:_ Remember every value seen so far in a set. Before adding a value, ask th
 Review notes:
 - Clean and idiomatic: this is the version an interviewer expects.
 - Trade-off against approach 2: twice as fast here and O(n) instead of O(n log n), and both use O(n) extra memory: the set here, the sorted copy from `sorted()` there (the in-place `nums.sort()` is not allowed because `nums` must stay unchanged).
+
+### 4. Set length comparison
+_Idea:_ `set(nums)` keeps each value once. If every value is distinct, the set has as many items as the list; if any value repeats, the set is shorter. So compare the two lengths.
+
+**Complexity:** building the set reads all n values, each insert O(1) on average: O(n) time, O(n) extra space for the set. Unlike approach 3 it never stops early: it always builds the full set. Timing (100,000 distinct numbers, best of 3): 17.2 ms against 31.6 ms for the hash-set loop, because `set(nums)` runs in C while the loop runs in Python. With a duplicate at the very front the loop wins (it stops at once, while `set(nums)` still reads everything); with `_validate` included both are dominated by its O(n) type check.
+
+#### Code walkthrough: Approach 4
+
+| Element | What it does |
+|---|---|
+| `nums_set = set(nums)` | `set(iterable)` builds a new set from the list; duplicates collapse into one item. `nums` itself is unchanged (a new object is built). |
+| `len(nums) == len(nums_set)` | `len()` counts items; equal lengths mean nothing was dropped, so every value was distinct. |
+| `return False` / `return True` | Distinct → `False`; otherwise a value repeated → `True`. An empty list gives `len 0 == len 0` → `False`, as the rules say. |
+
+**Trace:** `[1, 2, 3, 1]` → `set` is `{1, 2, 3}` (length 3) vs list length 4 → not equal → `True`. `[1, 2, 3]` → lengths 3 and 3 → `False`.
+
+**Tests:** passes all 22 tests in `test_contains_duplicate.py` for this approach (111 in all; every approach now passes).
+
+Review notes:
+- The `if ... return False / return True` pair can be one line: `return len(set(nums)) != len(nums)`. A comparison already gives `True` or `False`, so return it directly.
+- Shortest and, for typical inputs, fastest in Python; approach 3 is better when duplicates tend to appear early or when the input is a stream that can't be held all at once.
 
 ## Mistakes / edge cases
 - Starting the inner loop at `0` (`range(len(nums))`) makes `j` reach `i`, and `nums[i] == nums[i]` is always true: every non-empty list would return `True`. Starting at `i + 1` is what makes it correct.

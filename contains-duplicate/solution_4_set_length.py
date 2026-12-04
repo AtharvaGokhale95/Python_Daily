@@ -10,8 +10,8 @@ Rules for every approach:
 - nums must be left unchanged (the tests check this).
 - An empty list has no duplicates: return False.
 
-Idea: TODO (set(nums) drops repeated values, so it is shorter than the list exactly when a duplicate exists; compare len(set(nums)) with len(nums) in one line)
-Time: O(?) | Space: O(?)
+Idea: set(nums) keeps each value once, so it is shorter than nums exactly when some value repeats. Build the set and compare the two lengths: equal means every value is distinct (False), shorter means a duplicate (True).
+Time: O(n) | Space: O(n) (the set holds up to n values)
 """
 
 
@@ -29,8 +29,14 @@ class Solution:
             True if some value appears two or more times, otherwise False.
         """
         self._validate(nums)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # converted nums into a set where there will be no duplicates
+        nums_set = set(nums)
+        
+        if len(nums) == len(nums_set):
+            return False
+        return True
+        
 
     @staticmethod
     def _validate(nums: list[int]) -> None:

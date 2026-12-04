@@ -2,7 +2,7 @@
 
 108 Python DSA problems, grouped by pattern, plus 14 testing and A/B-testing problems (groups 18–19, done 1–2 a week alongside the DSA groups), to finish before applying for Data Scientist and Data Engineer roles. I solve them top to bottom, one group at a time: the easy problems teach the pattern's template, the mediums teach its variations. Most are LeetCode problems; the rest are data-Python problems (group-by, dedupe, sessionizing …), object-oriented Python exercises (classes, inheritance, exceptions, special methods) and data structures built from scratch. Machine learning is practised separately, not here.
 
-**Progress:** 11 / 122 solved · 1 in progress · 0 mastered
+**Progress:** 12 / 122 solved · 0 in progress · 0 mastered
 
 **Mastery rule:** every solved problem is re-solved from a blank file, without notes, 7, 14 and 21 days after I first solve it. Three clean re-solves = mastered; needing help restarts the schedule. At most one revisit a day: when two fall on the same day, the later one moves to the next free day.
 
@@ -13,7 +13,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 | 1 | [Math & Strings](#1-math--strings) | 9/10 |
 | 2 | [Dictionaries (Hash Maps)](#2-dictionaries-hash-maps) | 0/8 |
 | 3 | [NumPy (Arrays for Data Work)](#3-numpy-arrays-for-data-work) | 0/8 |
-| 4 | [Arrays & Hashing](#4-arrays--hashing) | 1/10 |
+| 4 | [Arrays & Hashing](#4-arrays--hashing) | 2/10 |
 | 5 | [Two Pointers](#5-two-pointers) | 1/7 |
 | 6 | [Sliding Window](#6-sliding-window) | 0/6 |
 | 7 | [Prefix Sum](#7-prefix-sum) | 0/3 |
@@ -79,12 +79,12 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 
 ## 4. Arrays & Hashing
 
-**Spot it:** "Seen before?", "count", "group by" → dict, set, Counter. · 1/10 solved
+**Spot it:** "Seen before?", "count", "group by" → dict, set, Counter. · 2/10 solved
 
 | # | Problem | Pattern | Difficulty | Status | Solution |
 |--:|---|---|---|:-:|---|
 | 27 | [Two Sum](https://leetcode.com/problems/two-sum/) · LC 1 | Complement lookup in a dict | Easy | ✅ | [two-sum](two-sum/) |
-| 28 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) · LC 217 | Set membership | Easy | 🚧 | [contains-duplicate](contains-duplicate/) |
+| 28 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) · LC 217 | Set membership | Easy | ✅ | [contains-duplicate](contains-duplicate/) |
 | 29 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) · LC 242 | Frequency count (Counter) | Easy | ⬜ |  |
 | 30 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) · LC 49 | Group by a canonical key | Medium | ⬜ |  |
 | 31 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) · LC 347 | Count + bucket sort | Medium | ⬜ |  |
