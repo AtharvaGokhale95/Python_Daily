@@ -98,3 +98,9 @@ class Solution:
             raise TypeError(f"lines must be a list, got {type(lines).__name__}")
         if not all(isinstance(line, str) for line in lines):
             raise TypeError("every element of lines must be a str")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    lines = ["2026-11-24 10:41:07 ERROR [auth] Invalid token for user=42", "not a log line"]
+    print(s.parseLogs(lines))   # [{'timestamp': '2026-11-24T10:41:07', 'level': 'ERROR', 'service': 'auth', 'message': 'Invalid token for user=42'}]

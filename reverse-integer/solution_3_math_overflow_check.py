@@ -68,3 +68,11 @@ class Solution:
             raise TypeError(f"x must be an int, got {type(x).__name__}")
         if not -2**31 <= x <= 2**31 - 1:
             raise ValueError(f"x must fit in a signed 32-bit integer, got {x}")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.reverse(123))   # 321
+    print(s.reverse(-123))   # -321
+    print(s.reverse(120))   # 21
+    print(s.reverse(1534236469))   # 0

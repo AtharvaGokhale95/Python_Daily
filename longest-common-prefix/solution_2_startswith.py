@@ -52,3 +52,9 @@ class Solution:
             raise TypeError("Every element in strs must be a str")
         if len(strs) == 0:
             raise ValueError("strs must not be empty")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(repr(s.longestCommonPrefix(["flower", "flow", "flight"])))   # 'fl'
+    print(repr(s.longestCommonPrefix(["dog", "racecar", "car"])))   # ''

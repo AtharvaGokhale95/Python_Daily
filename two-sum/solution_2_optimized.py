@@ -56,3 +56,9 @@ class Solution:
             raise TypeError(f"Every element in nums must be an int")
         if not isinstance(target, int):
             raise TypeError(f"target must be an int, got {type(target).__name__}")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.twoSum([2, 7, 11, 15], 9))   # [0, 1]
+    print(s.twoSum([3, 2, 4], 6))   # [1, 2]

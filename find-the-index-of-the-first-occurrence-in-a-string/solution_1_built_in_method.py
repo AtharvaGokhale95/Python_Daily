@@ -47,3 +47,9 @@ class Solution:
             raise TypeError(f"needle must be a str, got {type(needle).__name__}")
         if not haystack or not needle:
             raise ValueError("haystack and needle must not be empty")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.strStr("sadbutsad", "sad"))   # 0
+    print(s.strStr("leetcode", "leeto"))   # -1

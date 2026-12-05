@@ -44,17 +44,17 @@ Python_Daily/
 ├── pytest.ini                  # tells pytest where helpers.py is
 ├── .github/workflows/tests.yml # runs pytest on every push
 └── problem-name/
-    ├── solution_1_<name>.py    # first approach: just the Solution class
+    ├── solution_1_<name>.py    # first approach: the Solution class + a short __main__ demo
     ├── solution_2_<name>.py    # each further approach in its own file
     ├── revisits/
-    │   └── revisit_N_YYYY-MM-DD.py   # re-solve: one method per approach
+    │   └── revisit_N_YYYY-MM-DD.py   # re-solve on a Saturday: one method per approach
     ├── test_problem_name.py    # tests every solution file and revisit method
     └── notes.md                # problem, approach comparison, mistakes, key takeaway
 ```
 
 [PYTHON_REFERENCE.md](PYTHON_REFERENCE.md) is a short cheat sheet of the less-common Python used in these solutions.
 
-Re-solves (revisits) go in `problem-name/revisits/revisit_N_YYYY-MM-DD.py`: written from a blank file 7, 14 and 21 days after the first solve (at most one revisit a day; clashes move to the next free day), with every approach as its own method (e.g. `twoSum_brute_force`, `twoSum_hash_map`). The problem's test file picks them up automatically. Each problem's `notes.md` has a Revisits table.
+Re-solves (revisits) go in `problem-name/revisits/revisit_N_YYYY-MM-DD.py`, named after the Saturday they're due: the first on the Saturday after the week I solved the problem, then the first Saturday at least 21 days after each revisit. They're written from a blank file, with every approach as its own method (e.g. `twoSum_brute_force`, `twoSum_optimized`). The problem's test file picks them up automatically.
 
 ## Running the tests
 
@@ -63,7 +63,10 @@ pip install -r requirements.txt   # pytest, and numpy for the stats cross-checks
 pytest                  # every problem
 pytest two-sum          # one problem
 pytest two-sum -v       # one line per approach and test case
+python two-sum/solution_1_brute_force.py   # run one file on its own: prints its example results
 ```
+
+Every solved `solution_*.py` ends with an `if __name__ == "__main__":` block that runs the problem's examples (expected output in the comments). It only runs when the file is run directly, never when pytest imports it.
 
 Each `test_*.py` calls `approaches(__file__, "<methodName>")` from `helpers.py`, which imports every `solution_*.py` and every `revisits/revisit_*.py` method in that folder, so one set of test cases checks all of them. A starter that still raises `NotImplementedError` shows as skipped. GitHub Actions runs `pytest` on every push (see the Actions tab).
 

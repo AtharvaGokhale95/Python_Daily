@@ -59,3 +59,10 @@ class Solution:
             raise TypeError(f"nums must be a list, got {type(nums).__name__}")
         if not all(isinstance(num, int) for num in nums):
             raise TypeError("Every element in nums must be an int")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]
+    result = s.removeDuplicates(nums)
+    print(result, nums)   # 5 [0, 1, 2, 3, 4, 2, 2, 3, 3, 4]

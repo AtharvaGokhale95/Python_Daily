@@ -65,3 +65,10 @@ class Solution:
             raise ValueError("s must not be empty")
         if not all(ch in "IVXLCDM" for ch in s):
             raise ValueError(f"s may only contain I, V, X, L, C, D, M, got {s!r}")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.romanToInt("III"))   # 3
+    print(s.romanToInt("LVIII"))   # 58
+    print(s.romanToInt("MCMXCIV"))   # 1994

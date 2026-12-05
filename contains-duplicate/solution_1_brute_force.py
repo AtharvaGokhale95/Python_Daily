@@ -49,3 +49,9 @@ class Solution:
             raise TypeError(f"nums must be a list, got {type(nums).__name__}")
         if not all(isinstance(num, int) for num in nums):
             raise TypeError("Every element in nums must be an int")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.containsDuplicate([1, 2, 3, 1]))   # True
+    print(s.containsDuplicate([1, 2, 3, 4]))   # False

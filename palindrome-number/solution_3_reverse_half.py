@@ -53,3 +53,10 @@ class Solution:
     def _validate(x: int) -> None:
         if not isinstance(x, int):
             raise TypeError(f"x must be an int, got {type(x).__name__}")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.isPalindrome(121))   # True
+    print(s.isPalindrome(-121))   # False
+    print(s.isPalindrome(10))   # False

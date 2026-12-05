@@ -88,3 +88,9 @@ class Solution:
     def _validate(text: str) -> None:
         if not isinstance(text, str):
             raise TypeError(f"text must be a str, got {type(text).__name__}")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.wordFrequency("the cat and the hat. The END!"))   # [('the', 3), ('and', 1), ('cat', 1), ('end', 1), ('hat', 1)]
+    print(s.wordFrequency(""))   # []

@@ -44,3 +44,9 @@ class Solution:
                 raise ValueError(f"{name} must not be empty")
             if not all(ch in "01" for ch in value):
                 raise ValueError(f"{name} may only contain 0 and 1, got {value!r}")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.addBinary("11", "1"))   # 100
+    print(s.addBinary("1010", "1011"))   # 10101

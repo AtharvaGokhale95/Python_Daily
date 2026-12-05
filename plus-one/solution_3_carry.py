@@ -55,3 +55,9 @@ class Solution:
             raise ValueError("digits must not be empty")
         if not all(0 <= d <= 9 for d in digits):
             raise ValueError("Every digit must be between 0 and 9")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.plusOne([1, 2, 3]))   # [1, 2, 4]
+    print(s.plusOne([9, 9]))   # [1, 0, 0]

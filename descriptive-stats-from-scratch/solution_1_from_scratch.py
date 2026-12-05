@@ -120,3 +120,14 @@ class Solution:
             raise TypeError(f"q must be an int, got {type(q).__name__}")
         if not 0 <= q <= 100:
             raise ValueError(f"q must be between 0 and 100, got {q}")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    data = [2, 4, 4, 4, 5, 5, 7, 9]
+    print(s.mean(data))   # 5.0
+    print(s.median(data))   # 4.5
+    print(s.mode(data))   # 4
+    print(s.std(data))   # 2.138089935299395
+    print(s.std(data, sample=False))   # 2.0
+    print(s.percentile(data, 50))   # 4.5
