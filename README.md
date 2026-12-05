@@ -34,6 +34,7 @@ At least one Python DSA problem every weekday (Mon–Fri); weekends are for revi
 | 13 | 2026-12-01 | Descriptive Stats from Scratch (data Python): the statistics module | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
 | 14 | 2026-12-02 | Parse Log Lines (data Python): regular expression | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
 | 15 | 2026-12-03 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): hash set, one pass | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
+| 16 | 2026-12-04 | Word Frequency Counter (data Python): plain dict with an in check | Dictionaries | dict.get / Counter, sort by count then word | Easy | 1 | [word-frequency-counter](word-frequency-counter/) |
 
 ## How the repo is organized
 

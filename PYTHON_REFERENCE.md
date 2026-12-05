@@ -43,6 +43,10 @@ str("3")    # '3'
 **`statistics` module**: `fmean(data)` (always a float, fast) vs `mean(data)` (keeps the input type); `median(data)` (an odd count returns the item itself, so an int stays an int); `multimode(data)` returns a **list of every** most frequent value (`mode(data)` gives only the first); `stdev` (n - 1) vs `pstdev` (n); `quantiles(data, n=100, method="inclusive")` returns 99 cut points, the 1st to 99th percentile (numpy's default linear rule), so `cuts[q - 1]` is the q-th percentile, with the 0th and 100th being `min` and `max`.
 Gotcha: `cuts[-1]` is not an error, it is the last item (the 99th percentile): a negative index counts from the end. `StatisticsError` is a subclass of `ValueError`.
 
+**Sort by several keys: `sorted(d.items(), key=lambda item: (-item[1], item[0]))`**: the key returns a tuple, and tuples compare left to right, so this sorts by count high to low (the minus flips a number into descending order) and breaks ties alphabetically. `lambda x: ...` is a one-expression unnamed function. (For a non-number you want descending, use `reverse=True` or two stable sorts.)
+
+**`str.strip(chars)`**: removes any of `chars` from both ends only, never the middle: `"'don't'".strip("'")` → `"don't"`. `lstrip` / `rstrip` do one end.
+
 **`map(function, iterable)`**: applies the function to every item and returns a **lazy iterator**; wrap it in `list(...)` to get a list. It can only be consumed once.
 ```python
 list(map(int, "130"))          # [1, 3, 0]
@@ -224,7 +228,7 @@ def test_bad_input():
 
 ## Dates
 
-**`re` module basics**: `re.fullmatch(pattern, text)` returns a match only if the **whole** text fits (`re.match` checks just the start, `re.search` looks anywhere); no match gives `None`, so test `if match is None`. Write patterns as raw strings `r"..."` so backslashes survive. Pieces: `\d` digit, `\S` non-whitespace, `.` any character, `+` one or more, `{4}` exactly four, `A|B` either, `\[` a literal bracket, `(...)` a group. A **named group** `(?P<level>ERROR|INFO)` is read back with `match['level']` (same as `match.group('level')`). Adjacent string literals are joined, so a long pattern can be split over lines with comments.
+**`re` module basics**: `re.findall(pattern, text)` returns a list of every match, left to right (with a character class like `[a-z0-9']+` it splits text into words). `re.fullmatch(pattern, text)` returns a match only if the **whole** text fits (`re.match` checks just the start, `re.search` looks anywhere); no match gives `None`, so test `if match is None`. Write patterns as raw strings `r"..."` so backslashes survive. Pieces: `\d` digit, `\S` non-whitespace, `.` any character, `+` one or more, `{4}` exactly four, `A|B` either, `\[` a literal bracket, `(...)` a group. A **named group** `(?P<level>ERROR|INFO)` is read back with `match['level']` (same as `match.group('level')`). Adjacent string literals are joined, so a long pattern can be split over lines with comments.
 
 **`datetime.strptime(text, format)`**: text → `datetime`; raises `ValueError` if the text doesn't match or isn't a real moment (`2026-02-30`, `25:00:00`). Codes: `%Y` year, `%m` month, `%d` day, `%H` hour (24h), `%M` minute, `%S` second. Lenient: `%m`/`%d`/`%H` also accept ONE digit (`"2026-1-5"` passes), so check lengths/shape first. Slow (~10–25 µs a call).
 ```python

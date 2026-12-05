@@ -2,7 +2,7 @@
 
 108 Python DSA problems, grouped by pattern, plus 14 testing and A/B-testing problems (groups 18–19, done 1–2 a week alongside the DSA groups), to finish before applying for Data Scientist and Data Engineer roles. I solve them top to bottom, one group at a time: the easy problems teach the pattern's template, the mediums teach its variations. Most are LeetCode problems; the rest are data-Python problems (group-by, dedupe, sessionizing …), object-oriented Python exercises (classes, inheritance, exceptions, special methods) and data structures built from scratch. Machine learning is practised separately, not here.
 
-**Progress:** 12 / 122 solved · 0 in progress · 0 mastered
+**Progress:** 12 / 122 solved · 1 in progress · 0 mastered
 
 **Mastery rule:** every solved problem is re-solved from a blank file, without notes, on weekends: first on the weekend right after the week I solved it, then on the first weekend at least 21 days after each clean re-solve. Three clean re-solves = mastered; needing help means re-solving it again the next weekend. A late revisit is logged for the weekend it was due (Saturday to end of Sunday), so the schedule doesn't move.
 
@@ -53,7 +53,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 
 | # | Problem | Pattern | Difficulty | Status | Solution |
 |--:|---|---|---|:-:|---|
-| 11 | Word Frequency Counter · data Python | dict.get / Counter, sort by count then word | Easy | ⬜ |  |
+| 11 | Word Frequency Counter · data Python | dict.get / Counter, sort by count then word | Easy | 🚧 | [word-frequency-counter](word-frequency-counter/) |
 | 12 | [Ransom Note](https://leetcode.com/problems/ransom-note/) · LC 383 | Count letters, decrement and compare (Counter) | Easy | ⬜ |  |
 | 13 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) · LC 387 | Count first, then scan in order | Easy | ⬜ |  |
 | 14 | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/) · LC 205 | Two dicts for a one-to-one mapping | Easy | ⬜ |  |
