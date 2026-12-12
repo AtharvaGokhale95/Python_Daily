@@ -21,8 +21,8 @@ Tip: re.findall(r"[a-z0-9']+", text.lower()) gives the raw words; then
 .strip("'") each one. Every approach splits the text the same way; they differ
 in how they COUNT.
 
-Idea: TODO (counts[word] = counts.get(word, 0) + 1: .get returns 0 for a word not seen yet, so no if is needed; sort the same way)
-Time: O(?) | Space: O(?)
+Idea: Find the words with a regex and strip apostrophes from each end, as in approach 1, but count with counts[word] = counts.get(word, 0) + 1: .get returns 0 for a word not seen yet, so no if/else is needed. Then sort counts.items() with key=lambda item: (-item[1], item[0]) so higher counts come first and ties are alphabetical.
+Time: O(n + k log k) | Space: O(n + k)
 """
 
 import re
