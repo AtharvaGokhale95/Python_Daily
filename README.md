@@ -35,6 +35,7 @@ At least one Python DSA problem every weekday (Mon–Fri); weekends are for revi
 | 14 | 2026-12-02 | Parse Log Lines (data Python): regular expression | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
 | 15 | 2026-12-03 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): hash set, one pass | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
 | 16 | 2026-12-04 | Word Frequency Counter (data Python): plain dict with an in check | Dictionaries | dict.get / Counter, sort by count then word | Easy | 1 | [word-frequency-counter](word-frequency-counter/) |
+| 17 | 2026-12-07 | Word Frequency Counter (data Python): dict.get with a default | Dictionaries | dict.get / Counter, sort by count then word | Easy | 2 | [word-frequency-counter](word-frequency-counter/) |
 
 ## How the repo is organized
 

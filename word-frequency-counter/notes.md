@@ -14,6 +14,7 @@ Rules: counting is case-insensitive; a word is a run of letters a-z, digits 0-9 
 | # | Approach | Time | Space |
 |---|----------|------|-------|
 | 1 | Plain dict with an `in` check (Day 16) | O(n + k log k) | O(n + k) |
+| 2 | `dict.get` with a default (Day 17) | O(n + k log k) | O(n + k) |
 
 n = total words, k = distinct words.
 
@@ -46,6 +47,31 @@ _Idea:_ Pull the raw words out with a regex, strip apostrophes from both ends, a
 Review notes:
 - Clean and well commented; the long comment on the sort key is a good explanation to keep.
 - A non-ASCII letter splits a word (`"café"` → `"caf"`), because the class only lists a-z. That follows the rule as written; `[^\W_]` or `\w` would keep accented letters.
+
+### 2. `dict.get` with a default
+_Idea:_ Same regex split and apostrophe strip as approach 1, but the counting is one line: `counts[word] = counts.get(word, 0) + 1`. `.get(word, 0)` returns the current count, or `0` if the word hasn't been seen, so there is no `in` check and no `if/else`. Then the same sort.
+
+**Complexity:** identical to approach 1: O(n) to count (`.get` and the assignment are O(1) on average) plus O(k log k) to sort; space O(n + k). Timing: 1,000,000 words in 0.26 s.
+
+#### Code walkthrough: Approach 2
+
+| Element | What it does |
+|---|---|
+| `counts.get(final_word, 0)` | `dict.get(key, default)` returns the value for `key`, or `default` when the key is missing; unlike `counts[key]` it never raises `KeyError`. |
+| `counts[final_word] = ... + 1` | Evaluates the right side first (current count + 1), then stores it, creating the key if needed. This replaces approach 1's `if ... in counts / += 1 / else = 1`. |
+| `self._validate(text)` | Calls the helper that raises `TypeError` for a non-str; `self.` is how a method calls another method of the same object. |
+| `@staticmethod` | A method that doesn't need `self`, so it can be called as `self._validate(text)` without using the instance. |
+| `isinstance(text, str)` | True if `text` is a `str`. `not` flips it, so the `raise` runs for anything else. |
+| `raise TypeError(f"... {type(text).__name__}")` | Stops the function with a `TypeError`; the f-string shows the type's name (e.g. `int`) in the message. |
+| `if __name__ == "__main__":` | Runs the demo prints only when the file is run directly with `python file.py`, not when tests import it. |
+
+The regex, `strip("'")`, `continue` and `sorted(..., key=lambda ...)` lines are the same as approach 1 (see its walkthrough).
+
+**Tests:** passes all 23 of Claude's reference tests on the first try.
+
+Review notes:
+- Clear comments, including the explanation of the sort key.
+- Same non-ASCII behaviour as approach 1 (`"café"` → `"caf"`), which follows the a-z rule.
 
 ## Mistakes / edge cases
 - `counts[w] += 1` on a key that doesn't exist yet raises `KeyError`: the `in` check (or `.get`, `defaultdict`, `Counter` in the other approaches) is what prevents it.
