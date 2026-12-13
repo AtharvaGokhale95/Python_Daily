@@ -59,7 +59,7 @@ class Solution:
             # strip() only removes chars from the ends of the string 
             final_word = word.strip("'")     # strip single inverted commas at end of the word: hello'       
 
-            if not final_word:                    # strip() will "''" -> ""  : This will be dropped                 
+            if not final_word:               # strip() will "''" -> ""  : This will be dropped                 
                 continue
             
             if final_word in counts:
