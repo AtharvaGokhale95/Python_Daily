@@ -10,34 +10,34 @@ At least one Python DSA problem every weekday (Mon–Fri); weekends are for revi
 
 | Day | Date | Problem | Topic | Pattern | Difficulty | Solutions | Folder |
 |----:|------|---------|-------|---------|------------|-----------:|--------|
-| 1 | 2026-11-13 | [Two Sum](https://leetcode.com/problems/two-sum/): brute force | Arrays & Hashing | Complement lookup in a dict | Easy | 1 | [two-sum](two-sum/) |
-| 1 | 2026-11-13 | [Two Sum](https://leetcode.com/problems/two-sum/): one-pass hash map | Arrays & Hashing | Complement lookup in a dict | Easy | 1 | [two-sum](two-sum/) |
-| 2 | 2026-11-16 | [Palindrome Number](https://leetcode.com/problems/palindrome-number/): string reversal, two pointers, reverse half | Math | Digit reversal with % and // | Easy | 3 | [palindrome-number](palindrome-number/) |
-| 3 | 2026-11-17 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/): new list, two pointers | Two Pointers | Read/write pointers | Easy | 2 | [remove-duplicates-from-sorted-array](remove-duplicates-from-sorted-array/) |
-| 4 | 2026-11-18 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/): in place, unsorted input | Two Pointers | Read/write pointers | Easy | 1 | [remove-duplicates-from-sorted-array](remove-duplicates-from-sorted-array/) |
-| 4 | 2026-11-18 | [Plus One](https://leetcode.com/problems/plus-one/): string conversion | Math | Carry from the right | Easy | 1 | [plus-one](plus-one/) |
-| 5 | 2026-11-19 | [Plus One](https://leetcode.com/problems/plus-one/): map, carry | Math | Carry from the right | Easy | 2 | [plus-one](plus-one/) |
-| 5 | 2026-11-19 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/): nested loops, startswith | Strings | Vertical / horizontal scan | Easy | 2 | [longest-common-prefix](longest-common-prefix/) |
-| 6 | 2026-11-20 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/): single pass | Math | Value map + look-ahead | Easy | 1 | [roman-to-integer](roman-to-integer/) |
-| 6 | 2026-11-20 | [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/): built-in method, for loop | Strings | Substring search: slide and compare | Easy | 2 | [find-the-index-of-the-first-occurrence-in-a-string](find-the-index-of-the-first-occurrence-in-a-string/) |
-| 6 | 2026-11-20 | [Add Binary](https://leetcode.com/problems/add-binary/): built-in conversion | Math | Carry from the right, base 2 | Easy | 1 | [add-binary](add-binary/) |
-| 7 | 2026-11-23 | [Add Binary](https://leetcode.com/problems/add-binary/): padded carry | Math | Carry from the right, base 2 | Easy | 1 | [add-binary](add-binary/) |
-| 8 | 2026-11-24 | [Add Binary](https://leetcode.com/problems/add-binary/): carry without padding | Math | Carry from the right, base 2 | Easy | 1 | [add-binary](add-binary/) |
-| 8 | 2026-11-24 | Parse Log Lines (data Python): split | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
-| 9 | 2026-11-25 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): brute force | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
-| 10 | 2026-11-26 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): sort, then compare neighbours | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
-| 11 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): string reversal | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
-| 11 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): digit by digit with math, range check at the end | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
-| 11 | 2026-11-27 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): set length comparison | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
-| 11 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): digit by digit with math, overflow check before each step | Math | Digit reversal + overflow check | Medium | 1 | [reverse-integer](reverse-integer/) |
-| 12 | 2026-11-30 | Descriptive Stats from Scratch (data Python): loops and sorted | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
-| 13 | 2026-12-01 | Descriptive Stats from Scratch (data Python): the statistics module | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [descriptive-stats-from-scratch](descriptive-stats-from-scratch/) |
-| 14 | 2026-12-02 | Parse Log Lines (data Python): regular expression | Strings | re / split parsing into records | Easy | 1 | [parse-log-lines](parse-log-lines/) |
-| 15 | 2026-12-03 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): hash set, one pass | Arrays & Hashing | Set membership | Easy | 1 | [contains-duplicate](contains-duplicate/) |
-| 16 | 2026-12-04 | Word Frequency Counter (data Python): plain dict with an in check | Dictionaries | dict.get / Counter, sort by count then word | Easy | 1 | [word-frequency-counter](word-frequency-counter/) |
-| 17 | 2026-12-07 | Word Frequency Counter (data Python): dict.get with a default | Dictionaries | dict.get / Counter, sort by count then word | Easy | 2 | [word-frequency-counter](word-frequency-counter/) |
-| 18 | 2026-12-08 | Word Frequency Counter (data Python): defaultdict(int) | Dictionaries | dict.get / Counter, sort by count then word | Easy | 3 | [word-frequency-counter](word-frequency-counter/) |
-| 19 | 2026-12-09 | Word Frequency Counter (data Python): Counter | Dictionaries | dict.get / Counter, sort by count then word | Easy | 4 | [word-frequency-counter](word-frequency-counter/) |
+| 1 | 2026-11-13 | [Two Sum](https://leetcode.com/problems/two-sum/): brute force | Arrays & Hashing | Complement lookup in a dict | Easy | 1 | [04-arrays-and-hashing/two-sum](04-arrays-and-hashing/two-sum/) |
+| 1 | 2026-11-13 | [Two Sum](https://leetcode.com/problems/two-sum/): one-pass hash map | Arrays & Hashing | Complement lookup in a dict | Easy | 1 | [04-arrays-and-hashing/two-sum](04-arrays-and-hashing/two-sum/) |
+| 2 | 2026-11-16 | [Palindrome Number](https://leetcode.com/problems/palindrome-number/): string reversal, two pointers, reverse half | Math | Digit reversal with % and // | Easy | 3 | [01-math-and-strings/palindrome-number](01-math-and-strings/palindrome-number/) |
+| 3 | 2026-11-17 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/): new list, two pointers | Two Pointers | Read/write pointers | Easy | 2 | [05-two-pointers/remove-duplicates-from-sorted-array](05-two-pointers/remove-duplicates-from-sorted-array/) |
+| 4 | 2026-11-18 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/): in place, unsorted input | Two Pointers | Read/write pointers | Easy | 1 | [05-two-pointers/remove-duplicates-from-sorted-array](05-two-pointers/remove-duplicates-from-sorted-array/) |
+| 4 | 2026-11-18 | [Plus One](https://leetcode.com/problems/plus-one/): string conversion | Math | Carry from the right | Easy | 1 | [01-math-and-strings/plus-one](01-math-and-strings/plus-one/) |
+| 5 | 2026-11-19 | [Plus One](https://leetcode.com/problems/plus-one/): map, carry | Math | Carry from the right | Easy | 2 | [01-math-and-strings/plus-one](01-math-and-strings/plus-one/) |
+| 5 | 2026-11-19 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/): nested loops, startswith | Strings | Vertical / horizontal scan | Easy | 2 | [01-math-and-strings/longest-common-prefix](01-math-and-strings/longest-common-prefix/) |
+| 6 | 2026-11-20 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/): single pass | Math | Value map + look-ahead | Easy | 1 | [01-math-and-strings/roman-to-integer](01-math-and-strings/roman-to-integer/) |
+| 6 | 2026-11-20 | [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/): built-in method, for loop | Strings | Substring search: slide and compare | Easy | 2 | [01-math-and-strings/find-the-index-of-the-first-occurrence-in-a-string](01-math-and-strings/find-the-index-of-the-first-occurrence-in-a-string/) |
+| 6 | 2026-11-20 | [Add Binary](https://leetcode.com/problems/add-binary/): built-in conversion | Math | Carry from the right, base 2 | Easy | 1 | [01-math-and-strings/add-binary](01-math-and-strings/add-binary/) |
+| 7 | 2026-11-23 | [Add Binary](https://leetcode.com/problems/add-binary/): padded carry | Math | Carry from the right, base 2 | Easy | 1 | [01-math-and-strings/add-binary](01-math-and-strings/add-binary/) |
+| 8 | 2026-11-24 | [Add Binary](https://leetcode.com/problems/add-binary/): carry without padding | Math | Carry from the right, base 2 | Easy | 1 | [01-math-and-strings/add-binary](01-math-and-strings/add-binary/) |
+| 8 | 2026-11-24 | Parse Log Lines (data Python): split | Strings | re / split parsing into records | Easy | 1 | [01-math-and-strings/parse-log-lines](01-math-and-strings/parse-log-lines/) |
+| 9 | 2026-11-25 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): brute force | Arrays & Hashing | Set membership | Easy | 1 | [04-arrays-and-hashing/contains-duplicate](04-arrays-and-hashing/contains-duplicate/) |
+| 10 | 2026-11-26 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): sort, then compare neighbours | Arrays & Hashing | Set membership | Easy | 1 | [04-arrays-and-hashing/contains-duplicate](04-arrays-and-hashing/contains-duplicate/) |
+| 11 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): string reversal | Math | Digit reversal + overflow check | Medium | 1 | [01-math-and-strings/reverse-integer](01-math-and-strings/reverse-integer/) |
+| 11 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): digit by digit with math, range check at the end | Math | Digit reversal + overflow check | Medium | 1 | [01-math-and-strings/reverse-integer](01-math-and-strings/reverse-integer/) |
+| 11 | 2026-11-27 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): set length comparison | Arrays & Hashing | Set membership | Easy | 1 | [04-arrays-and-hashing/contains-duplicate](04-arrays-and-hashing/contains-duplicate/) |
+| 11 | 2026-11-27 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/): digit by digit with math, overflow check before each step | Math | Digit reversal + overflow check | Medium | 1 | [01-math-and-strings/reverse-integer](01-math-and-strings/reverse-integer/) |
+| 12 | 2026-11-30 | Descriptive Stats from Scratch (data Python): loops and sorted | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [01-math-and-strings/descriptive-stats-from-scratch](01-math-and-strings/descriptive-stats-from-scratch/) |
+| 13 | 2026-12-01 | Descriptive Stats from Scratch (data Python): the statistics module | Math | Mean, median, mode, std, percentile by hand | Easy | 1 | [01-math-and-strings/descriptive-stats-from-scratch](01-math-and-strings/descriptive-stats-from-scratch/) |
+| 14 | 2026-12-02 | Parse Log Lines (data Python): regular expression | Strings | re / split parsing into records | Easy | 1 | [01-math-and-strings/parse-log-lines](01-math-and-strings/parse-log-lines/) |
+| 15 | 2026-12-03 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/): hash set, one pass | Arrays & Hashing | Set membership | Easy | 1 | [04-arrays-and-hashing/contains-duplicate](04-arrays-and-hashing/contains-duplicate/) |
+| 16 | 2026-12-04 | Word Frequency Counter (data Python): plain dict with an in check | Dictionaries | dict.get / Counter, sort by count then word | Easy | 1 | [02-dictionaries-hash-maps/word-frequency-counter](02-dictionaries-hash-maps/word-frequency-counter/) |
+| 17 | 2026-12-07 | Word Frequency Counter (data Python): dict.get with a default | Dictionaries | dict.get / Counter, sort by count then word | Easy | 2 | [02-dictionaries-hash-maps/word-frequency-counter](02-dictionaries-hash-maps/word-frequency-counter/) |
+| 18 | 2026-12-08 | Word Frequency Counter (data Python): defaultdict(int) | Dictionaries | dict.get / Counter, sort by count then word | Easy | 3 | [02-dictionaries-hash-maps/word-frequency-counter](02-dictionaries-hash-maps/word-frequency-counter/) |
+| 19 | 2026-12-09 | Word Frequency Counter (data Python): Counter | Dictionaries | dict.get / Counter, sort by count then word | Easy | 4 | [02-dictionaries-hash-maps/word-frequency-counter](02-dictionaries-hash-maps/word-frequency-counter/) |
 
 ## How the repo is organized
 
@@ -46,27 +46,31 @@ Python_Daily/
 ├── helpers.py                  # loader: finds each problem's solution files + revisit methods
 ├── pytest.ini                  # tells pytest where helpers.py is
 ├── .github/workflows/tests.yml # runs pytest on every push
-└── problem-name/
-    ├── solution_1_<name>.py    # first approach: the Solution class + a short __main__ demo
-    ├── solution_2_<name>.py    # each further approach in its own file
-    ├── revisits/
-    │   └── revisit_N_YYYY-MM-DD.py   # re-solve on a Saturday: one method per approach
-    ├── test_problem_name.py    # tests every solution file and revisit method
-    └── notes.md                # problem, approach comparison, mistakes, key takeaway
+└── 04-arrays-and-hashing/      # one folder per dashboard group (01-math-and-strings,
+    │                           # 02-dictionaries-hash-maps, 05-two-pointers, ...), numbered in
+    │                           # dashboard order; a group's folder is created when its first
+    │                           # problem is started
+    └── two-sum/                # one folder per problem, inside its group
+        ├── solution_1_<name>.py    # first approach: the Solution class + a short __main__ demo
+        ├── solution_2_<name>.py    # each further approach in its own file
+        ├── revisits/
+        │   └── revisit_N_YYYY-MM-DD.py   # re-solve on a Saturday: one method per approach
+        ├── test_two_sum.py         # tests every solution file and revisit method
+        └── notes.md                # problem, approach comparison, mistakes, key takeaway
 ```
 
 [PYTHON_REFERENCE.md](PYTHON_REFERENCE.md) is a short cheat sheet of the less-common Python used in these solutions.
 
-Re-solves (revisits) go in `problem-name/revisits/revisit_N_YYYY-MM-DD.py`, named after the Saturday they're due: the first on the Saturday after the week I solved the problem, then the first Saturday at least 21 days after each revisit. They're written from a blank file, with every approach as its own method (e.g. `twoSum_brute_force`, `twoSum_optimized`). The problem's test file picks them up automatically.
+Re-solves (revisits) go in `<group>/problem-name/revisits/revisit_N_YYYY-MM-DD.py`, named after the Saturday they're due: the first on the Saturday after the week I solved the problem, then the first Saturday at least 21 days after each revisit. They're written from a blank file, with every approach as its own method (e.g. `twoSum_brute_force`, `twoSum_optimized`). The problem's test file picks them up automatically.
 
 ## Running the tests
 
 ```bash
 pip install -r requirements.txt   # pytest, and numpy for the stats cross-checks
 pytest                  # every problem
-pytest two-sum          # one problem
-pytest two-sum -v       # one line per approach and test case
-python two-sum/solution_1_brute_force.py   # run one file on its own: prints its example results
+pytest 04-arrays-and-hashing/two-sum          # one problem
+pytest 04-arrays-and-hashing/two-sum -v       # one line per approach and test case
+python 04-arrays-and-hashing/two-sum/solution_1_brute_force.py   # run one file on its own: prints its example results
 ```
 
 Every solved `solution_*.py` ends with an `if __name__ == "__main__":` block that runs the problem's examples (expected output in the comments). It only runs when the file is run directly, never when pytest imports it.

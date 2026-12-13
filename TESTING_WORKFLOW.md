@@ -2,7 +2,7 @@
 
 This file follows one command from start to finish and names the file or line responsible for each step.
 
-Example used throughout: **`pytest add-binary -v`** (folder `add-binary`, method `addBinary`).
+Example used throughout: **`pytest 01-math-and-strings/add-binary -v`** (folder `01-math-and-strings/add-binary`, method `addBinary`).
 For any other problem, swap in its folder name and LeetCode method name.
 
 ---
@@ -24,7 +24,7 @@ For any other problem, swap in its folder name and LeetCode method name.
 
 | Question | Answered by |
 |---|---|
-| Which **folder** does pytest search? | The folder you type: `pytest add-binary`. With plain `pytest`, `testpaths = .` in `pytest.ini` means the whole repo |
+| Which **folder** does pytest search? | The folder you type: `pytest 01-math-and-strings/add-binary`. With plain `pytest`, `testpaths = .` in `pytest.ini` means the whole repo |
 | Which **files** are test files? | `python_files = test_*.py` in `pytest.ini` |
 | Which **functions** are tests? | pytest's default rule: functions whose names start with `test_` |
 | How can a test file **import `helpers`** from a subfolder? | `pythonpath = .` in `pytest.ini` (puts the repo root on Python's import path) |
@@ -50,9 +50,9 @@ For any other problem, swap in its folder name and LeetCode method name.
 
 ```mermaid
 flowchart TD
-    A["You type: pytest add-binary -v"] --> B["pytest finds pytest.ini in the repo root"]
+    A["You type: pytest 01-math-and-strings/add-binary -v"] --> B["pytest finds pytest.ini in the repo root"]
     B --> C["pythonpath = . puts repo root on the import path"]
-    C --> D["Collect: search add-binary/ for test_*.py"]
+    C --> D["Collect: search 01-math-and-strings/add-binary/ for test_*.py"]
     D --> E["Import test_add_binary.py (top to bottom)"]
     E --> F["approaches(__file__, 'addBinary')"]
     F --> G["Find the folder, load every solution_*.py and revisits/revisit_*.py"]
@@ -83,13 +83,13 @@ flowchart TD
 ### Step 1: You start the run
 ```bash
 source .venv/bin/activate     # use the project's Python, where pytest is installed
-pytest add-binary -v
+pytest 01-math-and-strings/add-binary -v
 ```
-- `add-binary` → **points pytest to the folder**. Only this folder is searched.
+- `01-math-and-strings/add-binary` → **points pytest to the folder**. Only this folder is searched.
 - `-v` → verbose: one line per test instead of one dot.
 
 ### Step 2: pytest finds its rulebook (`pytest.ini`)
-- pytest looks for `pytest.ini` in `add-binary/`, then in each parent folder. It finds it at the repo root.
+- pytest looks for `pytest.ini` in `01-math-and-strings/add-binary/`, then in each parent folder. It finds it at the repo root.
 - That folder becomes the **rootdir**. The run prints `rootdir: .../Python_Daily` and `configfile: pytest.ini`.
 - Settings it reads:
 
@@ -102,8 +102,8 @@ pytest add-binary -v
 | `norecursedirs = .git .github .venv venv __pycache__` | Folders pytest never searches |
 
 ### Step 3: Collection finds the test file
-- pytest walks `add-binary/` (skipping `__pycache__`) and keeps files matching `test_*.py`.
-- Result: `add-binary/test_add_binary.py`.
+- pytest walks `01-math-and-strings/add-binary/` (skipping `__pycache__`) and keeps files matching `test_*.py`.
+- Result: `01-math-and-strings/add-binary/test_add_binary.py`.
 
 ### Step 4: pytest imports the test file (its top-level code runs now)
 The file runs top to bottom, once.
@@ -116,11 +116,11 @@ The file runs top to bottom, once.
 
 | # | Line in `approaches()` | What it does |
 |---|---|---|
-| 1 | `__file__` | Full path of the test file, e.g. `.../Python_Daily/add-binary/test_add_binary.py` |
+| 1 | `__file__` | Full path of the test file, e.g. `.../Python_Daily/01-math-and-strings/add-binary/test_add_binary.py` |
 | 2 | `Path(test_file).resolve().parent` | **Points to the solution folder**: `.../add-binary/` |
 | 3 | `sorted(folder.glob("solution_*.py"))` | **Points to the solution files**, in a fixed order: `solution_1_built_in_conversion.py`, `solution_2_carry.py` |
 | 4 | `re.sub(r"^solution_\d+_", "", path.stem)` | Gets the approach name (`style`): `built_in_conversion`, `carry` |
-| 5 | `_load(path)` | Imports the file by its path (`add-binary` has a hyphen, so a normal `import` is impossible). This defines `class Solution` but **calls nothing yet** |
+| 5 | `_load(path)` | Imports the file by its path (`01-math-and-strings/add-binary` has a hyphen, so a normal `import` is impossible). This defines `class Solution` but **calls nothing yet** |
 | 6 | `.Solution()` | **Points to the class**: creates a `Solution` object |
 | 7 | `getattr(obj, method)` | **Points to the method**: gets `addBinary` from that object, using the string you passed |
 | 8 | `Approach(name, style, func)` | Wraps the method with a readable name (`solution_1_built_in_conversion`) |
@@ -171,10 +171,10 @@ rootdir: .../Python_Daily
 configfile: pytest.ini
 collecting ... collected 4 items
 
-add-binary/test_add_binary.py::test_cases[leetcode-example-1-solution_1_built_in_conversion] PASSED [ 25%]
-add-binary/test_add_binary.py::test_cases[leetcode-example-1-solution_2_carry] SKIPPED [ 50%]
-add-binary/test_add_binary.py::test_bad_inputs[digit-2-solution_1_built_in_conversion] PASSED [ 75%]
-add-binary/test_add_binary.py::test_bad_inputs[digit-2-solution_2_carry] PASSED [100%]
+01-math-and-strings/add-binary/test_add_binary.py::test_cases[leetcode-example-1-solution_1_built_in_conversion] PASSED [ 25%]
+01-math-and-strings/add-binary/test_add_binary.py::test_cases[leetcode-example-1-solution_2_carry] SKIPPED [ 50%]
+01-math-and-strings/add-binary/test_add_binary.py::test_bad_inputs[digit-2-solution_1_built_in_conversion] PASSED [ 75%]
+01-math-and-strings/add-binary/test_add_binary.py::test_bad_inputs[digit-2-solution_2_carry] PASSED [100%]
 
 =========================== short test summary info ============================
 SKIPPED [1] helpers.py:37: solution_2_carry is not written yet
@@ -260,12 +260,12 @@ pytest and `helpers.py` never call it directly. It runs because the method under
 
 ```bash
 source .venv/bin/activate
-pytest add-binary -v                                   # one problem, one line per test
-pytest add-binary -v -k solution_1                     # only tests whose name contains "solution_1"
-pytest add-binary -v -k "leetcode"                     # only the LeetCode example cases
-pytest add-binary/test_add_binary.py::test_bad_inputs -v   # one test function
-pytest add-binary -x                                   # stop at the first failure
-pytest add-binary --collect-only -q                    # list the tests without running them
+pytest 01-math-and-strings/add-binary -v                                   # one problem, one line per test
+pytest 01-math-and-strings/add-binary -v -k solution_1                     # only tests whose name contains "solution_1"
+pytest 01-math-and-strings/add-binary -v -k "leetcode"                     # only the LeetCode example cases
+pytest 01-math-and-strings/add-binary/test_add_binary.py::test_bad_inputs -v   # one test function
+pytest 01-math-and-strings/add-binary -x                                   # stop at the first failure
+pytest 01-math-and-strings/add-binary --collect-only -q                    # list the tests without running them
 pytest                                                 # every problem (what CI runs)
 ```
 
