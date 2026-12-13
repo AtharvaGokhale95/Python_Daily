@@ -253,3 +253,5 @@ datetime.strptime("2026-11-24 10:41:07", "%Y-%m-%d %H:%M:%S")
 **`if __name__ == "__main__":`**: runs only when the file is executed directly, not when it's imported. Tests go here.
 
 **Docstring sections (Google style):** `Args:` (each parameter as `name (type): description`), `Raises:` (each exception and when), `Returns:` (what comes back).
+
+**`defaultdict(int)`** (`from collections import defaultdict`): a dict that creates a missing key by calling the factory (`int()` → `0`, `list()` → `[]`) the first time you read it, so `counts[k] += 1` and `groups[k].append(v)` need no `if`/`.get`. Reading a missing key *adds* it; use `k in d` to check without adding.

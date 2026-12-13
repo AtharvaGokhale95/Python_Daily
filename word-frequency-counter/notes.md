@@ -15,6 +15,7 @@ Rules: counting is case-insensitive; a word is a run of letters a-z, digits 0-9 
 |---|----------|------|-------|
 | 1 | Plain dict with an `in` check (Day 16) | O(n + k log k) | O(n + k) |
 | 2 | `dict.get` with a default (Day 17) | O(n + k log k) | O(n + k) |
+| 3 | `defaultdict(int)` (Day 18) | O(n + k log k) | O(n + k) |
 
 n = total words, k = distinct words.
 
@@ -72,6 +73,28 @@ The regex, `strip("'")`, `continue` and `sorted(..., key=lambda ...)` lines are 
 Review notes:
 - Clear comments, including the explanation of the sort key.
 - Same non-ASCII behaviour as approach 1 (`"café"` → `"caf"`), which follows the a-z rule.
+
+### 3. `defaultdict(int)`
+_Idea:_ Same regex split and apostrophe strip, but the dict fills in missing keys itself. `defaultdict(int)` calls `int()` (which returns `0`) the first time a missing key is read, stores it, and returns it, so `counts[word] += 1` works on the very first sighting. Then the same sort.
+
+**Complexity:** identical to approaches 1 and 2: O(n) to count plus O(k log k) to sort; space O(n + k). Timing: 1,000,000 words in 0.23 s.
+
+#### Code walkthrough: Approach 3
+
+| Element | What it does |
+|---|---|
+| `from collections import defaultdict` | Imports `defaultdict` from the standard-library `collections` module. |
+| `defaultdict(int)` | A dict subclass that takes a **factory function** (here `int`). When you read a key that isn't there, it calls the factory with no arguments, stores the result under that key, and returns it. `int()` is `0`, so every new word starts at 0. |
+| `counts[final_word] += 1` | Read (creating `0` if missing), add 1, write back. With a plain dict this raises `KeyError` for an unseen word. |
+| `counts.items()` | `(word, count)` pairs, exactly as for a normal dict; `sorted(...)` returns a plain list of tuples. |
+
+The regex, `strip("'")`, `continue`, the `sorted` key lambda, `_validate` and the `__main__` block work as in approaches 1 and 2.
+
+**Tests:** passes all 23 of Claude's reference tests on the first try.
+
+Review notes:
+- Good comments; the commented-out `if/else` shows what the `defaultdict` replaces.
+- Gotcha: *reading* a missing key (`counts["x"]`, even just in a test or a print) **creates** it with 0; use `"x" in counts` or `counts.get("x")` to check without adding.
 
 ## Mistakes / edge cases
 - `counts[w] += 1` on a key that doesn't exist yet raises `KeyError`: the `in` check (or `.get`, `defaultdict`, `Counter` in the other approaches) is what prevents it.
