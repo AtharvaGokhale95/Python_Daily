@@ -17,8 +17,8 @@ Rules for every approach:
 - Both strings may contain only the lower-case letters a-z; any other
   character raises ValueError. A non-str argument raises TypeError.
 
-Idea: TODO (Counter(ransomNote) - Counter(magazine) keeps only the letters the note needs more of than the magazine has; an empty result means True)
-Time: O(?) | Space: O(?)
+Idea: Build a Counter of the note's letters and a Counter of the magazine's letters, then subtract: Counter(ransomNote) - Counter(magazine) keeps only the letters (and how many of each) the note needs more of than the magazine has. An empty result means nothing is missing, so return True; any leftover entry means False.
+Time: O(m + n) | Space: O(1)
 """
 
 from collections import Counter
@@ -41,8 +41,39 @@ class Solution:
             letter in magazine, otherwise False.
         """
         self._validate(ransomNote, magazine)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # A Counter() takes any iterable - We can give a String as an input
+        count_magazine = Counter(magazine)
+        count_ransomNote = Counter(ransomNote)
+        # Counter() returns a subclass of dict
+        
+        # Counter is a dict subclass that overloads "-""
+        # It works key by key, matching entries that have the same key
+        # Counter subtraction works key by key: for each letter in count_ransomNote,
+        # it computes (copies the note needs) - (copies the magazine has).
+        # Only POSITIVE results are kept, so the result holds exactly the letters
+        # (and how many of each) the magazine is SHORT of.
+        #
+        # Example: ransomNote = "aab", magazine = "ba"
+        #   count_ransomNote = {a: 2, b: 1}
+        #   count_magazine   = {b: 1, a: 1}
+        #
+        #   a: 2 - 1 =  1  -> kept   (note needs one more 'a' than the magazine has)
+        #   b: 1 - 1 =  0  -> dropped (magazine covers it exactly)
+        #
+        #   char_for_note = {a: 1}   -> not empty -> the note can't be built
+        #
+        # If magazine = "baa" instead:
+        #   a: 2 - 2 = 0 -> dropped, b: 1 - 1 = 0 -> dropped
+        #   char_for_note = {}       -> empty -> the note can be built
+        #
+        # Letters only in the magazine are ignored, and letters only in the note
+        # are compared against 0, so they stay in the result (missing letters).
+        missing_letters = count_ransomNote - count_magazine
+        
+        # if missing_letters is empty; that means the magazine had what ransomNote required
+        return not missing_letters
+        # return len(missing_letters) == 0
 
     @staticmethod
     def _validate(ransomNote: str, magazine: str) -> None:

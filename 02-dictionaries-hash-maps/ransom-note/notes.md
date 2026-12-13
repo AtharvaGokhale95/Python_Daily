@@ -14,6 +14,7 @@ Rules: an empty `ransomNote` is always `True`; an empty `magazine` only works fo
 | # | Approach | Time | Space |
 |---|----------|------|-------|
 | 1 | Dict count and decrement (Day 20) | O(m + n) | O(1) |
+| 2 | `Counter` subtraction (Day 21) | O(m + n) | O(1) |
 
 m = length of `magazine`, n = length of `ransomNote`. The dict has at most 26 keys, so its size does not grow with the input: O(1) extra space.
 
@@ -49,6 +50,32 @@ Review notes:
 - Correct and clearly commented; stopping at the first missing letter (early `return False`) is exactly right.
 - The early `return` is why the validation must run first: otherwise a bad character in the part of the note that is never reached would not raise.
 - Gotcha: reading a missing key on a `defaultdict` adds it. Harmless here, but `d.get(ch, 0)` or `ch in d` would not change the dict.
+
+### 2. `Counter` subtraction
+_Idea:_ Count the note's letters and the magazine's letters with two `Counter`s, then subtract them. `Counter(note) - Counter(magazine)` works letter by letter ("copies the note needs" minus "copies the magazine has") and keeps only the **positive** results, so what is left is exactly what the magazine is short of. An empty result means nothing is missing: `True`.
+
+**Complexity:** `Counter(...)` reads each string once (in C): O(m) and O(n). The subtraction visits each distinct letter, at most 26: O(1). Space: two Counters of at most 26 keys each, so O(1). Timing: a 1,000,000-letter note against a 2,000,000-letter magazine in 0.20 s, faster than approach 1 because the counting loop runs in C.
+
+#### Code walkthrough: Approach 2
+
+| Element | What it does |
+|---|---|
+| `from collections import Counter` | Imports `Counter`, a dict subclass for counting. |
+| `Counter(magazine)` | Takes any iterable (a string gives its characters) and returns `{letter: count}`, e.g. `Counter("aab")` is `Counter({'a': 2, 'b': 1})`. |
+| `count_ransomNote - count_magazine` | `Counter` overloads the `-` operator: for each key it computes `note_count - magazine_count` (a key missing from the magazine counts as 0) and **keeps only results above 0**. Zero and negative results (the magazine has enough or extra) are dropped, and letters that only appear in the magazine are ignored. |
+| `missing_letters` | A new `Counter` holding only the letters the magazine is short of, with how many are missing. |
+| `not missing_letters` | An empty Counter (or dict, list, string) is falsy, so `not` of it is `True`: nothing is missing. Same as `len(missing_letters) == 0`, which you wrote as the commented alternative. |
+
+The `_validate` method, `for name, value in (...)` unpacking, chained `"a" <= ch <= "z"`, `all(...)`, f-strings and `__main__` block are the same as approach 1 (see its walkthrough).
+
+**Trace for `("aab", "ba")`:** note Counter `{a: 2, b: 1}`, magazine Counter `{b: 1, a: 1}`. `a`: 2 - 1 = 1 (kept); `b`: 1 - 1 = 0 (dropped). `missing_letters` is `Counter({'a': 1})`, which is not empty, so `not missing_letters` is `False`.
+
+**Tests:** passes all 37 of Claude's reference tests on the first try.
+
+Review notes:
+- Excellent comments: the worked examples with both outcomes explain the subtraction better than the docs do.
+- `Counter - Counter` drops zero and negative counts; `a.subtract(b)` (a method) keeps them. Use the operator here.
+- The stored dict gets bigger only with the number of distinct letters (26 here), so the space is O(1) even though two Counters are built.
 
 ## Mistakes / edge cases
 - Comparing only the sets of letters (`set(note) <= set(magazine)`) ignores counts: `("aa", "ab")` would wrongly return `True`.

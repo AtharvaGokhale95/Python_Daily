@@ -259,3 +259,5 @@ datetime.strptime("2026-11-24 10:41:07", "%Y-%m-%d %H:%M:%S")
 **`Counter(iterable)`** (`from collections import Counter`): counts every item in one call and returns a dict subclass `{item: count}`; a missing key reads as `0` without being added. `.most_common(n)` gives `(item, count)` pairs, highest first, but equal counts stay in first-appearance order, so sort with `key=lambda item: (-item[1], item[0])` when ties must be alphabetical.
 
 **List comprehension with a filter**: `[expr for x in iterable if cond]` builds a list in one line; the `if` keeps only the items where `cond` is truthy (an empty string counts as false).
+
+**`Counter - Counter`**: subtracting two Counters works key by key and keeps only the **positive** results, so `Counter("aab") - Counter("ba")` is `Counter({'a': 1})`, the letters the second one is short of; an empty result (falsy) means nothing is missing. The method `a.subtract(b)` keeps zero and negative counts instead.
