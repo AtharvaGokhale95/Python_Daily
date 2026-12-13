@@ -38,6 +38,7 @@ At least one Python DSA problem every weekday (Mon–Fri); weekends are for revi
 | 17 | 2026-12-07 | Word Frequency Counter (data Python): dict.get with a default | Dictionaries | dict.get / Counter, sort by count then word | Easy | 2 | [02-dictionaries-hash-maps/word-frequency-counter](02-dictionaries-hash-maps/word-frequency-counter/) |
 | 18 | 2026-12-08 | Word Frequency Counter (data Python): defaultdict(int) | Dictionaries | dict.get / Counter, sort by count then word | Easy | 3 | [02-dictionaries-hash-maps/word-frequency-counter](02-dictionaries-hash-maps/word-frequency-counter/) |
 | 19 | 2026-12-09 | Word Frequency Counter (data Python): Counter | Dictionaries | dict.get / Counter, sort by count then word | Easy | 4 | [02-dictionaries-hash-maps/word-frequency-counter](02-dictionaries-hash-maps/word-frequency-counter/) |
+| 20 | 2026-12-10 | [Ransom Note](https://leetcode.com/problems/ransom-note/): dict count and decrement | Dictionaries | Count letters, decrement and compare (Counter) | Easy | 1 | [02-dictionaries-hash-maps/ransom-note](02-dictionaries-hash-maps/ransom-note/) |
 
 ## How the repo is organized
 

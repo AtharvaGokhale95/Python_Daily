@@ -17,9 +17,11 @@ Rules for every approach:
 - Both strings may contain only the lower-case letters a-z; any other
   character raises ValueError. A non-str argument raises TypeError.
 
-Idea: TODO (count every letter of the magazine in a dict, then for each ransomNote letter check the count is above 0 and subtract 1; any letter missing or at 0 means False)
-Time: O(?) | Space: O(?)
+Idea: Count every letter of the magazine in a defaultdict(int) (letter -> how many are available). Then walk through ransomNote: if a letter's count is 0 it is missing or used up, so return False; otherwise subtract 1 for that use. If the loop finishes, every letter was matched, so return True.
+Time: O(m + n) | Space: O(1)
 """
+
+from collections import defaultdict
 
 
 class Solution:
@@ -39,8 +41,24 @@ class Solution:
             letter in magazine, otherwise False.
         """
         self._validate(ransomNote, magazine)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # Go through the magazine and build a dictionary of char -> how many times it appears
+        dict_magazine = defaultdict(int)
+        
+        for ch in magazine:
+            dict_magazine[ch] += 1
+        
+        for ch in ransomNote:
+            # if the first char in ransomNote itself is not in magazine, then immediately return False
+            if dict_magazine[ch] == 0:
+                return False
+            
+            # if the char is in magazine, reduce the count
+            dict_magazine[ch] -= 1
+        
+        # if False is not returned for any char in ransomNote, finally True will be returned
+        return True
+            
 
     @staticmethod
     def _validate(ransomNote: str, magazine: str) -> None:

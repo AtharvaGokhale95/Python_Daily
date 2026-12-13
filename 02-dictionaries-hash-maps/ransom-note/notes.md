@@ -1,0 +1,59 @@
+# Ransom Note
+
+**Topic:** Dictionaries · **Difficulty:** Easy · [LeetCode 383](https://leetcode.com/problems/ransom-note/) · Roadmap #12
+
+## Problem
+Given two strings `ransomNote` and `magazine`, return `True` if `ransomNote` can be built from the letters of `magazine`, `False` otherwise. Each letter in `magazine` can be used only once.
+
+Examples: `("aa", "aab")` → `True`; `("aa", "ab")` → `False` (only one `"a"`).
+
+Rules: an empty `ransomNote` is always `True`; an empty `magazine` only works for an empty note; both strings may contain only `a`-`z` (anything else raises `ValueError`); a non-str argument raises `TypeError`.
+
+## Approaches
+
+| # | Approach | Time | Space |
+|---|----------|------|-------|
+| 1 | Dict count and decrement (Day 20) | O(m + n) | O(1) |
+
+m = length of `magazine`, n = length of `ransomNote`. The dict has at most 26 keys, so its size does not grow with the input: O(1) extra space.
+
+### 1. Dict count and decrement
+_Idea:_ Count how many of each letter the magazine has, then "spend" letters for the note: for each note letter, if its count is 0 the letter is missing or already used up, so return `False`; otherwise subtract 1. Finishing the loop means every note letter was matched.
+
+**Complexity:** one pass over the magazine (O(m)) and one over the note (O(n)); every dict lookup and update is O(1) on average. Timing: a 1,000,000-letter note against a 2,000,000-letter magazine in 0.32 s.
+
+#### Code walkthrough: Approach 1
+
+| Element | What it does |
+|---|---|
+| `from collections import defaultdict` | Imports `defaultdict` from the standard-library `collections` module. |
+| `defaultdict(int)` | A dict that creates a missing key with `int()` = `0` the first time it is read, so `dict_magazine[ch] += 1` works on a letter's first sighting. |
+| `for ch in magazine:` | Looping over a string gives one character at a time. |
+| `dict_magazine[ch] += 1` | Short for `dict_magazine[ch] = dict_magazine[ch] + 1`: add 1 to that letter's count. |
+| `if dict_magazine[ch] == 0: return False` | A count of 0 means the magazine never had this letter or all its copies are used. `return` ends the function at once, so the rest of the note is not checked. (Reading a missing key on a `defaultdict` adds it with 0, which is harmless here.) |
+| `dict_magazine[ch] -= 1` | Short for `x = x - 1`: one copy of the letter is now used. |
+| `return True` (after the loop) | Reached only when no letter returned `False`. An empty note skips the loop, so it returns `True`. |
+| `for name, value in (("ransomNote", ransomNote), ("magazine", magazine)):` | Loops over a tuple of pairs and **unpacks** each pair into `name` and `value`, so the same checks run for both arguments. |
+| `isinstance(value, str)` | `True` if `value` is a `str`; `not` flips it so the `raise` runs for anything else. |
+| `"a" <= ch <= "z"` | A chained comparison: true when `ch` is between `"a"` and `"z"` in character order, i.e. a lower-case letter. |
+| `all("a" <= ch <= "z" for ch in value)` | `all(...)` is `True` if every item of the generator is true (and for an empty string); one bad character makes it `False`. |
+| `raise TypeError(f"...")` / `raise ValueError(f"...")` | Stop with an error. `TypeError` means the wrong type, `ValueError` means the right type with an unacceptable value. |
+| `f"{name} must be a str, got {type(value).__name__}"` | An f-string: `{...}` is replaced by the value; `type(value).__name__` is the type's name, e.g. `int`. |
+| `@staticmethod` | A method that doesn't use `self`; it is still called as `self._validate(...)`. |
+
+**Trace for `("aa", "aab")`:** counts after the magazine loop: `{'a': 2, 'b': 1}`. Note letter `'a'`: count 2 ≠ 0 → count becomes 1. Note letter `'a'` again: count 1 ≠ 0 → count becomes 0. The loop ends → `True`. For `("aa", "ab")`: counts `{'a': 1, 'b': 1}`; the first `'a'` uses the only copy (count 0); the second `'a'` finds 0 → `False`.
+
+**Tests:** passes all 37 of Claude's reference tests (LeetCode examples, reordered and extra letters, one copy short, enough in total but not of one letter, empty strings, all 26 letters, 1,000 repeated letters, `bool` return type, 7 `TypeError` and 8 `ValueError` inputs, 1,000 random pairs checked against a `Counter` subtraction, and a 100,001-letter case). `test_ransom_note.py` is Atharva's to write.
+
+Review notes:
+- Correct and clearly commented; stopping at the first missing letter (early `return False`) is exactly right.
+- The early `return` is why the validation must run first: otherwise a bad character in the part of the note that is never reached would not raise.
+- Gotcha: reading a missing key on a `defaultdict` adds it. Harmless here, but `d.get(ch, 0)` or `ch in d` would not change the dict.
+
+## Mistakes / edge cases
+- Comparing only the sets of letters (`set(note) <= set(magazine)`) ignores counts: `("aa", "ab")` would wrongly return `True`.
+- Comparing the *total* lengths is not enough either: `("aab", "abbb")` has enough letters in total but only one `a`.
+- An empty note must return `True` even with an empty magazine.
+
+## Key takeaway
+"Can I build X from Y" is a counting question: build a letter-to-count dict for what you have, then spend from it and stop at the first letter that is missing or at 0.
