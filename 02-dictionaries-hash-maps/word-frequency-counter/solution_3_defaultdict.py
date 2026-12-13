@@ -66,7 +66,7 @@ class Solution:
             if not final_word:
                 continue
             
-            # we don't need to check if final_words exists or not
+            # we don't need to check if final_words exists in counts or not
             counts[final_word] += 1
         
         # python compares the key tuple from left to right; so we have item[1] first
