@@ -255,3 +255,7 @@ datetime.strptime("2026-11-24 10:41:07", "%Y-%m-%d %H:%M:%S")
 **Docstring sections (Google style):** `Args:` (each parameter as `name (type): description`), `Raises:` (each exception and when), `Returns:` (what comes back).
 
 **`defaultdict(int)`** (`from collections import defaultdict`): a dict that creates a missing key by calling the factory (`int()` → `0`, `list()` → `[]`) the first time you read it, so `counts[k] += 1` and `groups[k].append(v)` need no `if`/`.get`. Reading a missing key *adds* it; use `k in d` to check without adding.
+
+**`Counter(iterable)`** (`from collections import Counter`): counts every item in one call and returns a dict subclass `{item: count}`; a missing key reads as `0` without being added. `.most_common(n)` gives `(item, count)` pairs, highest first, but equal counts stay in first-appearance order, so sort with `key=lambda item: (-item[1], item[0])` when ties must be alphabetical.
+
+**List comprehension with a filter**: `[expr for x in iterable if cond]` builds a list in one line; the `if` keeps only the items where `cond` is truthy (an empty string counts as false).

@@ -16,6 +16,7 @@ Rules: counting is case-insensitive; a word is a run of letters a-z, digits 0-9 
 | 1 | Plain dict with an `in` check (Day 16) | O(n + k log k) | O(n + k) |
 | 2 | `dict.get` with a default (Day 17) | O(n + k log k) | O(n + k) |
 | 3 | `defaultdict(int)` (Day 18) | O(n + k log k) | O(n + k) |
+| 4 | `Counter` (Day 19) | O(n + k log k) | O(n + k) |
 
 n = total words, k = distinct words.
 
@@ -96,10 +97,32 @@ Review notes:
 - Good comments; the commented-out `if/else` shows what the `defaultdict` replaces.
 - Gotcha: *reading* a missing key (`counts["x"]`, even just in a test or a print) **creates** it with 0; use `"x" in counts` or `counts.get("x")` to check without adding.
 
+### 4. `Counter`
+_Idea:_ Same regex split, but the apostrophe strip and the empty-word filter happen in one list comprehension, and `Counter(words)` then does all the counting in a single call. The same `(-count, word)` sort gives the final order.
+
+**Complexity:** O(n) for the regex, the comprehension and `Counter` (it counts in C), plus O(k log k) to sort; space O(n + k). Timing: 1,000,000 words in 0.22 s, the fastest of the four (the gap is small).
+
+#### Code walkthrough: Approach 4
+
+| Element | What it does |
+|---|---|
+| `from collections import Counter` | Imports `Counter`, a dict subclass for counting. |
+| `[word.strip("'") for word in raw_words if word.strip("'")]` | A **list comprehension**: `[expression for item in iterable if condition]` builds a new list in one line. For each `word` it computes `word.strip("'")`; the trailing `if` keeps the item only when the stripped word is non-empty (an empty string is falsy). Same result as the loop with `continue`, but `strip` runs twice per word. |
+| `Counter(words)` | Counts every item of an iterable and returns a dict-like `{word: count}`; a word that appears is created with its count, so no `KeyError` handling is needed. |
+| `Counter({'the': 3, ...})` | What printing a Counter looks like; it's still a dict, so `.items()` works. |
+| `counts.items()` + `sorted(..., key=lambda item: (-item[1], item[0]))` | Same sort as approaches 1 to 3: highest count first, ties A to Z. |
+| `Counter.most_common()` | Returns `(word, count)` pairs by count, but ties keep **first-appearance order**, not alphabetical. That's why the explicit sort key is used instead. |
+
+**Tests:** passes all 23 of Claude's reference tests on the first try.
+
+Review notes:
+- Clean and short. The comment explaining the list-comprehension syntax is a good one to keep.
+- `word.strip("'")` runs twice per word (once for the value, once in the `if`). It's harmless here; a generator inside `Counter(...)` or the walrus operator `(w := word.strip("'"))` would strip once.
+
 ## Mistakes / edge cases
 - `counts[w] += 1` on a key that doesn't exist yet raises `KeyError`: the `in` check (or `.get`, `defaultdict`, `Counter` in the other approaches) is what prevents it.
 - Ties: `Counter.most_common()` orders equal counts by first appearance, not alphabetically, so the explicit `(-count, word)` sort key is needed.
 - Strip apostrophes from the ends after `findall`, and drop words that become empty.
 
 ## Key takeaway
-Counting with a dict is "look up, then add or create"; sorting by several things at once is a key that returns a tuple, with a minus sign to flip a number into descending order.
+All four approaches differ only in how they count (`in`/`else`, `.get`, `defaultdict`, `Counter`); the split and the sort are the same. Counting with a dict is "look up, then add or create"; sorting by several things at once is a key that returns a tuple, with a minus sign to flip a number into descending order.

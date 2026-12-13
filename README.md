@@ -37,6 +37,7 @@ At least one Python DSA problem every weekday (Mon–Fri); weekends are for revi
 | 16 | 2026-12-04 | Word Frequency Counter (data Python): plain dict with an in check | Dictionaries | dict.get / Counter, sort by count then word | Easy | 1 | [word-frequency-counter](word-frequency-counter/) |
 | 17 | 2026-12-07 | Word Frequency Counter (data Python): dict.get with a default | Dictionaries | dict.get / Counter, sort by count then word | Easy | 2 | [word-frequency-counter](word-frequency-counter/) |
 | 18 | 2026-12-08 | Word Frequency Counter (data Python): defaultdict(int) | Dictionaries | dict.get / Counter, sort by count then word | Easy | 3 | [word-frequency-counter](word-frequency-counter/) |
+| 19 | 2026-12-09 | Word Frequency Counter (data Python): Counter | Dictionaries | dict.get / Counter, sort by count then word | Easy | 4 | [word-frequency-counter](word-frequency-counter/) |
 
 ## How the repo is organized
 
