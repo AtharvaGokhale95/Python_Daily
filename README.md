@@ -4,7 +4,7 @@ At least one Python DSA problem every weekday (Mon–Fri); weekends are for revi
 
 **Started:** Nov 13, 2026
 
-**Roadmap:** [ROADMAP.md](ROADMAP.md) lists the 108 Python DSA problems (Set 1) I'm working through, grouped by pattern, plus 14 testing and A/B-testing problems I do 1–2 a week, with my progress.
+**Roadmap:** [ROADMAP.md](ROADMAP.md) lists the 111 Python DSA problems (Set 1) I'm working through, grouped by pattern, plus 14 testing and A/B-testing problems I do 1–2 a week, with my progress.
 
 ## Progress
 
