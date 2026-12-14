@@ -190,6 +190,12 @@ Review notes:
 - `f"Every element in nums must be an int"` has no placeholders, so the `f` can be dropped.
 - Typo in the docstring: "intergers" → "integers".
 
+## Revisits
+
+| # | Due Saturday | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-14 | 2026-12-13 | Needed help | Hash-map version returned `[idx, seen[complement]]` (wrong order: the earlier index comes first); `_validate` was missing at first; brute force fell off the end and returned `None` instead of raising `ValueError`. All 62 tests pass now. Next revisit: Sat 2027-01-09 (first Saturday at least 21 days after 2026-12-13). |
+
 ## Mistakes / edge cases
 - Tested: basic case, can't reuse the same index, duplicates, negatives, zeros, no solution, empty list, wrong types.
 - The inner loop must start at `i + 1`, and every method must call `self._validate(...)` first; a TypeError raised by `-` is not validation.
