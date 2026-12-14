@@ -17,8 +17,8 @@ Rules for every approach:
 - Both strings may contain only the lower-case letters a-z; any other
   character raises ValueError. A non-str argument raises TypeError.
 
-Idea: TODO (for each distinct letter in ransomNote, compare ransomNote.count(letter) with magazine.count(letter); all must be <= (no dict needed))
-Time: O(?) | Space: O(?)
+Idea: Take each distinct letter of the note with set(ransomNote) and compare how many the note needs (ransomNote.count(letter)) with how many the magazine has (magazine.count(letter)). If the magazine has fewer of any letter, return False; if no letter is short, return True. No dict is needed because str.count does the counting.
+Time: O(k * (m + n)) = O(m + n) | Space: O(1)
 """
 
 
@@ -39,8 +39,23 @@ class Solution:
             letter in magazine, otherwise False.
         """
         self._validate(ransomNote, magazine)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # set(ransomNote) gives each distinct letter once, so we check every letter a
+        # single time instead of repeating the same check for each duplicate.
+        #
+        # Logic: for each letter, compare how many the note needs (ransomNote.count)
+        # with how many the magazine has (magazine.count). If the magazine has fewer
+        # of any letter, the note can't be built -> False. If no letter is short -> True.
+        #
+        # Example: ransomNote = "aab", magazine = "ba"
+        #   set("aab") = {a, b}
+        #   a: needs 2, has 1 -> short -> return False
+        
+        # we do set(ransomNote) to check just distinct characters
+        for ch in set(ransomNote):
+            if ransomNote.count(ch) > magazine.count(ch):
+                return False
+        return True
 
     @staticmethod
     def _validate(ransomNote: str, magazine: str) -> None:

@@ -15,6 +15,7 @@ Rules: an empty `ransomNote` is always `True`; an empty `magazine` only works fo
 |---|----------|------|-------|
 | 1 | Dict count and decrement (Day 20) | O(m + n) | O(1) |
 | 2 | `Counter` subtraction (Day 21) | O(m + n) | O(1) |
+| 3 | `str.count` over the set of letters (Day 21) | O(k * (m + n)) = O(m + n) | O(1) |
 
 m = length of `magazine`, n = length of `ransomNote`. The dict has at most 26 keys, so its size does not grow with the input: O(1) extra space.
 
@@ -76,6 +77,32 @@ Review notes:
 - Excellent comments: the worked examples with both outcomes explain the subtraction better than the docs do.
 - `Counter - Counter` drops zero and negative counts; `a.subtract(b)` (a method) keeps them. Use the operator here.
 - The stored dict gets bigger only with the number of distinct letters (26 here), so the space is O(1) even though two Counters are built.
+
+### 3. `str.count` over the set of letters
+_Idea:_ No dict at all. Take each **distinct** letter of the note (`set(ransomNote)`) and ask the strings directly: how many does the note need (`ransomNote.count(ch)`) and how many does the magazine have (`magazine.count(ch)`)? If the magazine has fewer of any letter, return `False`; if no letter is short, return `True`.
+
+**Complexity:** each `.count(ch)` scans a whole string, and it runs once per distinct note letter (k, at most 26), so the work is k * (m + n). Because k is capped at 26 this is still O(m + n), just with a bigger constant; extra space is the set of at most 26 letters: O(1). Timing: a 1,000,000-letter note against a 2,000,000-letter magazine in 0.21 s, faster than approach 1 (0.51 s) because `.count` runs in C. It would be slow for a huge alphabet (e.g. words instead of letters), where k is no longer small.
+
+#### Code walkthrough: Approach 3
+
+| Element | What it does |
+|---|---|
+| `set(ransomNote)` | Builds a set of the note's distinct characters (`set("aab")` is `{'a', 'b'}`), so each letter is checked once instead of once per copy. A set has no fixed order, which doesn't matter here. |
+| `for ch in set(ransomNote):` | Loops over those distinct letters. An empty note gives an empty set, the loop never runs, and the function returns `True`. |
+| `ransomNote.count(ch)` | `str.count(sub)` returns how many non-overlapping times `sub` appears in the string; `"aab".count("a")` is `2`, and a missing letter gives `0`. |
+| `if ransomNote.count(ch) > magazine.count(ch): return False` | The note needs more copies of `ch` than the magazine has, so it cannot be built; `return` ends the function at once. |
+| `return True` (after the loop) | No letter was short. |
+
+The `_validate` method and `__main__` block are the same as in approaches 1 and 2.
+
+**Trace for `("aab", "ba")`:** `set("aab")` is `{a, b}`. For `a`: the note has 2, the magazine has 1, and 2 > 1, so return `False`. (If the loop met `b` first, 1 > 1 is false and it moves on to `a`: the order doesn't change the answer.)
+
+**Tests:** passes all 37 of Claude's reference tests on the first try.
+
+Review notes:
+- Clear comments, including the worked example. Good reason given for `set(...)` (check each letter once).
+- A letter in the magazine that the note never uses is never looked at, which is exactly right.
+- This is the shortest of the three so far, but it only stays fast while the number of distinct items is small; for words it would be O(k * n) with a large k, and the dict approaches would win.
 
 ## Mistakes / edge cases
 - Comparing only the sets of letters (`set(note) <= set(magazine)`) ignores counts: `("aa", "ab")` would wrongly return `True`.

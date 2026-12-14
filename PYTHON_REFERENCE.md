@@ -261,3 +261,5 @@ datetime.strptime("2026-11-24 10:41:07", "%Y-%m-%d %H:%M:%S")
 **List comprehension with a filter**: `[expr for x in iterable if cond]` builds a list in one line; the `if` keeps only the items where `cond` is truthy (an empty string counts as false).
 
 **`Counter - Counter`**: subtracting two Counters works key by key and keeps only the **positive** results, so `Counter("aab") - Counter("ba")` is `Counter({'a': 1})`, the letters the second one is short of; an empty result (falsy) means nothing is missing. The method `a.subtract(b)` keeps zero and negative counts instead.
+
+**`str.count(sub)` and `set(string)`**: `"banana".count("a")` is `3` (non-overlapping matches; `0` if absent). `set("aab")` is `{'a', 'b'}`, the distinct characters in no particular order, handy for "do this once per distinct letter".
