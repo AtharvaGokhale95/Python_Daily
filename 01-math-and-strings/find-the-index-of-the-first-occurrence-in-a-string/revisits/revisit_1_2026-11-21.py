@@ -35,3 +35,13 @@ class Solution:
     def _validate(haystack: str, needle: str) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    # strStr_built_in_method
+    print(s.strStr_built_in_method("sadbutsad", "sad"))   # 0
+    print(s.strStr_built_in_method("leetcode", "leeto"))   # -1
+    # strStr_for_loop
+    print(s.strStr_for_loop("sadbutsad", "sad"))   # 0
+    print(s.strStr_for_loop("leetcode", "leeto"))   # -1

@@ -57,3 +57,12 @@ class Solution:
     def _validate(lines: list[str]) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    lines = ["2026-11-24 10:41:07 ERROR [auth] Invalid token for user=42", "not a log line"]
+    # parseLogs_split
+    print(s.parseLogs_split(lines))   # [{'timestamp': '2026-11-24T10:41:07', 'level': 'ERROR', 'service': 'auth', 'message': 'Invalid token for user=42'}]
+    # parseLogs_regex
+    print(s.parseLogs_regex(lines))   # [{'timestamp': '2026-11-24T10:41:07', 'level': 'ERROR', 'service': 'auth', 'message': 'Invalid token for user=42'}]

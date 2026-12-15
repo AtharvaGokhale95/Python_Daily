@@ -42,3 +42,9 @@ class Solution:
             raise TypeError(f"s must be a str, got {type(s).__name__}")
         if not isinstance(t, str):
             raise TypeError(f"t must be a str, got {type(t).__name__}")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    print(s.isAnagram("anagram", "nagaram"))   # True
+    print(s.isAnagram("rat", "car"))   # False

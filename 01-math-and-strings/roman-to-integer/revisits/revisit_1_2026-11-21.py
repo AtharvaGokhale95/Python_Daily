@@ -29,3 +29,11 @@ class Solution:
     def _validate(s: str) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    # romanToInt_single_pass
+    print(s.romanToInt_single_pass("III"))   # 3
+    print(s.romanToInt_single_pass("LVIII"))   # 58
+    print(s.romanToInt_single_pass("MCMXCIV"))   # 1994

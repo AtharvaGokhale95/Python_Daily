@@ -44,3 +44,22 @@ class Solution:
     def _validate(x: int) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    # reverse_string_reversal
+    print(s.reverse_string_reversal(123))   # 321
+    print(s.reverse_string_reversal(-123))   # -321
+    print(s.reverse_string_reversal(120))   # 21
+    print(s.reverse_string_reversal(1534236469))   # 0
+    # reverse_math_check_at_end
+    print(s.reverse_math_check_at_end(123))   # 321
+    print(s.reverse_math_check_at_end(-123))   # -321
+    print(s.reverse_math_check_at_end(120))   # 21
+    print(s.reverse_math_check_at_end(1534236469))   # 0
+    # reverse_math_overflow_check
+    print(s.reverse_math_overflow_check(123))   # 321
+    print(s.reverse_math_overflow_check(-123))   # -321
+    print(s.reverse_math_overflow_check(120))   # 21
+    print(s.reverse_math_overflow_check(1534236469))   # 0

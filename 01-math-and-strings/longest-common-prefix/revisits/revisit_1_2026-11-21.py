@@ -33,3 +33,13 @@ class Solution:
     def _validate(strs: list[str]) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    # longestCommonPrefix_nested_loops
+    print(repr(s.longestCommonPrefix_nested_loops(["flower", "flow", "flight"])))   # 'fl'
+    print(repr(s.longestCommonPrefix_nested_loops(["dog", "racecar", "car"])))   # ''
+    # longestCommonPrefix_startswith
+    print(repr(s.longestCommonPrefix_startswith(["flower", "flow", "flight"])))   # 'fl'
+    print(repr(s.longestCommonPrefix_startswith(["dog", "racecar", "car"])))   # ''

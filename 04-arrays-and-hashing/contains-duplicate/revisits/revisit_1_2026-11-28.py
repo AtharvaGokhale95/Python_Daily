@@ -51,3 +51,19 @@ class Solution:
     def _validate(nums: list[int]) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    # containsDuplicate_brute_force
+    print(s.containsDuplicate_brute_force([1, 2, 3, 1]))   # True
+    print(s.containsDuplicate_brute_force([1, 2, 3, 4]))   # False
+    # containsDuplicate_sorting
+    print(s.containsDuplicate_sorting([1, 2, 3, 1]))   # True
+    print(s.containsDuplicate_sorting([1, 2, 3, 4]))   # False
+    # containsDuplicate_hash_set
+    print(s.containsDuplicate_hash_set([1, 2, 3, 1]))   # True
+    print(s.containsDuplicate_hash_set([1, 2, 3, 4]))   # False
+    # containsDuplicate_set_length
+    print(s.containsDuplicate_set_length([1, 2, 3, 1]))   # True
+    print(s.containsDuplicate_set_length([1, 2, 3, 4]))   # False

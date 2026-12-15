@@ -46,3 +46,10 @@ class Solution:
             raise TypeError("Every element in nums must be an int")
         if not isinstance(val, int):
             raise TypeError(f"val must be an int, got {type(val).__name__}")
+
+
+if __name__ == "__main__":
+    s = Solution()
+    nums = [3, 2, 2, 3]
+    k = s.removeElement(nums, 3)
+    print(k, nums[:k])   # 2 [2, 2]

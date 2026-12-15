@@ -102,3 +102,22 @@ class Solution:
     def _validate_q(q: int) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    data = [2, 4, 4, 4, 5, 5, 7, 9]
+    # from_scratch
+    print(s.mean_from_scratch(data))   # 5.0
+    print(s.median_from_scratch(data))   # 4.5
+    print(s.mode_from_scratch(data))   # 4
+    print(s.std_from_scratch(data))   # 2.138089935299395
+    print(s.std_from_scratch(data, sample=False))   # 2.0
+    print(s.percentile_from_scratch(data, 50))   # 4.5
+    # statistics_module
+    print(s.mean_statistics_module(data))   # 5.0
+    print(s.median_statistics_module(data))   # 4.5
+    print(s.mode_statistics_module(data))   # 4
+    print(s.std_statistics_module(data))   # 2.138089935299395
+    print(s.std_statistics_module(data, sample=False))   # 2.0
+    print(s.percentile_statistics_module(data, 50))   # 4.5

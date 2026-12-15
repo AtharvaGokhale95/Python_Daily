@@ -41,3 +41,19 @@ class Solution:
     def _validate(x: int) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    # isPalindrome_string_reversal
+    print(s.isPalindrome_string_reversal(121))   # True
+    print(s.isPalindrome_string_reversal(-121))   # False
+    print(s.isPalindrome_string_reversal(10))   # False
+    # isPalindrome_two_pointers
+    print(s.isPalindrome_two_pointers(121))   # True
+    print(s.isPalindrome_two_pointers(-121))   # False
+    print(s.isPalindrome_two_pointers(10))   # False
+    # isPalindrome_reverse_half
+    print(s.isPalindrome_reverse_half(121))   # True
+    print(s.isPalindrome_reverse_half(-121))   # False
+    print(s.isPalindrome_reverse_half(10))   # False

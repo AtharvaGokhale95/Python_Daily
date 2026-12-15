@@ -41,3 +41,17 @@ class Solution:
     def _validate(nums: list[int]) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]
+    result = s.removeDuplicates_new_list(nums)
+    print("removeDuplicates_new_list:", result, nums)
+    nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]
+    result = s.removeDuplicates_two_pointers(nums)
+    print("removeDuplicates_two_pointers:", result, nums)
+    nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]
+    result = s.removeDuplicates_in_place_unsorted(nums)
+    print("removeDuplicates_in_place_unsorted:", result, nums)
+    # new_list returns the new list and leaves nums alone; the in-place ones return k and change nums

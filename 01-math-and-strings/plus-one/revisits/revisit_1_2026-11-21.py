@@ -41,3 +41,16 @@ class Solution:
     def _validate(digits: list[int]) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    # plusOne_string_conversion
+    print(s.plusOne_string_conversion([1, 2, 3]))   # [1, 2, 4]
+    print(s.plusOne_string_conversion([9, 9]))   # [1, 0, 0]
+    # plusOne_map
+    print(s.plusOne_map([1, 2, 3]))   # [1, 2, 4]
+    print(s.plusOne_map([9, 9]))   # [1, 0, 0]
+    # plusOne_carry
+    print(s.plusOne_carry([1, 2, 3]))   # [1, 2, 4]
+    print(s.plusOne_carry([9, 9]))   # [1, 0, 0]

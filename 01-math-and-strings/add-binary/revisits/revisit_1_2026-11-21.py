@@ -40,3 +40,16 @@ class Solution:
     def _validate(a: str, b: str) -> None:
         # TODO: write the validation here, then call it first in each method
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    # addBinary_built_in_conversion
+    print(s.addBinary_built_in_conversion("11", "1"))   # 100
+    print(s.addBinary_built_in_conversion("1010", "1011"))   # 10101
+    # addBinary_carry
+    print(s.addBinary_carry("11", "1"))   # 100
+    print(s.addBinary_carry("1010", "1011"))   # 10101
+    # addBinary_carry_without_padding
+    print(s.addBinary_carry_without_padding("11", "1"))   # 100
+    print(s.addBinary_carry_without_padding("1010", "1011"))   # 10101
