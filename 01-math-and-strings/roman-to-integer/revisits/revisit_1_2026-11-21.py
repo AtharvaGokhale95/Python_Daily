@@ -14,21 +14,54 @@ solutions or notes. One method per approach; they can share `_validate`.
 - single_pass: Approach 1, Single pass with a value map
 Run the tests: pytest 01-math-and-strings/roman-to-integer -k revisit -v
 
-Approach 1: Single pass with a value map | Time: O(?) | Space: O(?) | Result: TODO
-Fill in the results (clean / needed help) when you are done.
+Approach 1: Single pass with a value map | Time: O(n) | Space: O(1) | Result: needed help
+n = length of s (the map has a fixed 7 entries). Overall: needed help (done Tue 2026-12-15, logged for the due Saturday 2026-11-21).
 """
 
 
 class Solution:
+    
+    # Create a dictionary with Roman Letter and its corresponding decimal value
+    roman_to_decimal = {
+        'I' : 1,
+        'V' : 5,
+        'X' : 10,
+        'L' : 50,
+        'C' : 100,
+        'D' : 500,
+        'M' : 1000
+    }
+    
     def romanToInt_single_pass(self, s: str) -> int:
+        
+        self._validate(s)
+        
         """Approach 1: Single pass with a value map."""
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # We need to traverse the string in reverse direction to calculate the decimal value
+        # We need to maintain 2 variables to compare current and previous
+        # current = 0                                     # Need not initialize
+        previous = 0
+        result = 0
+        for ch in reversed(s):
+            current = self.roman_to_decimal[ch]
+            if current >= previous:
+                result += self.roman_to_decimal[ch]
+            
+            else:
+                result -= self.roman_to_decimal[ch]
+            previous = current
+        return result
+                
 
     @staticmethod
     def _validate(s: str) -> None:
-        # TODO: write the validation here, then call it first in each method
-        raise NotImplementedError
+        if not isinstance(s, str):
+            raise TypeError(f"s must be a str, got {type(s).__name__}")
+        if len(s) == 0:
+            raise ValueError("s must not be empty")
+        if not all(ch in "IVXLCDM" for ch in s):
+            raise ValueError(f"s may only contain I, V, X, L, C, D, M, got {s!r}")
 
 
 if __name__ == "__main__":

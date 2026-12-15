@@ -75,10 +75,16 @@ _Idea:_ Look each symbol up in a dict and walk the numeral **from right to left*
 All 18 tests pass. Also checked every numeral from 1 to 3999 (generated from the integers) with no mismatches.
 
 
+## Revisits
+
+| # | Due day | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-21 | 2026-12-15 | Needed help | The single pass right-to-left passed all 19 tests on the first run, with `_validate` written and called first. Next revisit: Sun 2027-01-17 (first Sunday on or after one calendar month after 2026-12-15, i.e. 2027-01-15). |
+
 ## Mistakes / edge cases
 - First submission used `>` instead of `>=`, so repeated symbols were subtracted (`"III"` → -1). Equal neighbours must be added.
 - The class attribute is named `dict`, shadowing the built-in type in the class body.
 
 ## Key takeaway
 Walking right to left turns "look ahead to the next symbol" into "compare with the one you just saw". The subtraction rule is strict: only a smaller symbol before a larger one is subtracted.
-
+- Revisit 1: the line `"""Approach 1: ..."""` sits after `self._validate(s)`, so it is just a stray string, not a docstring (a docstring must be the first statement in the function). `result += self.roman_to_decimal[ch]` can reuse `current`.
