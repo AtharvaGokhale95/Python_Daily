@@ -177,6 +177,12 @@ Class structure, `_validate`, the docstring and the test harness are the same as
 **Test cases:** the same 10 cases and 3 bad inputs as Approach 1. All pass. Also checked against the string method for every number from 0 to 199,999 with no mismatches.
 
 
+## Revisits
+
+| # | Due Saturday | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-21 | 2026-12-14 | Needed help | All three algorithms were right the first time. `_validate` was written but not called, so `"121"`, `12.1` and `None` slipped through the string methods (7 test failures); fixed by calling `self._validate(x)` first in each method. Next revisit: Sat 2027-01-09 (first Saturday at least 21 days after 2026-12-14). |
+
 ## Mistakes / edge cases
 - Approach 3: the trailing-zero check is essential, not just a shortcut. Without it, `10` returns `True` (see the idea above).
 - Approach 3 header says `rev` in one comment but the variable is `reverse`. Minor.
