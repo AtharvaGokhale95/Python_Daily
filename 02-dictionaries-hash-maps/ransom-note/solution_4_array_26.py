@@ -39,8 +39,24 @@ class Solution:
             letter in magazine, otherwise False.
         """
         self._validate(ransomNote, magazine)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # creates a list of 26 0's which creates 26 slots, 1 per letter (a - z)
+        counts = [0] * 26
+        
+        # ord(ch) takes a single character and returns its Unicode code number
+        # ord('a') = 97
+        # ord('z') = 122
+        # The lowercase letters have consecutive codes, from 97 for a to 122 for z. 
+        # Subtracting ord('a') therefore turns each letter into a 0-25 index
+        for ch in magazine:
+            counts[ord(ch) - ord('a')] += 1
+            
+        for ch in ransomNote:
+            counts[ord(ch) - ord('a')] -= 1
+            if counts[ord(ch) - ord('a')] < 0:
+                return False
+        
+        return True
 
     @staticmethod
     def _validate(ransomNote: str, magazine: str) -> None:
