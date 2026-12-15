@@ -58,14 +58,14 @@ Python_Daily/
         ├── solution_1_<name>.py    # first approach: the Solution class + a short __main__ demo
         ├── solution_2_<name>.py    # each further approach in its own file
         ├── revisits/
-        │   └── revisit_N_YYYY-MM-DD.py   # re-solve on a Saturday: one method per approach
+        │   └── revisit_N_YYYY-MM-DD.py   # re-solve on its due day: one method per approach
         ├── test_two_sum.py         # tests every solution file and revisit method
         └── notes.md                # problem, approach comparison, mistakes, key takeaway
 ```
 
 [PYTHON_REFERENCE.md](PYTHON_REFERENCE.md) is a short cheat sheet of the less-common Python used in these solutions.
 
-Re-solves (revisits) go in `<group>/problem-name/revisits/revisit_N_YYYY-MM-DD.py`, named after the Saturday they're due: the first on the Saturday after the week I solved the problem, then the first Saturday at least 21 days after each revisit. They're written from a blank file, with every approach as its own method (e.g. `twoSum_brute_force`, `twoSum_optimized`). The problem's test file picks them up automatically.
+Re-solves (revisits) go in `<group>/problem-name/revisits/revisit_N_YYYY-MM-DD.py`, named after the day they're due: the first on the Saturday after the week I solved the problem, every later one on the first Sunday on or after one calendar month after the previous revisit. They're written from a blank file, with every approach as its own method (e.g. `twoSum_brute_force`, `twoSum_optimized`). The problem's test file picks them up automatically.
 
 ## Running the tests
 

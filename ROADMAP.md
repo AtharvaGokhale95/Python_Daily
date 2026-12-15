@@ -4,7 +4,7 @@
 
 **Progress:** 14 / 125 solved · 0 in progress · 0 mastered
 
-**Mastery rule:** every solved problem is re-solved from a blank file, without notes, on weekends: first on the weekend right after the week I solved it, then on the first weekend at least 21 days after each clean re-solve. Three clean re-solves = mastered; needing help means re-solving it again the next weekend. A late revisit is logged for the weekend it was due (Saturday to end of Sunday), so the schedule doesn't move.
+**Mastery rule:** every solved problem is re-solved from a blank file, without notes, on weekends: the first revisit on the Saturday after the week I solved it, every later one on the first Sunday on or after one calendar month after the previous revisit (done clean or with help). Three clean re-solves in a row = mastered. A late revisit is logged for the day it was due, so the schedule doesn't move.
 
 Status: ✅ solved (every planned approach done) · 🚧 in progress (some approaches still open) · ⭐ mastered · 🔜 up next · ⬜ not started. `DS` / `DE` = mainly asked for that role. *(optional)* = lower priority for DS / DE interviews.
 
