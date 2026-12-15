@@ -17,8 +17,8 @@ Rules for every approach:
 - Both strings may contain only the lower-case letters a-z; any other
   character raises ValueError. A non-str argument raises TypeError.
 
-Idea: TODO (a list of 26 ints indexed by ord(ch) - ord('a'): add 1 per magazine letter, subtract 1 per ransomNote letter, False as soon as a slot goes below 0)
-Time: O(?) | Space: O(?)
+Idea: Keep a list of 26 ints, one slot per letter, indexed by ord(ch) - ord('a') (a is 0, z is 25). Add 1 to a letter's slot for every magazine letter. Then for every ransomNote letter subtract 1 from its slot; if a slot goes below 0 the magazine has run out of that letter, so return False. If the loop finishes, return True.
+Time: O(m + n) | Space: O(1)
 """
 
 

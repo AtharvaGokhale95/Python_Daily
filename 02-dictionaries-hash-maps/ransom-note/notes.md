@@ -16,6 +16,7 @@ Rules: an empty `ransomNote` is always `True`; an empty `magazine` only works fo
 | 1 | Dict count and decrement (Day 20) | O(m + n) | O(1) |
 | 2 | `Counter` subtraction (Day 21) | O(m + n) | O(1) |
 | 3 | `str.count` over the set of letters (Day 21) | O(k * (m + n)) = O(m + n) | O(1) |
+| 4 | Fixed 26-slot list (Day 22) | O(m + n) | O(1) |
 
 m = length of `magazine`, n = length of `ransomNote`. The dict has at most 26 keys, so its size does not grow with the input: O(1) extra space.
 
@@ -104,10 +105,41 @@ Review notes:
 - A letter in the magazine that the note never uses is never looked at, which is exactly right.
 - This is the shortest of the three so far, but it only stays fast while the number of distinct items is small; for words it would be O(k * n) with a large k, and the dict approaches would win.
 
+### 4. Fixed 26-slot list
+_Idea:_ Replace the dict with a plain list of 26 ints, one slot per letter. The position of a letter is its alphabet index, `ord(ch) - ord('a')` (a = 0, b = 1, ..., z = 25). Add 1 for each magazine letter, then subtract 1 for each note letter; if a slot drops below 0 the magazine ran out of that letter, so return `False`.
+
+**Complexity:** one pass over the magazine and one over the note: O(m + n). The list always has exactly 26 slots, so extra space is O(1). Timing: a 1,000,000-letter note against a 2,000,000-letter magazine in 0.28 s. Timings on the same input: `str.count` 0.17 s, `Counter` 0.21 s, dict 0.26 s, list 0.28 s. They are all close because validation (a Python loop over every character) is a big share of each run; the list version is slowest only because it does extra arithmetic per letter.
+
+#### Code walkthrough: Approach 4
+
+| Element | What it does |
+|---|---|
+| `[0] * 26` | List repetition: a new list of 26 zeros. Slot `i` will hold the count for the `i`-th letter of the alphabet. (Safe with ints; with a list of lists it would copy the same inner list 26 times.) |
+| `ord(ch)` | Returns the character's Unicode code number: `ord('a')` is 97, `ord('z')` is 122. Lower-case letters have consecutive codes. |
+| `ord(ch) - ord('a')` | Turns a letter into an index 0-25: `'a'` gives 0, `'c'` gives 2, `'z'` gives 25. |
+| `counts[ord(ch) - ord('a')] += 1` | Reads that slot, adds 1 and writes it back: one more copy of this letter available. |
+| `counts[...] -= 1` then `if counts[...] < 0: return False` | Spend one copy of the letter; a negative count means we spent more than the magazine had, so the note can't be built. `return` ends the function at once. |
+| `return True` (after the loop) | No slot ever went negative. An empty note skips the loop, so it returns `True`. |
+
+The `_validate` method, `for name, value in (...)` unpacking, chained `"a" <= ch <= "z"`, `all(...)`, f-strings and `__main__` block are the same as in approaches 1 to 3.
+
+**Why validation matters here:** with a dict, an unexpected character such as `"A"` or `"é"` would just become another key. In the list, `ord("A") - ord("a")` is -32, which indexes from the END of the list (`counts[-32]` raises `IndexError`, but `ord("Z") - ord("a")` is -7, which would silently use slot 19!). That's why `_validate` rejects everything outside a-z first.
+
+**Trace for `("aa", "ab")`:** after the magazine loop: slot a = 1, slot b = 1. Note letter `a`: slot a goes 1 to 0, not negative. Note letter `a` again: slot a goes 0 to -1, negative, so return `False`.
+
+**Tests:** passes all 37 of Claude's reference tests on the first try.
+
+Review notes:
+- Good explanation of `ord` in the comments.
+- `ord(ch) - ord('a')` is computed three times in the second loop. Store it once, `i = ord(ch) - ord('a')`, then use `counts[i]`: shorter and slightly faster.
+- This approach only works because the alphabet is small and fixed. For words or arbitrary characters you would use a dict (approaches 1 or 2).
+
 ## Mistakes / edge cases
 - Comparing only the sets of letters (`set(note) <= set(magazine)`) ignores counts: `("aa", "ab")` would wrongly return `True`.
 - Comparing the *total* lengths is not enough either: `("aab", "abbb")` has enough letters in total but only one `a`.
 - An empty note must return `True` even with an empty magazine.
 
 ## Key takeaway
+All four approaches count letters; they differ in the container: a `defaultdict` (flexible), `Counter` subtraction (shortest, built-in), `str.count` (no container, fast for a tiny alphabet) and a 26-slot list (fixed alphabet, no hashing). Pick the dict or `Counter` when the keys are not a small fixed set.
+
 "Can I build X from Y" is a counting question: build a letter-to-count dict for what you have, then spend from it and stop at the first letter that is missing or at 0.

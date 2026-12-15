@@ -41,6 +41,7 @@ At least one Python DSA problem every weekday (Mon–Fri); weekends are for revi
 | 20 | 2026-12-10 | [Ransom Note](https://leetcode.com/problems/ransom-note/): dict count and decrement | Dictionaries | Count letters, decrement and compare (Counter) | Easy | 1 | [02-dictionaries-hash-maps/ransom-note](02-dictionaries-hash-maps/ransom-note/) |
 | 21 | 2026-12-11 | [Ransom Note](https://leetcode.com/problems/ransom-note/): Counter subtraction | Dictionaries | Count letters, decrement and compare (Counter) | Easy | 2 | [02-dictionaries-hash-maps/ransom-note](02-dictionaries-hash-maps/ransom-note/) |
 | 21 | 2026-12-11 | [Ransom Note](https://leetcode.com/problems/ransom-note/): str.count over the set of letters | Dictionaries | Count letters, decrement and compare (Counter) | Easy | 3 | [02-dictionaries-hash-maps/ransom-note](02-dictionaries-hash-maps/ransom-note/) |
+| 22 | 2026-12-14 | [Ransom Note](https://leetcode.com/problems/ransom-note/): fixed 26-slot list | Dictionaries | Count letters, decrement and compare (Counter) | Easy | 4 | [02-dictionaries-hash-maps/ransom-note](02-dictionaries-hash-maps/ransom-note/) |
 
 ## How the repo is organized
 

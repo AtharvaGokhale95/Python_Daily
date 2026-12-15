@@ -263,3 +263,5 @@ datetime.strptime("2026-11-24 10:41:07", "%Y-%m-%d %H:%M:%S")
 **`Counter - Counter`**: subtracting two Counters works key by key and keeps only the **positive** results, so `Counter("aab") - Counter("ba")` is `Counter({'a': 1})`, the letters the second one is short of; an empty result (falsy) means nothing is missing. The method `a.subtract(b)` keeps zero and negative counts instead.
 
 **`str.count(sub)` and `set(string)`**: `"banana".count("a")` is `3` (non-overlapping matches; `0` if absent). `set("aab")` is `{'a', 'b'}`, the distinct characters in no particular order, handy for "do this once per distinct letter".
+
+**`ord(ch)` and `[0] * n`**: `ord("a")` is `97` (the character's code; lower-case letters are consecutive up to `ord("z")` = `122`), so `ord(ch) - ord("a")` maps a-z to 0-25, a list index. `[0] * 26` is a list of 26 zeros (fine for numbers; for a list of lists it would repeat the same inner list). A negative index counts from the end, so an unchecked letter outside a-z can silently hit the wrong slot.
