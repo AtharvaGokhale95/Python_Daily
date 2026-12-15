@@ -154,6 +154,12 @@ _Idea:_ Do the addition the way you would on paper. Start at the last digit. If 
 **Test cases:** the same 9 cases and 6 bad inputs as Approach 1. All 15 pass. Also checked against the string method on 20,000 random inputs with no mismatches.
 
 
+## Revisits
+
+| # | Due Saturday | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-21 | 2026-12-15 | Needed help | All three approaches passed all 90 tests on the first run (validation included). Next revisit: Sat 2027-01-09 (first Saturday at least 21 days after 2026-12-15). |
+
 ## Mistakes / edge cases
 - Approach 1: `list = []` shadows the built-in `list` for the rest of the method. It works here, but calling `list(...)` later in the same method would fail with `TypeError: 'list' object is not callable`. Use a name like `result`.
 - Approach 1: building a string with `+=` in a loop is fine for 100 digits; `"".join(str(d) for d in digits)` is the idiomatic version.
