@@ -14,11 +14,9 @@ Rules for every approach:
 - An empty string returns -1 (there is no character at all).
 - A non-str argument raises TypeError.
 
-Idea: TODO (pass 1 counts every character in a dict; pass 2 walks the string in order and returns the first index whose count is 1)
-Time: O(?) | Space: O(?)
+Idea: Pass 1 walks the string and counts every character in a dict (counts[ch] = counts.get(ch, 0) + 1). Pass 2 walks the string again in its original order with enumerate() and returns the first index whose character has a count of 1; if none does, return -1.
+Time: O(n) | Space: O(k), k = number of distinct characters (at most n)
 """
-
-
 class Solution:
     def firstUniqChar(self, s: str) -> int:
         """Return the index of the first character of s that appears only once.
@@ -33,10 +31,24 @@ class Solution:
             The index of the first character that occurs exactly once in s,
             or -1 if every character repeats (or s is empty).
         """
+        # calls _validate()
         self._validate(s)
-        # TODO: write your solution here
-        raise NotImplementedError
-
+        
+        # Walk through s and build a dict mapping each ch to no of occurences
+        counts : dict[str, int] = {}
+        
+        for ch in s:
+            counts[ch] = counts.get(ch, 0) + 1
+        
+        # Now we need to again walk through s, in the original order, with an idx (use enumerate())
+        for idx, ch in enumerate(s):
+            if counts[ch] == 1:
+                return idx
+        
+        # if there are no ch in s with counts[ch] = 1, return -1
+        return -1
+        
+       
     @staticmethod
     def _validate(s: str) -> None:
         if not isinstance(s, str):
