@@ -35,7 +35,7 @@ class Solution:
         
         # Both search a string for a substring and return the index of its first match. The difference is what happens when nothing is found.
         # find() returns -1
-        # index() returns ValueError: substring not founc
+        # index() returns ValueError: substring not found
         
         return haystack.find(needle)
 
