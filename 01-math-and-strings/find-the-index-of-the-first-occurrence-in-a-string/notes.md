@@ -105,9 +105,16 @@ Review notes:
 - The loop comment says `n - m + 1` is "the last possible idx"; the last start index is `n - m`, and `n - m + 1` is the stop value that `range` excludes (your next comment line says this correctly).
 - `range(0, ...)`: the `0` can be dropped.
 
+## Revisits
+
+| # | Due day | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-21 | 2026-12-15 | Needed help | First submission failed 3 bad-input tests: the for-loop method had `self._validate` without the call parentheses, so nothing was validated. After adding `(haystack, needle)` all 30 tests passed. Next revisit: Sun 2027-01-17 (first Sunday on or after one calendar month after 2026-12-15, i.e. 2027-01-15). |
+
 ## Mistakes / edge cases
 - Comment in the code: `index()` doesn't *return* `ValueError`, it *raises* it (and "founc" → "found").
 - `find("")` returns `0`, which is why `_validate` rejects an empty needle.
 
 ## Key takeaway
 Know the built-in and its edge behaviour (`-1` vs `ValueError`), then be ready to write the sliding comparison by hand: loop `i` over `range(n - m + 1)` and compare `haystack[i:i + m]`. Brute-force substring search is O(n · m); linear-time algorithms (KMP, two-way) exist, and `find()` uses one.
+- Revisit 1: `self._validate` (no parentheses) only names the method; it never runs it. A method is called only when you add `(...)`. The `"""Approach ..."""` lines after the validate call are plain strings, not docstrings.
