@@ -42,6 +42,7 @@ At least one Python DSA problem every weekday (Mon–Fri); weekends are for revi
 | 21 | 2026-12-11 | [Ransom Note](https://leetcode.com/problems/ransom-note/): Counter subtraction | Dictionaries | Count letters, decrement and compare (Counter) | Easy | 2 | [02-dictionaries-hash-maps/ransom-note](02-dictionaries-hash-maps/ransom-note/) |
 | 21 | 2026-12-11 | [Ransom Note](https://leetcode.com/problems/ransom-note/): str.count over the set of letters | Dictionaries | Count letters, decrement and compare (Counter) | Easy | 3 | [02-dictionaries-hash-maps/ransom-note](02-dictionaries-hash-maps/ransom-note/) |
 | 22 | 2026-12-14 | [Ransom Note](https://leetcode.com/problems/ransom-note/): fixed 26-slot list | Dictionaries | Count letters, decrement and compare (Counter) | Easy | 4 | [02-dictionaries-hash-maps/ransom-note](02-dictionaries-hash-maps/ransom-note/) |
+| 23 | 2026-12-15 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/): brute force (count each character) | Dictionaries | Count first, then scan in order | Easy | 1 | [02-dictionaries-hash-maps/first-unique-character-in-a-string](02-dictionaries-hash-maps/first-unique-character-in-a-string/) |
 
 ## How the repo is organized
 

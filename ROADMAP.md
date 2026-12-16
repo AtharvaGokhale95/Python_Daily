@@ -2,7 +2,7 @@
 
 111 Python DSA problems, grouped by pattern, plus 14 testing and A/B-testing problems (groups 18–19, done 1–2 a week alongside the DSA groups), to finish before applying for Data Scientist and Data Engineer roles. I solve them top to bottom, one group at a time: the easy problems teach the pattern's template, the mediums teach its variations. Most are LeetCode problems; the rest are data-Python problems (group-by, dedupe, sessionizing …), object-oriented Python exercises (classes, inheritance, exceptions, special methods) and data structures built from scratch. Machine learning is practised separately, not here.
 
-**Progress:** 14 / 125 solved · 0 in progress · 0 mastered
+**Progress:** 14 / 125 solved · 1 in progress · 0 mastered
 
 **Mastery rule:** every solved problem is re-solved from a blank file, without notes, on weekends: the first revisit on the Saturday after the week I solved it, every later one on the first Sunday on or after one calendar month after the previous revisit (done clean or with help). Three clean re-solves in a row = mastered. A late revisit is logged for the day it was due, so the schedule doesn't move.
 
@@ -55,7 +55,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 |--:|---|---|---|:-:|---|
 | 11 | Word Frequency Counter · data Python | dict.get / Counter, sort by count then word | Easy | ✅ | [02-dictionaries-hash-maps/word-frequency-counter](02-dictionaries-hash-maps/word-frequency-counter/) |
 | 12 | [Ransom Note](https://leetcode.com/problems/ransom-note/) · LC 383 | Count letters, decrement and compare (Counter) | Easy | ✅ | [02-dictionaries-hash-maps/ransom-note](02-dictionaries-hash-maps/ransom-note/) |
-| 13 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) · LC 387 | Count first, then scan in order | Easy | ⬜ |  |
+| 13 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) · LC 387 | Count first, then scan in order | Easy | 🚧 | [02-dictionaries-hash-maps/first-unique-character-in-a-string](02-dictionaries-hash-maps/first-unique-character-in-a-string/) |
 | 14 | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/) · LC 205 | Two dicts for a one-to-one mapping | Easy | ⬜ |  |
 | 15 | Invert a Dictionary · data Python | setdefault / defaultdict(list), values that repeat | Easy | ⬜ |  |
 | 16 | [Subdomain Visit Count](https://leetcode.com/problems/subdomain-visit-count/) · LC 811 `DE` | Split, then add each count to every parent key | Medium | ⬜ |  |

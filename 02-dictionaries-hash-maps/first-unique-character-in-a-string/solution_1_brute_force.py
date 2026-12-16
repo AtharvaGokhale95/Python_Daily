@@ -14,8 +14,8 @@ Rules for every approach:
 - An empty string returns -1 (there is no character at all).
 - A non-str argument raises TypeError.
 
-Idea: TODO (for each index, check whether the same character shows up anywhere else in the string; the first index where it does not is the answer)
-Time: O(?) | Space: O(?)
+Idea: For each index i, scan the whole string with a second index j (skipping j == i). If s[i] equals any other s[j], it repeats, so stop the inner loop and move on; if the inner loop finishes without a match, s[i] is unique and i is the answer. Return -1 if no index is unique.
+Time: O(n^2) | Space: O(1)
 """
 
 
@@ -34,9 +34,27 @@ class Solution:
             or -1 if every character repeats (or s is empty).
         """
         self._validate(s)
-        # TODO: write your solution here
-        raise NotImplementedError
-
+        
+        # use 2 for loops
+        # 1. Iterate over each charecter in str
+        # 2. Inner for loop iterates again over the entire list, except: i == j - checks in both directions
+        
+        for i in range(len(s)):
+            is_unique = True                    # this is set to True for every i
+            
+            for j in range(len(s)):
+                if i != j and s[i] == s[j]:
+                    is_unique = False           # updates the is_unique var for that j
+                    break                       # moves to next i
+            
+            # exit the inner loop: For an i, if j completes the entire iteration and is_unique = True
+            # That means, s[i] is not found anywhere else in s
+            if is_unique:
+                return i
+        
+        # after completing the entire outer loop, if is_unique = False for every i, return -1
+        return -1
+            
     @staticmethod
     def _validate(s: str) -> None:
         if not isinstance(s, str):
