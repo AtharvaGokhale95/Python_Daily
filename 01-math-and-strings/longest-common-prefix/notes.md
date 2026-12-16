@@ -105,6 +105,12 @@ _Idea:_ This is **horizontal scanning**: assume the whole first string is the pr
 **Test cases:** the same 12 cases and 4 bad inputs as Approach 1. All 16 pass. Also checked against `os.path.commonprefix` on 20,000 random inputs with no mismatches.
 
 
+## Revisits
+
+| # | Due day | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-21 | 2026-12-15 | Needed help | Both approaches passed all 32 tests on the first run, with `_validate` written and called first. Next revisit: Sun 2027-01-17 (first Sunday on or after one calendar month after 2026-12-15, i.e. 2027-01-15). |
+
 ## Mistakes / edge cases
 - Approach 2: same unreachable `if not strs: return ""` as Approach 1.
 - Approach 2: starting from `strs[0]` is fine for LeetCode sizes; starting from `min(strs, key=len)` avoids extra shrinks when the first string is very long.
@@ -116,4 +122,4 @@ _Idea:_ This is **horizontal scanning**: assume the whole first string is the pr
 Horizontal scanning (shrink a candidate until every string accepts it) is shorter to write and, thanks to `startswith` running in C, often faster than comparing character by character, even though its worst case is worse on paper.
 
 Vertical scanning compares column by column and stops at the first mismatch, so it never reads past the answer. Check the length before indexing (`i >= len(string) or ...`) and let short-circuit `or` protect the index.
-
+- Revisit 1: the same two slips as the first time. `if not strs: return ""` is unreachable because `_validate` already raises for an empty list, and `strs[1:]` inside the outer loop copies the list on every character (take `rest = strs[1:]` once before the loop). The `"""Approach ..."""` lines come after `self._validate(...)`, so they are plain strings, not docstrings.
