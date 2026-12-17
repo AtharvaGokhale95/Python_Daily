@@ -265,3 +265,5 @@ datetime.strptime("2026-11-24 10:41:07", "%Y-%m-%d %H:%M:%S")
 **`str.count(sub)` and `set(string)`**: `"banana".count("a")` is `3` (non-overlapping matches; `0` if absent). `set("aab")` is `{'a', 'b'}`, the distinct characters in no particular order, handy for "do this once per distinct letter".
 
 **`ord(ch)` and `[0] * n`**: `ord("a")` is `97` (the character's code; lower-case letters are consecutive up to `ord("z")` = `122`), so `ord(ch) - ord("a")` maps a-z to 0-25, a list index. `[0] * 26` is a list of 26 zeros (fine for numbers; for a list of lists it would repeat the same inner list). A negative index counts from the end, so an unchecked letter outside a-z can silently hit the wrong slot.
+
+**`bool` arithmetic (counting conditions)**: `True` is `1` and `False` is `0`, so `(a == "1") + (b == "1") + (c == "1")` counts how many of the three are `"1"` (0 to 3) without any `int()`. `sum(x == "1" for x in items)` does the same for a whole sequence.
