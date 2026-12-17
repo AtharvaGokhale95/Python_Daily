@@ -157,11 +157,18 @@ Review notes:
 - `carry` must always be a string, or the `carry == "1"` comparisons silently stop matching.
 - The `"""Approach 2..."""` line under `self._validate(...)` was a stray string, not a docstring; it was removed when logging.
 
+## Revisits
+
+| # | Due day | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-21 | 2026-12-17 | Needed help | Approaches 1, 2 and 4 passed the first time. Approach 3 (no padding) failed 10 tests: the loop used `and` instead of `or` (it never started), `b[i]` used the wrong index, a missing digit was not treated as 0, and `i` and `j` were never decreased. After the correction all 76 tests passed. Next revisit: Sun 2027-01-17 (first Sunday on or after one calendar month after 2026-12-17, i.e. 2027-01-17). |
+
 ## Mistakes / edge cases
 - Returning the int instead of converting back to a binary string: the return type in the signature (`-> str`) is the reminder.
 - The `0b` prefix appears on `bin()`'s **output**, never on the inputs.
 - `int(x, 2)` is lenient (spaces, `_`, `0b`), so input validation has to be explicit.
 - `bin(n)[2:]` also works for non-negative sums; `format(n, "b")` avoids the prefix entirely.
+- Revisit 1, approach 3: with two indices, the loop must run `while i >= 0 or j >= 0 or carry` (any digit left, or a carry), each digit needs its own guard (`int(a[i]) if i >= 0 else 0`), and both indices must move (`i -= 1`, `j -= 1`). Using `and` stops at the shorter string.
 
 ## Key takeaway
 Convert in, compute, convert out: `int(text, 2)` → arithmetic → `bin()` / `format(n, "b")`. When asked to do it without converting (the usual follow-up), add column by column from the right: write `total % 2`, carry `total // 2`, don't forget the final carry, reverse at the end. Same template as Plus One, in base 2.
