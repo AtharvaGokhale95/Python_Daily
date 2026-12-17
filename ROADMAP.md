@@ -2,7 +2,7 @@
 
 111 Python DSA problems, grouped by pattern, plus 14 testing and A/B-testing problems (groups 18–19, done 1–2 a week alongside the DSA groups), to finish before applying for Data Scientist and Data Engineer roles. I solve them top to bottom, one group at a time: the easy problems teach the pattern's template, the mediums teach its variations. Most are LeetCode problems; the rest are data-Python problems (group-by, dedupe, sessionizing …), object-oriented Python exercises (classes, inheritance, exceptions, special methods) and data structures built from scratch. Machine learning is practised separately, not here.
 
-**Progress:** 14 / 125 solved · 1 in progress · 0 mastered
+**Progress:** 13 / 125 solved · 2 in progress · 0 mastered
 
 **Mastery rule:** every solved problem is re-solved from a blank file, without notes, on weekends: the first revisit on the Saturday after the week I solved it, every later one on the first Sunday on or after one calendar month after the previous revisit (done clean or with help). Three clean re-solves in a row = mastered. A late revisit is logged for the day it was due, so the schedule doesn't move.
 
@@ -10,7 +10,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 
 | # | Pattern group | Solved |
 |--:|---|--:|
-| 1 | [Math & Strings](#1-math--strings) | 9/10 |
+| 1 | [Math & Strings](#1-math--strings) | 8/10 |
 | 2 | [Dictionaries (Hash Maps)](#2-dictionaries-hash-maps) | 2/11 |
 | 3 | [NumPy (Arrays for Data Work)](#3-numpy-arrays-for-data-work) | 0/8 |
 | 4 | [Arrays & Hashing](#4-arrays--hashing) | 2/10 |
@@ -41,7 +41,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 | 3 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) · LC 13 | Value map + look-ahead | Easy | ✅ | [01-math-and-strings/roman-to-integer](01-math-and-strings/roman-to-integer/) |
 | 4 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) · LC 14 | Vertical / horizontal scan | Easy | ✅ | [01-math-and-strings/longest-common-prefix](01-math-and-strings/longest-common-prefix/) |
 | 5 | [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) · LC 28 | Substring search: slide and compare | Easy | ✅ | [01-math-and-strings/find-the-index-of-the-first-occurrence-in-a-string](01-math-and-strings/find-the-index-of-the-first-occurrence-in-a-string/) |
-| 6 | [Add Binary](https://leetcode.com/problems/add-binary/) · LC 67 | Carry from the right, base 2 | Easy | ✅ | [01-math-and-strings/add-binary](01-math-and-strings/add-binary/) |
+| 6 | [Add Binary](https://leetcode.com/problems/add-binary/) · LC 67 | Carry from the right, base 2 | Easy | 🚧 | [01-math-and-strings/add-binary](01-math-and-strings/add-binary/) |
 | 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) · LC 7 | Digit reversal + overflow check | Medium | ✅ | [01-math-and-strings/reverse-integer](01-math-and-strings/reverse-integer/) |
 | 8 | [String Compression](https://leetcode.com/problems/string-compression/) · LC 443 | Run-length encoding, read/write pointers | Medium | ⬜ |  |
 | 9 | Parse Log Lines · data Python `DE` | re / split parsing into records | Easy | ✅ | [01-math-and-strings/parse-log-lines](01-math-and-strings/parse-log-lines/) |
