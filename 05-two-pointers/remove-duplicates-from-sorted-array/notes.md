@@ -162,6 +162,12 @@ _Idea:_ Without sorting, "different from the previous value" no longer means "ne
 All 14 tests pass. Also checked against `list(dict.fromkeys(nums))` on 20,000 random unsorted lists with no mismatches.
 
 
+## Revisits
+
+| # | Due day | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-21 | 2026-12-16 | Needed help | Took 3 rounds: first submission failed 10 of 38 tests (approach 3 never added to `seen`, so nothing was skipped; approach 2 returned 1 for an empty list), then the empty-list check went into approach 3 instead of approach 2, and the third try passed all 38. Next revisit: Sun 2027-01-17 (first Sunday on or after one calendar month after 2026-12-16, i.e. 2027-01-16). |
+
 ## Mistakes / edge cases
 - Approach 3: `return len(nums[: write_idx])` copies part of the list just to measure it; `return write_idx` gives the same number in O(1).
 - Approach 2: the empty-list check is required: without it, `write_idx = 1` would return 1 for `[]`.
@@ -172,4 +178,4 @@ All 14 tests pass. Also checked against `list(dict.fromkeys(nums))` on 20,000 ra
 When order isn't sorted, a `set` of seen values replaces the "compare with the previous value" trick, trading O(1) space for O(n).
 
 In-place on a sorted list = a slow write pointer and a fast read pointer. The write pointer never passes the read pointer, so you never overwrite something you still need.
-
+- Revisit 1: with a `set`, `seen.add(num)` is the step that makes it work: without it `num not in seen` is always true. The two-pointer version starts `write_idx` at 1 (the first element is always kept), so an empty list needs its own `if not nums: return 0`. `num in new_list` in approach 1 scans a list; use a set (`seen`) to make it O(n).
