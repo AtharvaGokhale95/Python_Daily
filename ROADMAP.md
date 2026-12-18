@@ -36,7 +36,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 
 | # | Problem | Pattern | Difficulty | Status | Solution |
 |--:|---|---|---|:-:|---|
-| 1 | Class Basics: Gradebook · OOP | Class vs object, instance vs class attributes, __init__, __repr__ / __str__ | Easy | ⬜ |  |
+| 1 | Class Basics: Gradebook · OOP | Class vs object, __init__, self, instance vs class attributes, @staticmethod, @classmethod, __repr__ / __str__ | Easy | ⬜ |  |
 | 2 | Bank Account · OOP | Class, __init__, methods, @property, custom exception | Easy | ⬜ |  |
 | 3 | Methods and self Lab · OOP | Instance, class and static methods; self vs cls vs no self; calling via instance vs class | Easy | ⬜ |  |
 | 4 | Employee Payroll · OOP | Class vs instance attributes, @classmethod, @staticmethod, overriding | Easy | ⬜ |  |
