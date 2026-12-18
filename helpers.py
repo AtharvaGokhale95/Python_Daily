@@ -72,6 +72,11 @@ def approaches(test_file: str, method: str) -> list[Approach]:
     return found
 
 
+def _NOT_WRITTEN(*args, **kwargs):
+    """Stands in for a class that is not written yet (an empty file): the test is skipped."""
+    raise NotImplementedError
+
+
 def classes(test_file: str, class_name: str) -> list[Approach]:
     """Like approaches(), for problems where you BUILD A CLASS instead of a method.
 
@@ -79,14 +84,14 @@ def classes(test_file: str, class_name: str) -> list[Approach]:
     defines `<class_name>` or `<class_name>_<approach>`. Calling an Approach builds
     an object, e.g. `book = approach("Math")`; `approach.target` is the class itself
     and `approach.module` is the file's module (for helpers like a custom exception).
-    A starter whose __init__ still raises NotImplementedError is skipped.
+    A starter whose __init__ still raises NotImplementedError, or a file that does not define the class yet, is skipped.
     """
     folder = Path(test_file).resolve().parent
     found = []
     for path in sorted(folder.glob("solution_*.py")):
         module = _load(path)
         style = re.sub(r"^solution_\d+_", "", path.stem)
-        found.append(Approach(path.stem, style, getattr(module, class_name), module))
+        found.append(Approach(path.stem, style, getattr(module, class_name, _NOT_WRITTEN), module))
     for path in sorted((folder / "revisits").glob("revisit_*.py")):
         module = _load(path)
         for name in sorted(n for n in dir(module) if n == class_name or n.startswith(class_name + "_")):
