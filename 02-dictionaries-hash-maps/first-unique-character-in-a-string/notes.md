@@ -15,7 +15,7 @@ Rules: the comparison is case-sensitive and any character is allowed; an empty s
 |---|----------|------|-------|
 | 1 | Brute force (count each character) (Day 23) | O(n^2) | O(1) |
 | 2 | Dict count and second pass (Day 24) | O(n) | O(k) |
-| 3 | `Counter` and second pass (not done yet) | O(n) | O(k) |
+| 3 | `Counter` and second pass (Day 25) | O(n) | O(k) |
 
 n = length of `s`, k = number of distinct characters.
 
@@ -81,6 +81,32 @@ Review notes:
 - The dict preserves insertion order (Python 3.7+), so you could also loop over `counts.items()` and take the first count of 1, but you would still need the index of that character (e.g. `s.index(ch)`), so walking `s` again is simpler.
 - The type hint on `counts` is nice documentation; `defaultdict(int)` or `Counter` (approach 3) would replace the `get(..., 0) + 1` line.
 
+### 3. `Counter` and second pass
+_Idea:_ `Counter(s)` counts every character in one call, replacing the hand-written counting loop of approach 2. The second pass is unchanged: walk the string in its original order with `enumerate()` and return the first index whose character has a count of 1; if none does, return `-1`.
+
+**Complexity:** O(n) time and O(k) space, like approach 2. `Counter` does its counting in C, so the first pass is faster; the second pass (a Python loop) now dominates. Timing: a 4,000,000-character string in 0.58 s, against 0.61 s for approach 2.
+
+#### Code walkthrough: Approach 3
+
+| Element | What it does |
+|---|---|
+| `from collections import Counter` | Imports `Counter`, a dict subclass for counting, from the standard-library `collections` module. |
+| `Counter(s)` | Takes any iterable (a string gives its characters) and returns `{character: count}`, e.g. `Counter("loveleetcode")` → `{'l': 2, 'o': 2, 'v': 1, 'e': 4, 't': 1, 'c': 1, 'd': 1}`. |
+| `counts[ch]` | Reads the count for `ch`. A `Counter` returns 0 for a missing key instead of raising `KeyError` (it does not add the key). |
+| `for idx, ch in enumerate(s):` | `enumerate(s)` yields `(index, character)` pairs; `idx, ch` **unpacks** each pair into two variables. |
+| `if counts[ch] == 1: return idx` | The first character with a count of exactly 1 ends the function with its index. |
+| `return -1` | Reached only when no character has a count of 1 (or `s` is empty). |
+| `self._validate(s)` | Runs the type check first, so a list, bytes or tuple raises `TypeError` instead of being counted like a string. |
+
+**Trace for `"aabb"`:** `Counter` gives `{'a': 2, 'b': 2}`. No index has a count of 1, so the loop ends and the function returns `-1`.
+
+**Tests:** passes all 29 of Claude's reference tests on the first try (the same ones as approach 2, including the 6 non-str inputs and 1,000 random strings checked against a `Counter`).
+
+Review notes:
+- Correct, short and with `_validate` called first; `Counter` is the idiomatic choice for counting.
+- Because `Counter` counts in C, this is the version to use in practice, and it is also the easiest to read.
+- Counting the characters is the only part that changed; the "second pass in the original order" is what makes it the *first* unique character.
+
 ## Mistakes / edge cases
 - Forgetting `i != j` makes every character match itself, so nothing is ever unique.
 - Leaving out `self._validate(s)`: a list, bytes or tuple is iterable, so it is silently treated like a string.
@@ -88,4 +114,4 @@ Review notes:
 - Forgetting `return -1`: the function would return `None` when every character repeats.
 
 ## Key takeaway
-Brute force answers "does this character appear anywhere else?" by rescanning the string for every character. Counting once and looking up the count turns that O(n) question into an O(1) one.
+Brute force answers "does this character appear anywhere else?" by rescanning the string for every character. Counting once and looking up the count turns that O(n) question into an O(1) one: a dict you fill yourself, or `Counter(s)` in one call.

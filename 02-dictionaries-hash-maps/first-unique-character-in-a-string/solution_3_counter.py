@@ -14,8 +14,8 @@ Rules for every approach:
 - An empty string returns -1 (there is no character at all).
 - A non-str argument raises TypeError.
 
-Idea: TODO (Counter(s) builds all the counts in one call; then walk the string in order and return the first index whose count is 1)
-Time: O(?) | Space: O(?)
+Idea: Counter(s) counts every character in one call (the counting loop runs in C). Then walk the string in its original order with enumerate() and return the first index whose character has a count of 1; if none does, return -1.
+Time: O(n) | Space: O(k), k = number of distinct characters (at most n)
 """
 
 from collections import Counter
@@ -36,8 +36,14 @@ class Solution:
             or -1 if every character repeats (or s is empty).
         """
         self._validate(s)
-        # TODO: write your solution here
-        raise NotImplementedError
+        
+        # Syntax: Counter("string") -> dict subclass
+        counts = Counter(s)
+        
+        for idx, ch in enumerate(s):
+            if counts[ch] == 1:
+                return idx
+        return -1
 
     @staticmethod
     def _validate(s: str) -> None:
