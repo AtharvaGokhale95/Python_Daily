@@ -67,7 +67,7 @@ Time: TODO | Space: TODO
 # Add the parameters, decorators and the body yourself. (`pass` is only there so the
 # file is valid Python; replace it.) Test with: pytest 01-object-oriented-python/class-basics-gradebook -v
 # ===========================================================================
-# Input checks (write them yourself, inline or as small helper methods):
+# Input checks: write them in the _validate_* static methods at the bottom of the class:
 #   course: not a str -> TypeError; empty / only spaces -> ValueError
 #   pass_mark: bool or not int/float -> TypeError; outside 0..100 -> ValueError
 #   student: not a str -> TypeError; empty / only spaces -> ValueError
@@ -138,6 +138,28 @@ class Gradebook:
     # list is empty is simply never added.
     # (pass_mark defaults to None here as well.)
     def from_dict():
+        pass
+
+    # _validate_course(course) -- a STATIC method: decorate it with @staticmethod, no self.
+    # Not a str -> raise TypeError. Empty or only spaces -> raise ValueError. Otherwise do nothing.
+    # (Call it from __init__ as self._validate_course(course).)
+    def _validate_course():
+        pass
+
+    # _validate_pass_mark(pass_mark) -- a STATIC method (@staticmethod).
+    # A bool, or not an int/float -> TypeError. Outside 0..100 -> ValueError. Otherwise do nothing.
+    def _validate_pass_mark():
+        pass
+
+    # _validate_student(student) -- a STATIC method (@staticmethod).
+    # Not a str -> TypeError. Empty or only spaces -> ValueError. Otherwise do nothing.
+    def _validate_student():
+        pass
+
+    # _validate_score(score) -- a STATIC method (@staticmethod).
+    # A bool, or not an int/float -> TypeError. Outside 0..100 -> ValueError. Otherwise do nothing.
+    # letter_grade (also static) can call it as Gradebook._validate_score(score).
+    def _validate_score():
         pass
 
 # ===========================================================================

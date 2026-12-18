@@ -40,7 +40,7 @@ Time: TODO | Space: TODO
 # Add the parameters, base classes, decorators and the body yourself. (`pass` is only there so
 # the file is valid Python; replace it.) Test with: pytest 01-object-oriented-python/bank-account -v
 # ===========================================================================
-# Input checks (write them yourself, inline or as small helper methods):
+# Input checks: write them in the _validate_* static methods at the bottom of the class:
 #   owner: not a str -> TypeError; empty / only spaces -> ValueError
 #   starting balance: bool or not int/float -> TypeError; negative -> ValueError
 #   amount (deposit and withdraw): bool or not int/float -> TypeError; 0 or less -> ValueError
@@ -84,6 +84,21 @@ class BankAccount:
     # __repr__()
     # BankAccount(owner='Asha', balance=100)   (use !r for the owner)
     def __repr__():
+        pass
+
+    # _validate_owner(owner) -- a STATIC method: decorate it with @staticmethod, no self.
+    # Not a str -> raise TypeError. Empty or only spaces -> raise ValueError. Otherwise do nothing.
+    def _validate_owner():
+        pass
+
+    # _validate_start_balance(balance) -- a STATIC method (@staticmethod).
+    # A bool, or not an int/float -> TypeError. Negative -> ValueError. Otherwise do nothing.
+    def _validate_start_balance():
+        pass
+
+    # _validate_amount(amount) -- a STATIC method (@staticmethod); used by deposit AND withdraw.
+    # A bool, or not an int/float -> TypeError. 0 or less -> ValueError. Otherwise do nothing.
+    def _validate_amount():
         pass
 
 # ===========================================================================
