@@ -34,41 +34,55 @@
 
 
 # ===========================================================================
-# WHAT TO WRITE  (everything below is yours to write: this file starts empty)
+# YOUR CODE GOES BELOW. Each comment says what the function below it must do.
+# Add the parameters, base classes, decorators and the body yourself. (`pass` is only there so
+# the file is valid Python; replace it.) Test with: pytest 01-object-oriented-python/bank-account -v
 # ===========================================================================
-# Run your tests with:  pytest 01-object-oriented-python/bank-account -v
-# (the test file looks for a class named BankAccount in this file)
-#
-# class InsufficientFundsError
-#       a plain subclass of Exception with a docstring, nothing else is needed.
-#
-# class BankAccount
-#
-#   Input checks (write them yourself, as @staticmethod helpers if you like):
-#     - owner:   not a str -> TypeError; empty / only spaces -> ValueError
-#     - starting balance: bool or not int/float -> TypeError; negative -> ValueError
-#     - amount (deposit and withdraw): bool or not int/float -> TypeError; 0 or less -> ValueError
-#     Check BEFORE changing anything, so a bad call leaves the account untouched.
-#
-#   __init__(self, owner, balance=0)
-#       check the arguments, then keep them in PRIVATE attributes (self._owner, self._balance).
+# Input checks (write them yourself, inline or as small helper methods):
+#   owner: not a str -> TypeError; empty / only spaces -> ValueError
+#   starting balance: bool or not int/float -> TypeError; negative -> ValueError
+#   amount (deposit and withdraw): bool or not int/float -> TypeError; 0 or less -> ValueError
+# Do every check BEFORE you change anything, so a bad call leaves the account untouched.
 
-#
-#   owner (property, read-only)       return self._owner. No setter.
-#   balance (property, read-only)     return self._balance. No setter, so `acct.balance = 5`
-#                                     raises AttributeError by itself.
-#
-#   deposit(self, amount)
-#       check the amount, add it to the balance, return the NEW balance.
-#
-#   withdraw(self, amount)
-#       check the amount; more than the balance -> raise InsufficientFundsError and change
-#       nothing; otherwise subtract it (taking out exactly the whole balance is allowed)
-#       and return the NEW balance.
+# InsufficientFundsError
+# A custom exception: a subclass of Exception. Raised by withdraw when the amount is more than
+# the balance. A docstring is enough, nothing else is needed.
+class InsufficientFundsError:
+    pass
 
-#
-#   __repr__(self)
-#       BankAccount(owner='Asha', balance=100)      (use !r for the owner)
+# The test file looks for a class named BankAccount.
+class BankAccount:
+    # __init__(owner, balance=0) -- first parameter is self
+    # Check the arguments, then keep them in PRIVATE attributes (self._owner, self._balance).
+    def __init__():
+        pass
+
+    # owner -- a read-only PROPERTY (decorate with @property, no setter)
+    # Return self._owner.
+    def owner():
+        pass
+
+    # balance -- a read-only PROPERTY (decorate with @property, no setter)
+    # Return self._balance. With no setter, `acct.balance = 5` raises AttributeError by itself.
+    def balance():
+        pass
+
+    # deposit(amount)
+    # Check the amount, add it to the balance, return the NEW balance.
+    def deposit():
+        pass
+
+    # withdraw(amount)
+    # Check the amount. More than the balance -> raise InsufficientFundsError and change nothing.
+    # Otherwise subtract it (taking out exactly the whole balance is allowed) and return the
+    # NEW balance.
+    def withdraw():
+        pass
+
+    # __repr__()
+    # BankAccount(owner='Asha', balance=100)   (use !r for the owner)
+    def __repr__():
+        pass
 
 # ===========================================================================
 # At the very bottom, add an  if __name__ == "__main__":  block that builds a small

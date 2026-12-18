@@ -61,63 +61,82 @@
 
 
 # ===========================================================================
-# WHAT TO WRITE  (everything below is yours to write: this file starts empty)
+# YOUR CODE GOES BELOW. Each comment says what the function below it must do.
+# Add the parameters, decorators and the body yourself. (`pass` is only there so the
+# file is valid Python; replace it.) Test with: pytest 01-object-oriented-python/class-basics-gradebook -v
 # ===========================================================================
-# Run your tests with:  pytest 01-object-oriented-python/class-basics-gradebook -v
-# (the test file looks for a class named Gradebook in this file)
-#
-# class Gradebook
-#
-#   Input checks (write them yourself, as @staticmethod helpers if you like):
-#     - course:   not a str -> TypeError; empty / only spaces -> ValueError
-#     - pass_mark: bool or not int/float -> TypeError; outside 0..100 -> ValueError
-#     - student:  not a str -> TypeError; empty / only spaces -> ValueError
-#     - score:    bool or not int/float -> TypeError; outside 0..100 -> ValueError
-#     Do all checks BEFORE you change anything, so a bad call leaves the book untouched.
-#
-#   __init__(self, course, pass_mark=...)
-#       check the arguments, then store them on self, plus an empty dict that maps
-#       student -> list of that student's scores.
-#
-#   add_score(self, student, score)
-#       check student and score, then append the score to the student's list
-#       (create the list the first time that student appears).
-#
-#   average(self, student)
-#       unknown student -> KeyError. Otherwise sum(scores) / len(scores).
-#
-#   passed(self, student)
-#       return True when the student's average is >= the pass mark.
-#       Get the average by CALLING self.average(student) (do not redo the maths).
-#
-#   students(self)
-#       the student names sorted A to Z, as a NEW list each call.
-#
-#   __len__(self)
-#       number of students.
-#
-#   __repr__(self)
-#       Gradebook('Math', students=2)         (use !r for the course)
-#
-#   __str__(self)
-#       "Math: 2 students", but "Math: 1 student" when there is exactly one.
-#
-#   letter_grade(score)     -> @staticmethod (no self, no cls)
-#       check the score, then: 90+ "A", 80+ "B", 70+ "C", 60+ "D", otherwise "F".
-#
-#   from_dict(cls, course, scores, pass_mark=...)     -> @classmethod
-#       scores is {student: [score, ...]}. Not a dict -> TypeError. Build the book with
-#       cls(...) (NOT Gradebook(...)), call add_score for every score, return the book.
-#       A student whose list is empty is simply never added.
-#
-#   Approach 2 specifics (class attributes):
-#     - In the class body (outside any method) write:  PASS_MARK = 50  and  created = 0
-#     - __init__(self, course, pass_mark=None): when pass_mark is None do NOT set anything
-#       (the object then reads the shared class PASS_MARK); when a number is given, validate it
-#       and store it on THIS object as self.PASS_MARK (it hides the class value for this book).
-#     - __init__ also adds 1 to the class counter created (so every new book counts).
-#     - passed() compares the average with self.PASS_MARK.
-#     - from_dict's pass_mark defaults to None as well.
+# Input checks (write them yourself, inline or as small helper methods):
+#   course: not a str -> TypeError; empty / only spaces -> ValueError
+#   pass_mark: bool or not int/float -> TypeError; outside 0..100 -> ValueError
+#   student: not a str -> TypeError; empty / only spaces -> ValueError
+#   score: bool or not int/float -> TypeError; outside 0..100 -> ValueError
+# Do every check BEFORE you change anything, so a bad call leaves the book untouched.
+
+# The test file looks for a class named Gradebook.
+class Gradebook:
+    # CLASS ATTRIBUTES: write these two lines here, in the class body, outside any method:
+    #   PASS_MARK = 50      the default pass mark every Gradebook shares
+    #   created = 0         how many Gradebook objects have been built
+
+    # __init__(course, pass_mark=...) -- first parameter is self
+    # pass_mark defaults to None. When it is None store nothing: the object then reads the shared
+    # class PASS_MARK. When a number is given, check it and store it on THIS object as
+    # self.PASS_MARK (it hides the class value for this one book). Check course too, create the
+    # empty dict student -> list of scores, and add 1 to the class counter created.
+    # passed() must compare the average with self.PASS_MARK.
+    def __init__():
+        pass
+
+    # add_score(student, score)
+    # Check student and score, then append the score to that student's list
+    # (create the list the first time the student appears).
+    def add_score():
+        pass
+
+    # average(student)
+    # Unknown student -> KeyError. Otherwise sum(scores) / len(scores).
+    def average():
+        pass
+
+    # passed(student)
+    # True when the student's average is >= the pass mark. Get the average by CALLING
+    # self.average(student); do not redo the maths here.
+    def passed():
+        pass
+
+    # students()
+    # The student names sorted A to Z, as a NEW list on every call.
+    def students():
+        pass
+
+    # __len__()
+    # Number of students.
+    def __len__():
+        pass
+
+    # __repr__()
+    # Gradebook('Math', students=2)   (use !r for the course)
+    def __repr__():
+        pass
+
+    # __str__()
+    # "Math: 2 students", but "Math: 1 student" when there is exactly one.
+    def __str__():
+        pass
+
+    # letter_grade(score) -- a STATIC method: decorate it with @staticmethod, no self, no cls.
+    # Check the score, then: 90+ "A", 80+ "B", 70+ "C", 60+ "D", otherwise "F".
+    def letter_grade():
+        pass
+
+    # from_dict(course, scores, pass_mark=...) -- a CLASS method: decorate it with @classmethod,
+    # first parameter is cls.
+    # scores is {student: [score, ...]}. Not a dict -> TypeError. Build the book with cls(...)
+    # (NOT Gradebook(...)), call add_score for every score, and return the book. A student whose
+    # list is empty is simply never added.
+    # (pass_mark defaults to None here as well.)
+    def from_dict():
+        pass
 
 # ===========================================================================
 # At the very bottom, add an  if __name__ == "__main__":  block that builds a small
