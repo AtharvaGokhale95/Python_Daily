@@ -1,6 +1,6 @@
 # Reverse Integer
 
-**Topic:** Math · **Difficulty:** Medium · [Problem link](https://leetcode.com/problems/reverse-integer/) · LC 7 · Roadmap #22
+**Topic:** Math · **Difficulty:** Medium · [Problem link](https://leetcode.com/problems/reverse-integer/) · LC 7 · Roadmap #30
 
 ## Problem
 Given a signed 32-bit integer `x`, return `x` with its digits reversed. If reversing `x` makes the value leave the signed 32-bit range `[-2**31, 2**31 - 1]`, return `0`.

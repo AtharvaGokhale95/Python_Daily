@@ -1,6 +1,6 @@
 # Word Frequency Counter
 
-**Topic:** Dictionaries · **Difficulty:** Easy · Data Python problem (no LeetCode page) · Roadmap #26
+**Topic:** Dictionaries · **Difficulty:** Easy · Data Python problem (no LeetCode page) · Roadmap #34
 
 ## Problem
 Given a string `text`, count how often each word appears and return a list of `(word, count)` tuples, most frequent first; words with the same count are in alphabetical order.

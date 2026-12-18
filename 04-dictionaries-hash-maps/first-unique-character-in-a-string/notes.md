@@ -1,6 +1,6 @@
 # First Unique Character in a String
 
-**Topic:** Dictionaries · **Difficulty:** Easy · [LeetCode 387](https://leetcode.com/problems/first-unique-character-in-a-string/) · Roadmap #28
+**Topic:** Dictionaries · **Difficulty:** Easy · [LeetCode 387](https://leetcode.com/problems/first-unique-character-in-a-string/) · Roadmap #36
 
 ## Problem
 Given a string `s`, return the index of the first character that appears exactly once, or `-1` if there is none.

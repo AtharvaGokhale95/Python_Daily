@@ -1,6 +1,6 @@
 # Ransom Note
 
-**Topic:** Dictionaries · **Difficulty:** Easy · [LeetCode 383](https://leetcode.com/problems/ransom-note/) · Roadmap #27
+**Topic:** Dictionaries · **Difficulty:** Easy · [LeetCode 383](https://leetcode.com/problems/ransom-note/) · Roadmap #35
 
 ## Problem
 Given two strings `ransomNote` and `magazine`, return `True` if `ransomNote` can be built from the letters of `magazine`, `False` otherwise. Each letter in `magazine` can be used only once.

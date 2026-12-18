@@ -1,6 +1,6 @@
 # Descriptive Stats from Scratch
 
-**Topic:** Math · **Difficulty:** Easy · Data Python problem (no LeetCode page) · Roadmap #25 · `DS`
+**Topic:** Math · **Difficulty:** Easy · Data Python problem (no LeetCode page) · Roadmap #33 · `DS`
 
 ## Problem
 Write five statistics functions for a list of numbers (ints or floats), as methods of `Solution`: `mean`, `median`, `mode`, `std` and `percentile`, without the `statistics` module in this approach.

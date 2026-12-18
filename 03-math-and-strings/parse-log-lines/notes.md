@@ -1,6 +1,6 @@
 # Parse Log Lines
 
-**Topic:** Strings · **Difficulty:** Easy · Data Python problem (no LeetCode page) · Roadmap #24 · `DE`
+**Topic:** Strings · **Difficulty:** Easy · Data Python problem (no LeetCode page) · Roadmap #32 · `DE`
 
 ## Problem
 Each line of an application log looks like `2026-11-24 10:41:07 ERROR [auth] Invalid token for user=42`, i.e. `<date> <time> <LEVEL> [<service>] <message>`. Write `parseLogs(lines)` that returns one record per valid line, in input order:
