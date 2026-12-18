@@ -33,7 +33,7 @@ pip install -r requirements.txt        # installs pytest and numpy; repeat if re
 ## 1. Run a .py file directly
 
 ```bash
-python 01-math-and-strings/reverse-integer/solution_1_string_reversal.py
+python 03-math-and-strings/reverse-integer/solution_1_string_reversal.py
 ```
 
 Python runs the file top to bottom and stops. It prints something only if the file prints something.
@@ -53,16 +53,16 @@ if __name__ == "__main__":
 
 ```bash
 pytest                                       # every problem
-pytest 01-math-and-strings/reverse-integer                       # one problem folder
-pytest 01-math-and-strings/reverse-integer -v                    # one line per test
-pytest 01-math-and-strings/reverse-integer -v -k solution_1      # only tests with "solution_1" in their name
-pytest 01-math-and-strings/reverse-integer -v -k "solution_2 and bad_inputs"      # both words must be in the name
-pytest 01-math-and-strings/reverse-integer/test_reverse_integer.py::test_bad_inputs -v     # one test function
-pytest 01-math-and-strings/reverse-integer -x                    # stop at the first failure
-pytest 01-math-and-strings/reverse-integer -s                    # show print() output from inside the code
+pytest 03-math-and-strings/reverse-integer                       # one problem folder
+pytest 03-math-and-strings/reverse-integer -v                    # one line per test
+pytest 03-math-and-strings/reverse-integer -v -k solution_1      # only tests with "solution_1" in their name
+pytest 03-math-and-strings/reverse-integer -v -k "solution_2 and bad_inputs"      # both words must be in the name
+pytest 03-math-and-strings/reverse-integer/test_reverse_integer.py::test_bad_inputs -v     # one test function
+pytest 03-math-and-strings/reverse-integer -x                    # stop at the first failure
+pytest 03-math-and-strings/reverse-integer -s                    # show print() output from inside the code
 ```
 
-- Point pytest at the **folder** (or the `test_*.py` file). `pytest 01-math-and-strings/reverse-integer/solution_1_string_reversal.py` finds 0 tests, because pytest only collects files named `test_*.py`.
+- Point pytest at the **folder** (or the `test_*.py` file). `pytest 03-math-and-strings/reverse-integer/solution_1_string_reversal.py` finds 0 tests, because pytest only collects files named `test_*.py`.
 - `PASSED`, `FAILED`, or `SKIPPED` (a starter that still raises `NotImplementedError` is skipped).
 - A failing test prints the assertion and the line, for example `assert None is False` (the function forgot to `return`) or `DID NOT RAISE`.
 - More about how this works: `TESTING_WORKFLOW.md`.
@@ -70,7 +70,7 @@ pytest 01-math-and-strings/reverse-integer -s                    # show print() 
 ## 3. Try a method by hand with `python -i`
 
 ```bash
-python -i 01-math-and-strings/reverse-integer/solution_1_string_reversal.py
+python -i 03-math-and-strings/reverse-integer/solution_1_string_reversal.py
 ```
 
 `-i` means "run the file, then stay at an interactive prompt (`>>>`) with everything the file defined". Here that is `Solution`. Type calls and put the argument inside the parentheses:
@@ -101,9 +101,9 @@ Other examples (the argument can be a list, a string, or several values):
 ## 4. Quick check of one solution with `check.py`
 
 ```bash
-python check.py 01-math-and-strings/reverse-integer/solution_1_string_reversal.py      # one solution file
-python check.py 01-math-and-strings/reverse-integer                                    # every approach of one problem
-python check.py 01-math-and-strings/reverse-integer/solution_1_string_reversal.py --all    # also the large and random checks
+python check.py 03-math-and-strings/reverse-integer/solution_1_string_reversal.py      # one solution file
+python check.py 03-math-and-strings/reverse-integer                                    # every approach of one problem
+python check.py 03-math-and-strings/reverse-integer/solution_1_string_reversal.py --all    # also the large and random checks
 ```
 
 One line per test case, with the input and the expected result, and the reason for any failure.

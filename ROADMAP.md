@@ -10,15 +10,15 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 
 | # | Pattern group | Solved |
 |--:|---|--:|
-| 1 | [Math & Strings](#1-math--strings) | 9/10 |
-| 2 | [Dictionaries (Hash Maps)](#2-dictionaries-hash-maps) | 3/11 |
-| 3 | [NumPy (Arrays for Data Work)](#3-numpy-arrays-for-data-work) | 0/8 |
-| 4 | [Arrays & Hashing](#4-arrays--hashing) | 2/10 |
-| 5 | [Two Pointers](#5-two-pointers) | 1/7 |
-| 6 | [Sliding Window](#6-sliding-window) | 0/6 |
-| 7 | [Prefix Sum](#7-prefix-sum) | 0/3 |
-| 8 | [Object-Oriented Python](#8-object-oriented-python) | 0/9 |
-| 9 | [Data Structures from Scratch](#9-data-structures-from-scratch) | 0/6 |
+| 1 | [Object-Oriented Python](#1-object-oriented-python) | 0/9 |
+| 2 | [Data Structures from Scratch](#2-data-structures-from-scratch) | 0/6 |
+| 3 | [Math & Strings](#3-math--strings) | 9/10 |
+| 4 | [Dictionaries (Hash Maps)](#4-dictionaries-hash-maps) | 3/11 |
+| 5 | [NumPy (Arrays for Data Work)](#5-numpy-arrays-for-data-work) | 0/8 |
+| 6 | [Arrays & Hashing](#6-arrays--hashing) | 2/10 |
+| 7 | [Two Pointers](#7-two-pointers) | 1/7 |
+| 8 | [Sliding Window](#8-sliding-window) | 0/6 |
+| 9 | [Prefix Sum](#9-prefix-sum) | 0/3 |
 | 10 | [Stack](#10-stack) | 0/4 |
 | 11 | [Binary Search](#11-binary-search) | 0/6 |
 | 12 | [Sorting & Intervals](#12-sorting--intervals) | 0/5 |
@@ -30,138 +30,138 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 | 18 | [Testing in Python](#18-testing-in-python) | 0/8 |
 | 19 | [Statistical Testing & A/B](#19-statistical-testing--ab) | 0/6 |
 
-## 1. Math & Strings
-
-**Spot it:** Digits with % and //, building or scanning a string, parsing text. · 9/10 solved
-
-| # | Problem | Pattern | Difficulty | Status | Solution |
-|--:|---|---|---|:-:|---|
-| 1 | [Palindrome Number](https://leetcode.com/problems/palindrome-number/) · LC 9 | Digit reversal with % and // | Easy | ✅ | [01-math-and-strings/palindrome-number](01-math-and-strings/palindrome-number/) |
-| 2 | [Plus One](https://leetcode.com/problems/plus-one/) · LC 66 | Carry from the right | Easy | ✅ | [01-math-and-strings/plus-one](01-math-and-strings/plus-one/) |
-| 3 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) · LC 13 | Value map + look-ahead | Easy | ✅ | [01-math-and-strings/roman-to-integer](01-math-and-strings/roman-to-integer/) |
-| 4 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) · LC 14 | Vertical / horizontal scan | Easy | ✅ | [01-math-and-strings/longest-common-prefix](01-math-and-strings/longest-common-prefix/) |
-| 5 | [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) · LC 28 | Substring search: slide and compare | Easy | ✅ | [01-math-and-strings/find-the-index-of-the-first-occurrence-in-a-string](01-math-and-strings/find-the-index-of-the-first-occurrence-in-a-string/) |
-| 6 | [Add Binary](https://leetcode.com/problems/add-binary/) · LC 67 | Carry from the right, base 2 | Easy | ✅ | [01-math-and-strings/add-binary](01-math-and-strings/add-binary/) |
-| 7 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) · LC 7 | Digit reversal + overflow check | Medium | ✅ | [01-math-and-strings/reverse-integer](01-math-and-strings/reverse-integer/) |
-| 8 | [String Compression](https://leetcode.com/problems/string-compression/) · LC 443 | Run-length encoding, read/write pointers | Medium | ⬜ |  |
-| 9 | Parse Log Lines · data Python `DE` | re / split parsing into records | Easy | ✅ | [01-math-and-strings/parse-log-lines](01-math-and-strings/parse-log-lines/) |
-| 10 | Descriptive Stats from Scratch · data Python `DS` | Mean, median, mode, std, percentile by hand | Easy | ✅ | [01-math-and-strings/descriptive-stats-from-scratch](01-math-and-strings/descriptive-stats-from-scratch/) |
-
-## 2. Dictionaries (Hash Maps)
-
-**Spot it:** "count", "have I seen this", "map this to that", "group by" → dict methods, defaultdict, Counter. Goal: master the dictionary. · 2/11 solved
-
-| # | Problem | Pattern | Difficulty | Status | Solution |
-|--:|---|---|---|:-:|---|
-| 11 | Word Frequency Counter · data Python | dict.get / Counter, sort by count then word | Easy | ✅ | [02-dictionaries-hash-maps/word-frequency-counter](02-dictionaries-hash-maps/word-frequency-counter/) |
-| 12 | [Ransom Note](https://leetcode.com/problems/ransom-note/) · LC 383 | Count letters, decrement and compare (Counter) | Easy | ✅ | [02-dictionaries-hash-maps/ransom-note](02-dictionaries-hash-maps/ransom-note/) |
-| 13 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) · LC 387 | Count first, then scan in order | Easy | ✅ | [02-dictionaries-hash-maps/first-unique-character-in-a-string](02-dictionaries-hash-maps/first-unique-character-in-a-string/) |
-| 14 | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/) · LC 205 | Two dicts for a one-to-one mapping | Easy | ⬜ |  |
-| 15 | Invert a Dictionary · data Python | setdefault / defaultdict(list), values that repeat | Easy | ⬜ |  |
-| 16 | [Subdomain Visit Count](https://leetcode.com/problems/subdomain-visit-count/) · LC 811 `DE` | Split, then add each count to every parent key | Medium | ⬜ |  |
-| 17 | Deep Merge of Dictionaries · data Python | Recursive merge with .items(), conflict rules | Medium | ⬜ |  |
-| 18 | [Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o1/) · LC 380 | Dict of value to index + list, swap with last | Medium | ⬜ |  |
-| 19 | Safe Nested Access and Defaults · data Python | .get chains, setdefault, pop(key, default) on JSON-like data | Easy | ⬜ |  |
-| 20 | Flatten and Unflatten a Nested Dictionary · data Python `DE` | Recursion with a key prefix; split on "." to rebuild | Medium | ⬜ |  |
-| 21 | Join Two Lists of Records on a Key · data Python `DE` | Hash join: index one list by key, then look up (inner and left) | Medium | ⬜ |  |
-
-## 3. NumPy (Arrays for Data Work)
-
-**Spot it:** "no loops", "whole column at once", "rows vs columns", "mask", "matrix" → arrays, axis, broadcasting, boolean masks. · 0/8 solved
-
-| # | Problem | Pattern | Difficulty | Status | Solution |
-|--:|---|---|---|:-:|---|
-| 22 | NumPy Array Basics: Shape, Dtype and Indexing · data Python | ndarray, dtype, reshape, slicing, boolean masks, views vs copies | Easy | ⬜ |  |
-| 23 | Vectorize Instead of Looping · data Python | Array arithmetic, np.where, timing a loop against the vectorized version | Easy | ⬜ |  |
-| 24 | Broadcasting: Normalize Columns and Rows · data Python | Broadcasting rules, keepdims, z-score and min-max, pairwise distances without loops | Medium | ⬜ |  |
-| 25 | Aggregations by Axis and by Group · data Python | sum / mean / std with axis, np.unique(return_inverse), np.bincount, np.add.at | Medium | ⬜ |  |
-| 26 | Missing Values and Outliers · data Python | np.isnan, nanmean, nanpercentile, IQR clipping, filling with np.where | Medium | ⬜ |  |
-| 27 | Sort, Rank and Search Arrays · data Python | argsort, argpartition for top-k, searchsorted / digitize for binning | Medium | ⬜ |  |
-| 28 | Linear Algebra Essentials · data Python `DS` | @ / dot, np.linalg.solve, lstsq line fit, corrcoef | Medium | ⬜ |  |
-| 29 | NumPy Capstone: Analyze a Sensor Dataset · data Python | Seeded default_rng simulation, clean, normalize, group, rolling mean with cumsum, outliers | Hard | ⬜ |  |
-
-## 4. Arrays & Hashing
-
-**Spot it:** "Seen before?", "count", "group by" → dict, set, Counter. · 2/10 solved
-
-| # | Problem | Pattern | Difficulty | Status | Solution |
-|--:|---|---|---|:-:|---|
-| 30 | [Two Sum](https://leetcode.com/problems/two-sum/) · LC 1 | Complement lookup in a dict | Easy | ✅ | [04-arrays-and-hashing/two-sum](04-arrays-and-hashing/two-sum/) |
-| 31 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) · LC 217 | Set membership | Easy | ✅ | [04-arrays-and-hashing/contains-duplicate](04-arrays-and-hashing/contains-duplicate/) |
-| 32 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) · LC 242 | Frequency count (Counter) | Easy | ⬜ |  |
-| 33 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) · LC 49 | Group by a canonical key | Medium | ⬜ |  |
-| 34 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) · LC 347 | Count + bucket sort | Medium | ⬜ |  |
-| 35 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) · LC 238 | Prefix × suffix products | Medium | ⬜ |  |
-| 36 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) · LC 128 | Set + start-of-run check | Medium | ⬜ |  |
-| 37 | Group-by Aggregate · data Python | defaultdict sum / avg per key | Easy | ⬜ |  |
-| 38 | Dedupe Records, Keep Latest · data Python `DE` | Dict by id, keep newest timestamp | Medium | ⬜ |  |
-| 39 | Reservoir Sampling · data Python | Uniform sample from a stream | Medium | ⬜ |  |
-
-## 5. Two Pointers
-
-**Spot it:** Sorted input, pairs, in-place edits, palindromes. · 1/7 solved
-
-| # | Problem | Pattern | Difficulty | Status | Solution |
-|--:|---|---|---|:-:|---|
-| 40 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) · LC 26 | Read/write pointers | Easy | ✅ | [05-two-pointers/remove-duplicates-from-sorted-array](05-two-pointers/remove-duplicates-from-sorted-array/) |
-| 41 | [Remove Element](https://leetcode.com/problems/remove-element/) · LC 27 | Read/write pointers (filter in place) | Easy | ⬜ |  |
-| 42 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) · LC 125 | Converging pointers | Easy | ⬜ |  |
-| 43 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) · LC 88 | Merge from the back | Easy | ⬜ |  |
-| 44 | [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · LC 167 | Converging pointers on sorted input | Medium | ⬜ |  |
-| 45 | [3Sum](https://leetcode.com/problems/3sum/) · LC 15 | Sort + fix one + converge | Medium | ⬜ |  |
-| 46 | [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) · LC 11 | Converge, move the shorter side | Medium | ⬜ |  |
-
-## 6. Sliding Window
-
-**Spot it:** Contiguous subarray/substring + longest, shortest, max or "at most k". · 0/6 solved
-
-| # | Problem | Pattern | Difficulty | Status | Solution |
-|--:|---|---|---|:-:|---|
-| 47 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) · LC 121 | Running minimum | Easy | ⬜ |  |
-| 48 | [Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/) · LC 643 | Fixed-size window | Easy | ⬜ |  |
-| 49 | [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) · LC 3 | Variable window + set | Medium | ⬜ |  |
-| 50 | [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) · LC 424 | Variable window + counts | Medium | ⬜ |  |
-| 51 | [Permutation in String](https://leetcode.com/problems/permutation-in-string/) · LC 567 | Fixed window + frequency match | Medium | ⬜ |  |
-| 52 | Moving Average of a Stream · data Python | Fixed window with deque | Easy | ⬜ |  |
-
-## 7. Prefix Sum
-
-**Spot it:** Range sums, running totals, "subarray sums to k". · 0/3 solved
-
-| # | Problem | Pattern | Difficulty | Status | Solution |
-|--:|---|---|---|:-:|---|
-| 53 | [Running Sum of 1d Array](https://leetcode.com/problems/running-sum-of-1d-array/) · LC 1480 | Cumulative sum | Easy | ⬜ |  |
-| 54 | [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) · LC 724 | Total minus left sum | Easy | ⬜ |  |
-| 55 | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · LC 560 | Prefix sum + dict of counts | Medium | ⬜ |  |
-
-## 8. Object-Oriented Python
+## 1. Object-Oriented Python
 
 **Spot it:** Model things as classes: state + behaviour, inheritance, your own exceptions, Python's special methods. · 0/9 solved
 
 | # | Problem | Pattern | Difficulty | Status | Solution |
 |--:|---|---|---|:-:|---|
-| 56 | Bank Account · OOP | Class, __init__, methods, @property, custom exception | Easy | ⬜ |  |
-| 57 | Shape Hierarchy · OOP | Inheritance, abstract base class, super(), polymorphism | Easy | ⬜ |  |
-| 58 | Employee Payroll · OOP | Class vs instance attributes, @classmethod, @staticmethod, overriding | Easy | ⬜ |  |
-| 59 | Money Type with Dunder Methods · OOP | __repr__, __eq__, __add__, __lt__, __hash__ | Easy | ⬜ |  |
-| 60 | Library Management System · OOP | Composition, custom exception hierarchy, try / except / else / finally | Medium | ⬜ |  |
-| 61 | Custom Iterator and Generator · OOP | __iter__ / __next__, StopIteration, yield | Medium | ⬜ |  |
-| 62 | Timer Context Manager · OOP | __enter__ / __exit__, handling exceptions on exit | Medium | ⬜ |  |
-| 63 | Retry Decorator with Backoff · OOP `DE` | Decorators + exceptions | Medium | ⬜ |  |
-| 64 | Parking Lot Design · OOP | Several classes, inheritance, Enum, exceptions | Medium | ⬜ |  |
+| 1 | Bank Account · OOP | Class, __init__, methods, @property, custom exception | Easy | ⬜ |  |
+| 2 | Shape Hierarchy · OOP | Inheritance, abstract base class, super(), polymorphism | Easy | ⬜ |  |
+| 3 | Employee Payroll · OOP | Class vs instance attributes, @classmethod, @staticmethod, overriding | Easy | ⬜ |  |
+| 4 | Money Type with Dunder Methods · OOP | __repr__, __eq__, __add__, __lt__, __hash__ | Easy | ⬜ |  |
+| 5 | Library Management System · OOP | Composition, custom exception hierarchy, try / except / else / finally | Medium | ⬜ |  |
+| 6 | Custom Iterator and Generator · OOP | __iter__ / __next__, StopIteration, yield | Medium | ⬜ |  |
+| 7 | Timer Context Manager · OOP | __enter__ / __exit__, handling exceptions on exit | Medium | ⬜ |  |
+| 8 | Retry Decorator with Backoff · OOP `DE` | Decorators + exceptions | Medium | ⬜ |  |
+| 9 | Parking Lot Design · OOP | Several classes, inheritance, Enum, exceptions | Medium | ⬜ |  |
 
-## 9. Data Structures from Scratch
+## 2. Data Structures from Scratch
 
 **Spot it:** Build the structure yourself: linked list, hash table, stack, queue, tree. · 0/6 solved
 
 | # | Problem | Pattern | Difficulty | Status | Solution |
 |--:|---|---|---|:-:|---|
-| 65 | [Design Linked List](https://leetcode.com/problems/design-linked-list/) · LC 707 | Node class, head pointer, insert / delete at index | Medium | ⬜ |  |
-| 66 | [Design HashMap](https://leetcode.com/problems/design-hashmap/) · LC 706 | Buckets + chaining, hash function | Easy | ⬜ |  |
-| 67 | [Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues/) · LC 225 | Stack (LIFO) on top of a queue | Easy | ⬜ |  |
-| 68 | [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) · LC 232 | Queue (FIFO) with two stacks, amortized O(1) | Easy | ⬜ |  |
-| 69 | [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/) · LC 622 | Fixed-size list + head / tail indices | Medium | ⬜ |  |
-| 70 | Binary Search Tree from Scratch · From scratch | Node class, insert, search, delete, traversals | Medium | ⬜ |  |
+| 10 | [Design Linked List](https://leetcode.com/problems/design-linked-list/) · LC 707 | Node class, head pointer, insert / delete at index | Medium | ⬜ |  |
+| 11 | [Design HashMap](https://leetcode.com/problems/design-hashmap/) · LC 706 | Buckets + chaining, hash function | Easy | ⬜ |  |
+| 12 | [Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues/) · LC 225 | Stack (LIFO) on top of a queue | Easy | ⬜ |  |
+| 13 | [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) · LC 232 | Queue (FIFO) with two stacks, amortized O(1) | Easy | ⬜ |  |
+| 14 | [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/) · LC 622 | Fixed-size list + head / tail indices | Medium | ⬜ |  |
+| 15 | Binary Search Tree from Scratch · From scratch | Node class, insert, search, delete, traversals | Medium | ⬜ |  |
+
+## 3. Math & Strings
+
+**Spot it:** Digits with % and //, building or scanning a string, parsing text. · 9/10 solved
+
+| # | Problem | Pattern | Difficulty | Status | Solution |
+|--:|---|---|---|:-:|---|
+| 16 | [Palindrome Number](https://leetcode.com/problems/palindrome-number/) · LC 9 | Digit reversal with % and // | Easy | ✅ | [03-math-and-strings/palindrome-number](03-math-and-strings/palindrome-number/) |
+| 17 | [Plus One](https://leetcode.com/problems/plus-one/) · LC 66 | Carry from the right | Easy | ✅ | [03-math-and-strings/plus-one](03-math-and-strings/plus-one/) |
+| 18 | [Roman to Integer](https://leetcode.com/problems/roman-to-integer/) · LC 13 | Value map + look-ahead | Easy | ✅ | [03-math-and-strings/roman-to-integer](03-math-and-strings/roman-to-integer/) |
+| 19 | [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) · LC 14 | Vertical / horizontal scan | Easy | ✅ | [03-math-and-strings/longest-common-prefix](03-math-and-strings/longest-common-prefix/) |
+| 20 | [Find the Index of the First Occurrence in a String](https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/) · LC 28 | Substring search: slide and compare | Easy | ✅ | [03-math-and-strings/find-the-index-of-the-first-occurrence-in-a-string](03-math-and-strings/find-the-index-of-the-first-occurrence-in-a-string/) |
+| 21 | [Add Binary](https://leetcode.com/problems/add-binary/) · LC 67 | Carry from the right, base 2 | Easy | ✅ | [03-math-and-strings/add-binary](03-math-and-strings/add-binary/) |
+| 22 | [Reverse Integer](https://leetcode.com/problems/reverse-integer/) · LC 7 | Digit reversal + overflow check | Medium | ✅ | [03-math-and-strings/reverse-integer](03-math-and-strings/reverse-integer/) |
+| 23 | [String Compression](https://leetcode.com/problems/string-compression/) · LC 443 | Run-length encoding, read/write pointers | Medium | ⬜ |  |
+| 24 | Parse Log Lines · data Python `DE` | re / split parsing into records | Easy | ✅ | [03-math-and-strings/parse-log-lines](03-math-and-strings/parse-log-lines/) |
+| 25 | Descriptive Stats from Scratch · data Python `DS` | Mean, median, mode, std, percentile by hand | Easy | ✅ | [03-math-and-strings/descriptive-stats-from-scratch](03-math-and-strings/descriptive-stats-from-scratch/) |
+
+## 4. Dictionaries (Hash Maps)
+
+**Spot it:** "count", "have I seen this", "map this to that", "group by" → dict methods, defaultdict, Counter. Goal: master the dictionary. · 2/11 solved
+
+| # | Problem | Pattern | Difficulty | Status | Solution |
+|--:|---|---|---|:-:|---|
+| 26 | Word Frequency Counter · data Python | dict.get / Counter, sort by count then word | Easy | ✅ | [04-dictionaries-hash-maps/word-frequency-counter](04-dictionaries-hash-maps/word-frequency-counter/) |
+| 27 | [Ransom Note](https://leetcode.com/problems/ransom-note/) · LC 383 | Count letters, decrement and compare (Counter) | Easy | ✅ | [04-dictionaries-hash-maps/ransom-note](04-dictionaries-hash-maps/ransom-note/) |
+| 28 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) · LC 387 | Count first, then scan in order | Easy | ✅ | [04-dictionaries-hash-maps/first-unique-character-in-a-string](04-dictionaries-hash-maps/first-unique-character-in-a-string/) |
+| 29 | [Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/) · LC 205 | Two dicts for a one-to-one mapping | Easy | ⬜ |  |
+| 30 | Invert a Dictionary · data Python | setdefault / defaultdict(list), values that repeat | Easy | ⬜ |  |
+| 31 | [Subdomain Visit Count](https://leetcode.com/problems/subdomain-visit-count/) · LC 811 `DE` | Split, then add each count to every parent key | Medium | ⬜ |  |
+| 32 | Deep Merge of Dictionaries · data Python | Recursive merge with .items(), conflict rules | Medium | ⬜ |  |
+| 33 | [Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o1/) · LC 380 | Dict of value to index + list, swap with last | Medium | ⬜ |  |
+| 34 | Safe Nested Access and Defaults · data Python | .get chains, setdefault, pop(key, default) on JSON-like data | Easy | ⬜ |  |
+| 35 | Flatten and Unflatten a Nested Dictionary · data Python `DE` | Recursion with a key prefix; split on "." to rebuild | Medium | ⬜ |  |
+| 36 | Join Two Lists of Records on a Key · data Python `DE` | Hash join: index one list by key, then look up (inner and left) | Medium | ⬜ |  |
+
+## 5. NumPy (Arrays for Data Work)
+
+**Spot it:** "no loops", "whole column at once", "rows vs columns", "mask", "matrix" → arrays, axis, broadcasting, boolean masks. · 0/8 solved
+
+| # | Problem | Pattern | Difficulty | Status | Solution |
+|--:|---|---|---|:-:|---|
+| 37 | NumPy Array Basics: Shape, Dtype and Indexing · data Python | ndarray, dtype, reshape, slicing, boolean masks, views vs copies | Easy | ⬜ |  |
+| 38 | Vectorize Instead of Looping · data Python | Array arithmetic, np.where, timing a loop against the vectorized version | Easy | ⬜ |  |
+| 39 | Broadcasting: Normalize Columns and Rows · data Python | Broadcasting rules, keepdims, z-score and min-max, pairwise distances without loops | Medium | ⬜ |  |
+| 40 | Aggregations by Axis and by Group · data Python | sum / mean / std with axis, np.unique(return_inverse), np.bincount, np.add.at | Medium | ⬜ |  |
+| 41 | Missing Values and Outliers · data Python | np.isnan, nanmean, nanpercentile, IQR clipping, filling with np.where | Medium | ⬜ |  |
+| 42 | Sort, Rank and Search Arrays · data Python | argsort, argpartition for top-k, searchsorted / digitize for binning | Medium | ⬜ |  |
+| 43 | Linear Algebra Essentials · data Python `DS` | @ / dot, np.linalg.solve, lstsq line fit, corrcoef | Medium | ⬜ |  |
+| 44 | NumPy Capstone: Analyze a Sensor Dataset · data Python | Seeded default_rng simulation, clean, normalize, group, rolling mean with cumsum, outliers | Hard | ⬜ |  |
+
+## 6. Arrays & Hashing
+
+**Spot it:** "Seen before?", "count", "group by" → dict, set, Counter. · 2/10 solved
+
+| # | Problem | Pattern | Difficulty | Status | Solution |
+|--:|---|---|---|:-:|---|
+| 45 | [Two Sum](https://leetcode.com/problems/two-sum/) · LC 1 | Complement lookup in a dict | Easy | ✅ | [06-arrays-and-hashing/two-sum](06-arrays-and-hashing/two-sum/) |
+| 46 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) · LC 217 | Set membership | Easy | ✅ | [06-arrays-and-hashing/contains-duplicate](06-arrays-and-hashing/contains-duplicate/) |
+| 47 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) · LC 242 | Frequency count (Counter) | Easy | ⬜ |  |
+| 48 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) · LC 49 | Group by a canonical key | Medium | ⬜ |  |
+| 49 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) · LC 347 | Count + bucket sort | Medium | ⬜ |  |
+| 50 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) · LC 238 | Prefix × suffix products | Medium | ⬜ |  |
+| 51 | [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) · LC 128 | Set + start-of-run check | Medium | ⬜ |  |
+| 52 | Group-by Aggregate · data Python | defaultdict sum / avg per key | Easy | ⬜ |  |
+| 53 | Dedupe Records, Keep Latest · data Python `DE` | Dict by id, keep newest timestamp | Medium | ⬜ |  |
+| 54 | Reservoir Sampling · data Python | Uniform sample from a stream | Medium | ⬜ |  |
+
+## 7. Two Pointers
+
+**Spot it:** Sorted input, pairs, in-place edits, palindromes. · 1/7 solved
+
+| # | Problem | Pattern | Difficulty | Status | Solution |
+|--:|---|---|---|:-:|---|
+| 55 | [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/) · LC 26 | Read/write pointers | Easy | ✅ | [07-two-pointers/remove-duplicates-from-sorted-array](07-two-pointers/remove-duplicates-from-sorted-array/) |
+| 56 | [Remove Element](https://leetcode.com/problems/remove-element/) · LC 27 | Read/write pointers (filter in place) | Easy | ⬜ |  |
+| 57 | [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) · LC 125 | Converging pointers | Easy | ⬜ |  |
+| 58 | [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) · LC 88 | Merge from the back | Easy | ⬜ |  |
+| 59 | [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) · LC 167 | Converging pointers on sorted input | Medium | ⬜ |  |
+| 60 | [3Sum](https://leetcode.com/problems/3sum/) · LC 15 | Sort + fix one + converge | Medium | ⬜ |  |
+| 61 | [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) · LC 11 | Converge, move the shorter side | Medium | ⬜ |  |
+
+## 8. Sliding Window
+
+**Spot it:** Contiguous subarray/substring + longest, shortest, max or "at most k". · 0/6 solved
+
+| # | Problem | Pattern | Difficulty | Status | Solution |
+|--:|---|---|---|:-:|---|
+| 62 | [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) · LC 121 | Running minimum | Easy | ⬜ |  |
+| 63 | [Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/) · LC 643 | Fixed-size window | Easy | ⬜ |  |
+| 64 | [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) · LC 3 | Variable window + set | Medium | ⬜ |  |
+| 65 | [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) · LC 424 | Variable window + counts | Medium | ⬜ |  |
+| 66 | [Permutation in String](https://leetcode.com/problems/permutation-in-string/) · LC 567 | Fixed window + frequency match | Medium | ⬜ |  |
+| 67 | Moving Average of a Stream · data Python | Fixed window with deque | Easy | ⬜ |  |
+
+## 9. Prefix Sum
+
+**Spot it:** Range sums, running totals, "subarray sums to k". · 0/3 solved
+
+| # | Problem | Pattern | Difficulty | Status | Solution |
+|--:|---|---|---|:-:|---|
+| 68 | [Running Sum of 1d Array](https://leetcode.com/problems/running-sum-of-1d-array/) · LC 1480 | Cumulative sum | Easy | ⬜ |  |
+| 69 | [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) · LC 724 | Total minus left sum | Easy | ⬜ |  |
+| 70 | [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) · LC 560 | Prefix sum + dict of counts | Medium | ⬜ |  |
 
 ## 10. Stack
 
