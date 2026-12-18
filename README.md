@@ -83,7 +83,7 @@ python 06-arrays-and-hashing/two-sum/solution_1_brute_force.py   # run one file 
 
 Every solved `solution_*.py` ends with an `if __name__ == "__main__":` block that runs the problem's examples (expected output in the comments). It only runs when the file is run directly, never when pytest imports it.
 
-Each `test_*.py` calls `approaches(__file__, "<methodName>")` from `helpers.py`, which imports every `solution_*.py` and every `revisits/revisit_*.py` method in that folder, so one set of test cases checks all of them. A starter that still raises `NotImplementedError` shows as skipped. GitHub Actions runs `pytest` on every push (see the Actions tab).
+Each `test_*.py` calls `approaches(__file__, "<methodName>")` from `helpers.py`, which imports every `solution_*.py` and every `revisits/revisit_*.py` method in that folder, so one set of test cases checks all of them. A starter that still raises `NotImplementedError` shows as skipped. Problems where you build a CLASS (the OOP group) use `classes(__file__, "<ClassName>")` instead: calling an approach builds an object, `approach.target` is the class and `approach.module` is the solution file (for helpers such as a custom exception). GitHub Actions runs `pytest` on every push (see the Actions tab).
 
 ## Topics
 

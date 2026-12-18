@@ -25,10 +25,16 @@ import pytest
 class Approach:
     """One way of solving the problem: a callable plus a readable name."""
 
-    def __init__(self, name: str, style: str, func):
+    def __init__(self, name: str, style: str, func, module=None):
         self.name = name      # test id, e.g. "solution_1_brute_force" or "revisit_1_2026-11-21::twoSum_hash_map"
         self.style = style    # approach name only, e.g. "brute_force" or "hash_map"
         self._func = func
+        self.module = module  # the solution file's module (class problems use it to reach helper classes such as an exception)
+
+    @property
+    def target(self):
+        """The class or function itself (for isinstance checks and class attributes)."""
+        return self._func
 
     def __call__(self, *args, **kwargs):
         try:
@@ -61,6 +67,31 @@ def approaches(test_file: str, method: str) -> list[Approach]:
         for name in sorted(n for n in dir(solver) if n == method or n.startswith(method + "_")):
             style = name[len(method) + 1:] or "revisit"
             found.append(Approach(f"{path.stem}::{name}", style, getattr(solver, name)))
+    if not found:
+        raise FileNotFoundError(f"no solution_*.py files next to {test_file}")
+    return found
+
+
+def classes(test_file: str, class_name: str) -> list[Approach]:
+    """Like approaches(), for problems where you BUILD A CLASS instead of a method.
+
+    Each solution_*.py defines `class <class_name>`; each revisits/revisit_*.py
+    defines `<class_name>` or `<class_name>_<approach>`. Calling an Approach builds
+    an object, e.g. `book = approach("Math")`; `approach.target` is the class itself
+    and `approach.module` is the file's module (for helpers like a custom exception).
+    A starter whose __init__ still raises NotImplementedError is skipped.
+    """
+    folder = Path(test_file).resolve().parent
+    found = []
+    for path in sorted(folder.glob("solution_*.py")):
+        module = _load(path)
+        style = re.sub(r"^solution_\d+_", "", path.stem)
+        found.append(Approach(path.stem, style, getattr(module, class_name), module))
+    for path in sorted((folder / "revisits").glob("revisit_*.py")):
+        module = _load(path)
+        for name in sorted(n for n in dir(module) if n == class_name or n.startswith(class_name + "_")):
+            style = name[len(class_name) + 1:] or "revisit"
+            found.append(Approach(f"{path.stem}::{name}", style, getattr(module, name), module))
     if not found:
         raise FileNotFoundError(f"no solution_*.py files next to {test_file}")
     return found
