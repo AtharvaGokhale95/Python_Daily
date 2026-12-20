@@ -52,8 +52,8 @@ What this problem teaches (the facts to get right):
     through the class or an object. @classmethod gets cls, the class it was called on
     (a subclass if called on a subclass); use it for alternative constructors.
 
-Idea: TODO
-Time: TODO | Space: TODO
+Idea: Everything lives on the object. __init__ validates course and pass_mark, stores them as self.course and self.pass_mark and creates an empty dict self._score_by_student (student name -> list of that student's scores). add_score validates first, then appends the score (creating the list the first time). average is sum / len and raises KeyError for an unknown student; passed calls self.average and compares it with self.pass_mark. students() returns sorted() of the dict's keys (a new list), and __len__, __repr__ and __str__ are built on the dict. letter_grade is a @staticmethod that validates the score and walks an if/elif ladder; from_dict is a @classmethod that builds the book with cls(...) and add_score, so a subclass gets a subclass back.
+Time: add_score and len O(1); average and passed O(m) for the m scores of that student; students O(s log s) for s students; from_dict O(total scores) | Space: O(total scores)
 """
 
 
@@ -301,6 +301,10 @@ class Gradebook:
     # Check the score, then: 90+ "A", 80+ "B", 70+ "C", 60+ "D", otherwise "F".
     @staticmethod
     def letter_grade(score: float) -> str:
+        
+        # validate:
+        Gradebook._validate_score(score)
+        
         # returns the letter grade (A to F) for one score
         if score >= 90:
             return "A"
@@ -387,41 +391,84 @@ class Gradebook:
 # Quick demo: run this file directly and compare each printed line with the comment.
 # ===========================================================================
 if __name__ == "__main__":
-    # three different objects of the same class
+    # ---- objects that are created -------------------------------------------
+    print("--- creating objects ---")
     math = Gradebook("Math", pass_mark=60)
     art = Gradebook("Art")                      # default pass_mark = 50
     empty = Gradebook("Music")                  # no scores yet
 
-    # add_score (instance method)
-    math.add_score("Asha", 80)
-    math.add_score("Asha", 50)                  # a second score for the same student
-    math.add_score("Ben", 40)
-    art.add_score("Ben", 95)                    # same name, different book
+    print("math :", repr(math), "| course =", math.course, "| pass_mark =", math.pass_mark)
+    # math : Gradebook('Math', students=0) | course = Math | pass_mark = 60
+    print("art  :", repr(art), "| course =", art.course, "| pass_mark =", art.pass_mark)
+    # art  : Gradebook('Art', students=0) | course = Art | pass_mark = 50
+    print("empty:", repr(empty), "| course =", empty.course, "| pass_mark =", empty.pass_mark)
+    # empty: Gradebook('Music', students=0) | course = Music | pass_mark = 50
+    print("math is art?", math is art)          # False: two separate objects
+    print("same scores dict?", math._score_by_student is art._score_by_student)   # False
+    print("math scores dict:", math._score_by_student)    # {}  (empty to begin with)
 
-    # average
+    # ---- data that is added: add_score (instance method) --------------------
+    print("\n--- add_score ---")
+    print("add_score returns:", math.add_score("Asha", 80))   # None: it changes the book, returns nothing
+    print("after Asha 80  ->", math._score_by_student)         # {'Asha': [80]}
+    math.add_score("Asha", 50)                  # a second score for the same student
+    print("after Asha 50  ->", math._score_by_student)         # {'Asha': [80, 50]}
+    math.add_score("Ben", 40)
+    print("after Ben 40   ->", math._score_by_student)         # {'Asha': [80, 50], 'Ben': [40]}
+    art.add_score("Ben", 95)                    # same name, different book
+    art.add_score("Cy", 72.5)                   # a float score
+    print("art scores     ->", art._score_by_student)          # {'Ben': [95], 'Cy': [72.5]}
+    print("math scores    ->", math._score_by_student)         # unchanged by what happened in art
+    print("empty scores   ->", empty._score_by_student)        # {}
+
+    # bad input: raises an error and records nothing
+    try:
+        math.add_score("Dan", 500)              # score above 100
+    except ValueError as error:
+        print("bad score      ->", error)                      # score must be between 0 and 100, got 500
+    print("math scores    ->", math._score_by_student)         # still no Dan
+
+    # ---- average ------------------------------------------------------------
+    print("\n--- average ---")
     print(math.average("Asha"))                 # 65.0
     print(math.average("Ben"))                  # 40.0
     print(art.average("Ben"))                   # 95.0
+    print(art.average("Cy"))                    # 72.5
 
-    # passed
-    print(math.passed("Asha"))                  # True
-    print(math.passed("Ben"))                   # False
+    # ---- passed -------------------------------------------------------------
+    print("\n--- passed ---")
+    print(math.passed("Asha"))                  # True  (65.0 >= 60)
+    print(math.passed("Ben"))                   # False (40.0 < 60)
+    print(art.passed("Cy"))                     # True  (72.5 >= 50)
 
-    # students
+    # ---- students -----------------------------------------------------------
+    print("\n--- students ---")
     print(math.students())                      # ['Asha', 'Ben']
+    print(art.students())                       # ['Ben', 'Cy']
     print(empty.students())                     # []
 
-    # __len__, __repr__, __str__
-    print(len(math), len(art), len(empty))      # 2 1 0
+    # ---- __len__, __repr__, __str__ -----------------------------------------
+    print("\n--- len, repr, str ---")
+    print(len(math), len(art), len(empty))      # 2 2 0
     print(repr(math))                           # Gradebook('Math', students=2)
+    print(repr(art))                            # Gradebook('Art', students=2)
     print(str(math))                            # Math: 2 students
-    print(str(art))                             # Art: 1 student
+    print(str(empty))                           # Music: 0 students
+    one = Gradebook("Biology")
+    one.add_score("Eve", 88)
+    print(str(one))                             # Biology: 1 student
 
-    # letter_grade (static method): through the class and through an object
+    # ---- letter_grade (static method): through the class and through an object --
+    print("\n--- letter_grade ---")
     print(Gradebook.letter_grade(92))           # A
+    print(math.letter_grade(85))                # B
     print(math.letter_grade(55))                # F
 
-    # from_dict (class method)
-    physics = Gradebook.from_dict("Physics", {"Asha": [90, 70], "Cy": [60]}, pass_mark=65)
+    # ---- from_dict (class method) -------------------------------------------
+    print("\n--- from_dict ---")
+    physics = Gradebook.from_dict("Physics", {"Asha": [90, 70], "Cy": [60], "Dan": []}, pass_mark=65)
+    print(repr(physics))                        # Gradebook('Physics', students=2)
+    print(physics._score_by_student)            # {'Asha': [90, 70], 'Cy': [60]}  (Dan has no scores, so not added)
     print(physics)                              # Physics: 2 students
     print(physics.average("Asha"))              # 80.0
+    print(physics.passed("Cy"))                 # False (60.0 < 65)

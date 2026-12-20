@@ -248,6 +248,12 @@ datetime.strptime("2026-11-24 10:41:07", "%Y-%m-%d %H:%M:%S")
 
 **`@staticmethod`**: a method that doesn't take `self`, because it only uses its arguments, like `_validate`.
 
+**`@classmethod` and `cls`**: a method whose first parameter is the class it was called on (`cls`), not an object (`self`). `Gradebook.from_dict(...)` gets `cls = Gradebook`, and on a subclass it gets that subclass, so `cls(...)` builds the right type. Used for alternative constructors ("make an object from something else").
+
+**Dunder methods `__len__`, `__repr__`, `__str__`**: Python calls them for you. `len(obj)` runs `obj.__len__()` (return an int), `repr(obj)` runs `__repr__` (developer text, e.g. `Gradebook('Math', students=2)`) and `str(obj)` / `print(obj)` runs `__str__` (friendly text). Inside the class `len(self)` also works once `__len__` exists. Without `__str__`, `print` falls back to `__repr__`.
+
+**`self` and instance attributes**: `self.x = x` in `__init__` stores a value on that one object; every method of the object reads it as `self.x`. Two objects never share their attributes (unless the attribute is a class attribute).
+
 **Leading underscore `_validate`**: marks a method as internal by convention. Python doesn't enforce it.
 
 **`if __name__ == "__main__":`**: runs only when the file is executed directly, not when it's imported. Tests go here.
