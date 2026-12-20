@@ -9,12 +9,12 @@ Build a class Gradebook that keeps the scores of one course.
       course     non-empty str (TypeError if not a str, ValueError if empty or only spaces)
       pass_mark  int or float from 0 to 100 (TypeError if not a number or a bool,
                  ValueError if outside 0..100)
-  add_score(student, score) -> None
-      student    non-empty str; score is an int or float from 0 to 100 (bool is NOT a number
+  add_score(student_name, score) -> None
+      student_name  non-empty str; score is an int or float from 0 to 100 (bool is NOT a number
                  here). A student can have many scores; each call adds one.
-      Bad student/score -> same TypeError / ValueError rules as above.
-  average(student) -> float      mean of that student's scores; unknown student -> KeyError
-  passed(student) -> bool        average >= pass_mark; unknown student -> KeyError
+      Bad student_name/score -> same TypeError / ValueError rules as above.
+  average(student_name) -> float      mean of that student's scores; unknown student -> KeyError
+  passed(student_name) -> bool        average >= pass_mark; unknown student -> KeyError
   students() -> list[str]        student names A to Z, a NEW list on every call
   len(book)                      number of students that have at least one score
   repr(book)                     Gradebook('Math', students=2)
@@ -23,11 +23,11 @@ Build a class Gradebook that keeps the scores of one course.
                                             "C" 70+, "D" 60+, otherwise "F". Same score rules
                                             as add_score. Works on the class AND on an object.
   Gradebook.from_dict(course, scores, pass_mark=...) -> Gradebook
-                                            @classmethod: scores is {student: [score, ...]};
+                                            @classmethod: scores is {student_name: [score, ...]};
                                             builds the book with cls(...) and add_score, so a
                                             subclass gets a subclass back. Not a dict -> TypeError.
                                             A student with an empty list is not added.
-  passed() must get the average by calling self.average(student), not by redoing the maths.
+  passed() must get the average by calling self.average(student_name), not by redoing the maths.
 
 Example:
     book = Gradebook("Math", pass_mark=60)
@@ -70,7 +70,7 @@ Time: TODO | Space: TODO
 # Input checks: write them in the _validate_* static methods at the bottom of the class:
 #   course: not a str -> TypeError; empty / only spaces -> ValueError
 #   pass_mark: bool or not int/float -> TypeError; outside 0..100 -> ValueError
-#   student: not a str -> TypeError; empty / only spaces -> ValueError
+#   student_name: not a str -> TypeError; empty / only spaces -> ValueError
 #   score: bool or not int/float -> TypeError; outside 0..100 -> ValueError
 # Do every check BEFORE you change anything, so a bad call leaves the book untouched.
 
@@ -84,25 +84,25 @@ class Gradebook:
     # pass_mark defaults to None. When it is None store nothing: the object then reads the shared
     # class PASS_MARK. When a number is given, check it and store it on THIS object as
     # self.PASS_MARK (it hides the class value for this one book). Check course too, create the
-    # empty dict student -> list of scores, and add 1 to the class counter created.
+    # empty dict student_name -> list of scores, and add 1 to the class counter created.
     # passed() must compare the average with self.PASS_MARK.
     def __init__():
         pass
 
-    # add_score(student, score)
-    # Check student and score, then append the score to that student's list
+    # add_score(student_name, score)
+    # Check student_name and score, then append the score to that student's list
     # (create the list the first time the student appears).
     def add_score():
         pass
 
-    # average(student)
+    # average(student_name)
     # Unknown student -> KeyError. Otherwise sum(scores) / len(scores).
     def average():
         pass
 
-    # passed(student)
+    # passed(student_name)
     # True when the student's average is >= the pass mark. Get the average by CALLING
-    # self.average(student); do not redo the maths here.
+    # self.average(student_name); do not redo the maths here.
     def passed():
         pass
 
@@ -133,7 +133,7 @@ class Gradebook:
 
     # from_dict(course, scores, pass_mark=...) -- a CLASS method: decorate it with @classmethod,
     # first parameter is cls.
-    # scores is {student: [score, ...]}. Not a dict -> TypeError. Build the book with cls(...)
+    # scores is {student_name: [score, ...]}. Not a dict -> TypeError. Build the book with cls(...)
     # (NOT Gradebook(...)), call add_score for every score, and return the book. A student whose
     # list is empty is simply never added.
     # (pass_mark defaults to None here as well.)
@@ -151,7 +151,7 @@ class Gradebook:
     def _validate_pass_mark():
         pass
 
-    # _validate_student(student) -- a STATIC method (@staticmethod).
+    # _validate_student(student_name) -- a STATIC method (@staticmethod).
     # Not a str -> TypeError. Empty or only spaces -> ValueError. Otherwise do nothing.
     def _validate_student():
         pass
