@@ -33,7 +33,11 @@ class Approach:
 
     @property
     def target(self):
-        """The class or function itself (for isinstance checks and class attributes)."""
+        """The class or function itself (for isinstance checks and class attributes).
+
+        If the class is not written yet (a starter), the test is skipped instead of failing."""
+        if self._func is _NOT_WRITTEN:
+            pytest.skip(f"{self.name} is not written yet")
         return self._func
 
     def __call__(self, *args, **kwargs):
@@ -72,6 +76,21 @@ def approaches(test_file: str, method: str) -> list[Approach]:
     return found
 
 
+def _written(cls):
+    """The class itself, or a stand-in that skips the test while the class is not written yet.
+
+    "Not written yet" means: the class is missing from the file, or its __init__ is still the
+    bare starter (`def __init__():` with no parameters, not even self).
+    """
+    import inspect
+    if cls is None:
+        return _NOT_WRITTEN
+    init = cls.__dict__.get("__init__")
+    if init is not None and not inspect.signature(init).parameters:
+        return _NOT_WRITTEN
+    return cls
+
+
 def _NOT_WRITTEN(*args, **kwargs):
     """Stands in for a class that is not written yet (an empty file): the test is skipped."""
     raise NotImplementedError
@@ -91,12 +110,12 @@ def classes(test_file: str, class_name: str) -> list[Approach]:
     for path in sorted(folder.glob("solution_*.py")):
         module = _load(path)
         style = re.sub(r"^solution_\d+_", "", path.stem)
-        found.append(Approach(path.stem, style, getattr(module, class_name, _NOT_WRITTEN), module))
+        found.append(Approach(path.stem, style, _written(getattr(module, class_name, None)), module))
     for path in sorted((folder / "revisits").glob("revisit_*.py")):
         module = _load(path)
         for name in sorted(n for n in dir(module) if n == class_name or n.startswith(class_name + "_")):
             style = name[len(class_name) + 1:] or "revisit"
-            found.append(Approach(f"{path.stem}::{name}", style, getattr(module, name), module))
+            found.append(Approach(f"{path.stem}::{name}", style, _written(getattr(module, name)), module))
     if not found:
         raise FileNotFoundError(f"no solution_*.py files next to {test_file}")
     return found
