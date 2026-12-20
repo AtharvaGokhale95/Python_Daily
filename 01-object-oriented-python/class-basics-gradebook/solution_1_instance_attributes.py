@@ -205,7 +205,7 @@ class Gradebook:
         self._validate_course(course)
         self._validate_pass_mark(pass_mark)
 
-        # create attributes (copy each parameter's value onto the object )
+        # create attributes (copy each parameter's value onto the object)
         self.course = course
         self.pass_mark = pass_mark
 
@@ -252,7 +252,7 @@ class Gradebook:
 
         # calculate average score for one student
         scores = self._score_by_student[student_name]
-        return sum(scores) / len(scores)                     # sum of all the values in the list / count of values in list
+        return sum(scores) / len(scores)                            # sum of all the values in the list / count of values in list
 
     # passed(student_name)
     # True when the student's average is >= the pass mark. Get the average by CALLING
