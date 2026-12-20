@@ -163,6 +163,108 @@ class Gradebook:
         pass
 
 # ===========================================================================
-# At the very bottom, add an  if __name__ == "__main__":  block that builds a small
-# example and prints the results (see the example in the problem statement above).
+# Quick demo: run this file directly and compare each printed line with the comment.
+# It only runs cleanly once every method above is written.
 # ===========================================================================
+if __name__ == "__main__":
+    # ---- class attributes: they exist before any object does ----------------
+    print("--- class attributes (shared) ---")
+    print("Gradebook.PASS_MARK =", Gradebook.PASS_MARK)           # 50
+    print("Gradebook.created   =", Gradebook.created)             # 0
+
+    # ---- objects that are created -------------------------------------------
+    print("\n--- creating objects ---")
+    math = Gradebook("Math", pass_mark=60)      # has its OWN pass mark
+    art = Gradebook("Art")                      # no pass_mark given: reads the shared class value
+    empty = Gradebook("Music")                  # no scores yet
+
+    print("math :", repr(math), "| course =", math.course)        # math : Gradebook('Math', students=0) | course = Math
+    print("art  :", repr(art), "| course =", art.course)          # art  : Gradebook('Art', students=0) | course = Art
+    print("empty:", repr(empty), "| course =", empty.course)      # empty: Gradebook('Music', students=0) | course = Music
+    print("math.PASS_MARK =", math.PASS_MARK)                     # 60  (found on the object)
+    print("art.PASS_MARK  =", art.PASS_MARK)                      # 50  (not on the object, so found on the class)
+    print("math has its own PASS_MARK?", "PASS_MARK" in vars(math))   # True
+    print("art has its own PASS_MARK? ", "PASS_MARK" in vars(art))    # False
+    print("Gradebook.created =", Gradebook.created)               # 3  (one per object built)
+    print("math is art?", math is art)                            # False: two separate objects
+    print("same scores dict?", math._score_by_student is art._score_by_student)   # False
+    print("math scores dict:", math._score_by_student)            # {}  (empty to begin with)
+
+    # ---- data that is added: add_score (instance method) --------------------
+    print("\n--- add_score ---")
+    print("add_score returns:", math.add_score("Asha", 80))       # None: it changes the book, returns nothing
+    print("after Asha 80  ->", math._score_by_student)            # {'Asha': [80]}
+    math.add_score("Asha", 50)                  # a second score for the same student
+    print("after Asha 50  ->", math._score_by_student)            # {'Asha': [80, 50]}
+    math.add_score("Ben", 40)
+    print("after Ben 40   ->", math._score_by_student)            # {'Asha': [80, 50], 'Ben': [40]}
+    art.add_score("Ben", 95)                    # same name, different book
+    art.add_score("Cy", 72.5)                   # a float score
+    print("art scores     ->", art._score_by_student)             # {'Ben': [95], 'Cy': [72.5]}
+    print("math scores    ->", math._score_by_student)            # unchanged by what happened in art
+    print("empty scores   ->", empty._score_by_student)           # {}
+
+    # bad input: raises an error and records nothing
+    try:
+        math.add_score("Dan", 500)              # score above 100
+    except ValueError as error:
+        print("bad score      ->", error)                         # score must be between 0 and 100, got 500
+    print("math scores    ->", math._score_by_student)            # still no Dan
+
+    # ---- average ------------------------------------------------------------
+    print("\n--- average ---")
+    print(math.average("Asha"))                 # 65.0
+    print(math.average("Ben"))                  # 40.0
+    print(art.average("Ben"))                   # 95.0
+    print(art.average("Cy"))                    # 72.5
+
+    # ---- passed -------------------------------------------------------------
+    print("\n--- passed ---")
+    print(math.passed("Asha"))                  # True  (65.0 >= 60, the pass mark on math itself)
+    print(math.passed("Ben"))                   # False (40.0 < 60)
+    print(art.passed("Cy"))                     # True  (72.5 >= 50, the shared class pass mark)
+
+    # ---- students -----------------------------------------------------------
+    print("\n--- students ---")
+    print(math.students())                      # ['Asha', 'Ben']
+    print(art.students())                       # ['Ben', 'Cy']
+    print(empty.students())                     # []
+
+    # ---- __len__, __repr__, __str__ -----------------------------------------
+    print("\n--- len, repr, str ---")
+    print(len(math), len(art), len(empty))      # 2 2 0
+    print(repr(math))                           # Gradebook('Math', students=2)
+    print(repr(art))                            # Gradebook('Art', students=2)
+    print(str(math))                            # Math: 2 students
+    print(str(empty))                           # Music: 0 students
+    one = Gradebook("Biology")
+    one.add_score("Eve", 88)
+    print(str(one))                             # Biology: 1 student
+
+    # ---- letter_grade (static method): through the class and through an object --
+    print("\n--- letter_grade ---")
+    print(Gradebook.letter_grade(92))           # A
+    print(math.letter_grade(85))                # B
+    print(math.letter_grade(55))                # F
+
+    # ---- from_dict (class method) -------------------------------------------
+    print("\n--- from_dict ---")
+    before = Gradebook.created
+    physics = Gradebook.from_dict("Physics", {"Asha": [90, 70], "Cy": [60], "Dan": []}, pass_mark=65)
+    print(repr(physics))                        # Gradebook('Physics', students=2)
+    print(physics._score_by_student)            # {'Asha': [90, 70], 'Cy': [60]}  (Dan has no scores, so not added)
+    print(physics)                              # Physics: 2 students
+    print(physics.average("Asha"))              # 80.0
+    print(physics.passed("Cy"))                 # False (60.0 < 65, the pass mark on physics itself)
+    print("objects built by from_dict:", Gradebook.created - before)    # 1
+
+    # ---- changing the shared class attribute --------------------------------
+    print("\n--- changing Gradebook.PASS_MARK ---")
+    print("before: art.passed('Cy') =", art.passed("Cy"))         # True  (72.5 >= 50)
+    Gradebook.PASS_MARK = 80                    # change the ONE shared value
+    print("PASS_MARK now: art =", art.PASS_MARK, "| empty =", empty.PASS_MARK, "| math =", math.PASS_MARK)   # 80 80 60
+    print("after:  art.passed('Cy') =", art.passed("Cy"))         # False (72.5 < 80): art follows the class
+    print("after:  math.passed('Asha') =", math.passed("Asha"))   # True  (65.0 >= 60): math keeps its own 60
+    Gradebook.PASS_MARK = 50                    # put it back
+    print("Gradebook.created =", Gradebook.created)               # 5  (math, art, empty, one, physics)
+

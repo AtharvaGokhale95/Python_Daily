@@ -52,7 +52,9 @@ What this problem teaches (the facts to get right):
     through the class or an object. @classmethod gets cls, the class it was called on
     (a subclass if called on a subclass); use it for alternative constructors.
 
-Idea: Everything lives on the object. __init__ validates course and pass_mark, stores them as self.course and self.pass_mark and creates an empty dict self._score_by_student (student name -> list of that student's scores). add_score validates first, then appends the score (creating the list the first time). average is sum / len and raises KeyError for an unknown student; passed calls self.average and compares it with self.pass_mark. students() returns sorted() of the dict's keys (a new list), and __len__, __repr__ and __str__ are built on the dict. letter_grade is a @staticmethod that validates the score and walks an if/elif ladder; from_dict is a @classmethod that builds the book with cls(...) and add_score, so a subclass gets a subclass back.
+Idea: Everything lives on the object. __init__ validates course and pass_mark, stores them as self.course and self.pass_mark and creates an empty dict self._score_by_student (student name -> list of that student's scores). 
+add_score validates first, then appends the score (creating the list the first time). average is sum / len and raises KeyError for an unknown student; passed calls self.average and compares it with self.pass_mark. students() returns sorted() of the dict's keys (a new list), 
+and __len__, __repr__ and __str__ are built on the dict. letter_grade is a @staticmethod that validates the score and walks an if/elif ladder; from_dict is a @classmethod that builds the book with cls(...) and add_score, so a subclass gets a subclass back.
 Time: add_score and len O(1); average and passed O(m) for the m scores of that student; students O(s log s) for s students; from_dict O(total scores) | Space: O(total scores)
 """
 
