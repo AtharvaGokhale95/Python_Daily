@@ -47,6 +47,7 @@ At least one Python DSA problem every weekday (Mon–Fri); weekends are for revi
 | 24 | 2026-12-16 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/): dict count and second pass | Dictionaries | Count first, then scan in order | Easy | 2 | [04-dictionaries-hash-maps/first-unique-character-in-a-string](04-dictionaries-hash-maps/first-unique-character-in-a-string/) |
 | 25 | 2026-12-17 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/): Counter and second pass | Dictionaries | Count first, then scan in order | Easy | 3 | [04-dictionaries-hash-maps/first-unique-character-in-a-string](04-dictionaries-hash-maps/first-unique-character-in-a-string/) |
 | 26 | 2026-12-18 | Class Basics: Gradebook (OOP problem): instance attributes only | Object-Oriented Python | Class vs object, __init__, self, instance vs class attributes, @staticmethod, @classmethod, __repr__ / __str__ | Easy | 1 | [01-object-oriented-python/class-basics-gradebook](01-object-oriented-python/class-basics-gradebook/) |
+| 27 | 2026-12-21 | Class Basics: Gradebook (OOP problem): class attributes (shared default and counter) | Object-Oriented Python | Class vs object, __init__, self, instance vs class attributes, @staticmethod, @classmethod, __repr__ / __str__ | Easy | 2 | [01-object-oriented-python/class-basics-gradebook](01-object-oriented-python/class-basics-gradebook/) |
 
 ## How the repo is organized
 

@@ -254,6 +254,8 @@ datetime.strptime("2026-11-24 10:41:07", "%Y-%m-%d %H:%M:%S")
 
 **`self` and instance attributes**: `self.x = x` in `__init__` stores a value on that one object; every method of the object reads it as `self.x`. Two objects never share their attributes (unless the attribute is a class attribute).
 
+**Instance attribute hides a class attribute**: reading `self.X` looks on the object first, then on the class. `self.X = value` always creates/changes the instance attribute (it never changes the class one), so `self.PASS_MARK = 60` hides the shared `PASS_MARK` for that object only. To change the shared value write `ClassName.X = value`; `self.counter += 1` does NOT update a class counter, use `ClassName.counter += 1`.
+
 **Leading underscore `_validate`**: marks a method as internal by convention. Python doesn't enforce it.
 
 **`if __name__ == "__main__":`**: runs only when the file is executed directly, not when it's imported. Tests go here.

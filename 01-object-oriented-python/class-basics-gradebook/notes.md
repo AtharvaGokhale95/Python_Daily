@@ -14,7 +14,7 @@ Rules: `course` and student names must be non-empty strings (`TypeError` / `Valu
 | # | Approach | Time | Space |
 |---|----------|------|-------|
 | 1 | Instance attributes only (Day 26) | add_score, len O(1); average, passed O(m); students O(s log s); from_dict O(total scores) | O(total scores) |
-| 2 | Class attributes: shared default and counter (not done yet) | same | same |
+| 2 | Class attributes: shared default and counter (Day 27) | same as approach 1 | same |
 
 m = number of scores of one student, s = number of students.
 
@@ -71,6 +71,35 @@ Review notes:
 - The `if name not in dict: dict[name] = []` pair can be written as `self._score_by_student.setdefault(student_name, []).append(score)` or with `defaultdict(list)`; the explicit version is clearer for learning.
 - The notes block at the top of the file (class vs object, `self`, argument vs parameter vs attribute, the four kinds of methods) is a good reference.
 
+### 2. Class attributes: shared default and counter
+_Idea:_ Two values move from the object to the class: `PASS_MARK = 50` (the default pass mark) and `created = 0` (how many books were built). Written in the class body, they exist once and every book can read them. `__init__` takes `pass_mark=None`; only when a number is given does it store `self.PASS_MARK = pass_mark`, which creates an instance attribute with the same name and hides the class value for that one book. `passed` always reads `self.PASS_MARK`: Python looks on the object first and then on the class, so a book with its own mark uses it and every other book follows the class value. `__init__` ends with `Gradebook.created += 1`. Everything else is the same as approach 1.
+
+**Complexity:** the same as approach 1 (the counter and the default add O(1) work per object). Space: the two class attributes exist once, O(1), plus the scores: O(total scores).
+
+#### Code walkthrough: Approach 2 (only what is new)
+
+| Element | What it does |
+|---|---|
+| `PASS_MARK = 50` and `created = 0` (in the class body, outside any method) | **Class attributes**: created once when the class is defined and shared by every object. Read as `Gradebook.PASS_MARK` or `self.PASS_MARK`. |
+| `pass_mark: float \| None = None` | The type hint `float \| None` (3.10+) says "a number or `None`"; the default `None` means "the caller gave no pass mark". |
+| `if pass_mark is not None:` | `is not None` tests identity with `None`; use it instead of `if pass_mark:` because `0` is a valid pass mark and is falsy. |
+| `self.PASS_MARK = pass_mark` | Assigning through `self` always creates or changes an **instance** attribute, never the class one. The new instance attribute **shadows** (hides) the class attribute of the same name for this object only. |
+| `self.PASS_MARK` (in `passed`) | Attribute lookup order: the object's own attributes first, then its class. One expression covers both cases. |
+| `Gradebook.created += 1` | Short for `Gradebook.created = Gradebook.created + 1`; it changes the one shared counter. It sits after the checks, so a call rejected by `_validate_course` or `_validate_pass_mark` is not counted. |
+| `book = cls(course, pass_mark)` | `from_dict` passes `pass_mark` (possibly `None`) straight on; the object built through `cls(...)` counts in `created` like any other. |
+
+**Trace for the two kinds of book:** `math = Gradebook("Math", pass_mark=60)` → `pass_mark` is not `None` → `self.PASS_MARK = 60` is stored on `math`; `art = Gradebook("Art")` stores nothing. `math.passed(...)` finds `PASS_MARK` on the object (60); `art.passed(...)` does not find it on the object and falls back to the class (50). After `Gradebook.PASS_MARK = 80`, `art` follows (80) and `math` keeps 60. `Gradebook.created` went up by one for each of the objects built.
+
+**Tests:** passes all 84 of Atharva's own tests for this approach, including the class-attribute ones (the counter, including objects built by `from_dict`, the default of 50, and changing the shared mark with `monkeypatch`); the whole file is 165 tests and all pass. Claude also ran the test file against 21 deliberately buggy versions of this approach (counter never incremented, incremented by 2 or before validation, a pass mark written to the class instead of the object, `passed` reading the class value or a hard-coded 50, the class value copied at build time, `from_dict` with the class name hard-coded or without the dict check, and the same validation and formatting bugs as approach 1). All were caught; the one that survived (validating `50` when `pass_mark` is `None`) behaves exactly like the original, so it is not a real bug.
+
+Review notes:
+- Correct on the first run of the tests, and the class attributes behave exactly as the problem asks.
+- `created` is counted after validation, so a failed construction does not count.
+- `Gradebook.created += 1` names the class, so objects of a subclass bump the same shared counter. `type(self).created += 1` would instead create a separate counter on each subclass. Either is fine; the first is what the problem wants.
+- The error messages say "must be a float" although ints are accepted; "must be a number" (approach 1) is more accurate.
+- Nothing checks a value assigned straight to `Gradebook.PASS_MARK`; the checks only run for values passed through `__init__`.
+- The explanation in `passed` about object-then-class lookup is exactly the key fact of this approach.
+
 ## Mistakes / edge cases
 - First submission: `letter_grade` skipped the score check, so `letter_grade(True)` returned `"F"` and `letter_grade(150)` returned `"A"`. Fix: call `Gradebook._validate_score(score)` first. His own tests caught it.
 - `isinstance(True, int)` is `True`: without the extra `bool` check, `add_score("Asha", True)` would store the score `1`.
@@ -78,5 +107,10 @@ Review notes:
 - Writing `Gradebook(...)` instead of `cls(...)` in `from_dict` works until someone calls it on a subclass.
 - Returning `dict.keys()` from `students()` would hand out a live view, not a sorted list.
 
+## Mistakes with class attributes
+- `self.created += 1` looks like it updates the shared counter, but it reads the class value, adds 1 and stores the result as a NEW instance attribute on that one object; the class counter never changes. Use `Gradebook.created += 1`.
+- `if pass_mark:` instead of `if pass_mark is not None:` treats a pass mark of `0` as "not given".
+- Writing `Gradebook.PASS_MARK = pass_mark` inside `__init__` changes the default for every book, not just this one.
+
 ## Key takeaway
-A class bundles data and the code that uses it: `__init__` puts the data on the object (`self.x`), instance methods read it through `self`, dunder methods let `len()`, `repr()` and `str()` work on it, a `@staticmethod` is a plain helper that lives in the class, and a `@classmethod` gets the class (`cls`) so it can build objects, including subclass objects.
+A class bundles data and the code that uses it: `__init__` puts the data on the object (`self.x`), instance methods read it through `self`, dunder methods let `len()`, `repr()` and `str()` work on it, a `@staticmethod` is a plain helper that lives in the class, and a `@classmethod` gets the class (`cls`) so it can build objects, including subclass objects. A class attribute is one value shared by every object; assigning through `self` creates an instance attribute that hides it for that object only, and reading through `self` finds the object's own value first and the class value second.

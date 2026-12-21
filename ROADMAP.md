@@ -2,7 +2,7 @@
 
 119 Python DSA problems, grouped by pattern, plus 14 testing and A/B-testing problems (groups 18–19, done 1–2 a week alongside the DSA groups), to finish before applying for Data Scientist and Data Engineer roles. I solve them top to bottom, one group at a time: the easy problems teach the pattern's template, the mediums teach its variations. Most are LeetCode problems; the rest are data-Python problems (group-by, dedupe, sessionizing …), object-oriented Python exercises (classes, inheritance, exceptions, special methods) and data structures built from scratch. Machine learning is practised separately, not here.
 
-**Progress:** 15 / 133 solved · 1 in progress · 0 mastered
+**Progress:** 16 / 133 solved · 0 in progress · 0 mastered
 
 **Mastery rule:** every solved problem is re-solved from a blank file, without notes, on weekends: the first revisit on the Saturday after the week I solved it, every later one on the first Sunday on or after one calendar month after the previous revisit (done clean or with help). Three clean re-solves in a row = mastered. A late revisit is logged for the day it was due, so the schedule doesn't move.
 
@@ -10,7 +10,7 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 
 | # | Pattern group | Solved |
 |--:|---|--:|
-| 1 | [Object-Oriented Python](#1-object-oriented-python) | 0/17 |
+| 1 | [Object-Oriented Python](#1-object-oriented-python) | 1/17 |
 | 2 | [Data Structures from Scratch](#2-data-structures-from-scratch) | 0/6 |
 | 3 | [Math & Strings](#3-math--strings) | 9/10 |
 | 4 | [Dictionaries (Hash Maps)](#4-dictionaries-hash-maps) | 3/11 |
@@ -32,11 +32,11 @@ Status: ✅ solved (every planned approach done) · 🚧 in progress (some appro
 
 ## 1. Object-Oriented Python
 
-**Spot it:** Model things as classes: state + behaviour, inheritance, your own exceptions, Python's special methods. · 0/17 solved
+**Spot it:** Model things as classes: state + behaviour, inheritance, your own exceptions, Python's special methods. · 1/17 solved
 
 | # | Problem | Pattern | Difficulty | Status | Solution |
 |--:|---|---|---|:-:|---|
-| 1 | Class Basics: Gradebook · OOP | Class vs object, __init__, self, instance vs class attributes, @staticmethod, @classmethod, __repr__ / __str__ | Easy | 🚧 | [01-object-oriented-python/class-basics-gradebook](01-object-oriented-python/class-basics-gradebook/) |
+| 1 | Class Basics: Gradebook · OOP | Class vs object, __init__, self, instance vs class attributes, @staticmethod, @classmethod, __repr__ / __str__ | Easy | ✅ | [01-object-oriented-python/class-basics-gradebook](01-object-oriented-python/class-basics-gradebook/) |
 | 2 | Bank Account · OOP | Class, __init__, methods, @property, custom exception | Easy | ⬜ |  |
 | 3 | Methods and self Lab · OOP | Instance, class and static methods; self vs cls vs no self; calling via instance vs class | Easy | ⬜ |  |
 | 4 | Employee Payroll · OOP | Class vs instance attributes, @classmethod, @staticmethod, overriding | Easy | ⬜ |  |
