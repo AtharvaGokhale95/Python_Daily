@@ -42,7 +42,7 @@ class Solution:
         # Example: 3 bit integer: 2**3 = 8
         # -4, -3, -2, -1, 0, 1, 2, 3 (so we need to stop at 2**3 - 1: 8 - 1 = 7)
         
-        # 2**32 = 
+        # 2**32 = 2147483648
         INT_MAX = 2**31 - 1                 # (2**31 - 1) = 2147483647
         
         n = abs(x)
