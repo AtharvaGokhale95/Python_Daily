@@ -166,6 +166,12 @@ Review notes:
 - First version compared `rev == INT_MAX` instead of `rev == INT_MAX // 10`. With `_validate` bypassed, `reverse(8463847412)` returned `2147483648`. The tests couldn't catch it because valid inputs never reach that branch; found by reading the code. Fixed before logging.
 - Comment wording: `2**31` is a count of values, not bits, and the `# 2**32 =` line is unfinished.
 
+## Revisits
+
+| # | Due day | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-28 | 2026-12-21 | Needed help | All 3 approaches (string reversal, math with the range check at the end, math with the overflow check before each step) passed all 63 revisit tests on the first run; Atharva rated it "needed help". Approach 3 correctly uses `rev > INT_MAX // 10 or (rev == INT_MAX // 10 and digit > 7)` and a negative input cannot produce a magnitude of 2**31 because its reverse would not fit the input range. Next revisit: Sun 2027-01-24 (the first Sunday on or after one calendar month after Mon 2026-12-21). |
+
 ## Mistakes / edge cases
 - Checking the range on the input instead of on the result: the input always fits, the result may not.
 - Returning from inside the sign branch before the range check: negative and positive results both need the check.
@@ -173,6 +179,7 @@ Review notes:
 - Trailing zeros: `120` → `"021"` → `int("021")` = `21`. `int()` drops the leading zero.
 - Negative numbers in `%` / `//` approaches behave differently in Python (`-123 % 10` is `7`, `-123 // 10` is `-13`); working on `abs(x)` avoids it. The text approach never meets that problem.
 - The edge: the largest reversible value is `2147483641` (from `1463847412`); nothing in the valid input range reverses to exactly `2147483647` or `-2147483648`.
+- Revisit 1 (needed help): the pieces that needed a second look were the overflow test before each step (`INT_MAX // 10` and the last digit 7) and `abs(x)` with the sign put back at the end.
 
 ## Key takeaway
 Build the final answer first (reverse, then re-apply the sign), then check the range once at the end. Python has no overflow, so "return 0 if it overflows" is always an explicit comparison with `-2**31` and `2**31 - 1`. Approach 2 does the same without strings (`% 10` takes the last digit, `// 10` drops it, `rev * 10 + digit` appends it); Approach 3 is the interview version that checks before each step so the value never grows past the limit.
