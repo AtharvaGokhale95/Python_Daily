@@ -181,7 +181,7 @@ Class structure, `_validate`, the docstring and the test harness are the same as
 
 | # | Due day | Done on | Result | Notes |
 |--:|---|---|---|---|
-| 1 | 2026-11-21 | 2026-11-21 | Needed help | All three algorithms were right the first time. `_validate` was written but not called, so `"121"`, `12.1` and `None` slipped through the string methods (7 test failures); fixed by calling `self._validate(x)` first in each method. Next revisit: Sun 2026-12-27 (first Sunday on or after one calendar month after Sat 2026-11-21, i.e. 2026-12-21). |
+| 1 | 2026-11-21 | 2026-11-21 | Needed help | All three algorithms were right the first time. `_validate` was written but not called, so `"121"`, `12.1` and `None` slipped through the string methods (7 test failures); fixed by calling `self._validate(x)` first in each method. Next revisit: eligible from 2026-12-21 (one calendar month after 2026-11-21); it takes the next free Saturday or Sunday slot in the dashboard queue. |
 
 ## Mistakes / edge cases
 - Approach 3: the trailing-zero check is essential, not just a shortcut. Without it, `10` returns `True` (see the idea above).

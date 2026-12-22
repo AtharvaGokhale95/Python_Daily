@@ -194,7 +194,7 @@ Review notes:
 
 | # | Due day | Done on | Result | Notes |
 |--:|---|---|---|---|
-| 1 | 2026-11-14 | 2026-11-14 | Needed help | Hash-map version returned `[idx, seen[complement]]` (wrong order: the earlier index comes first); `_validate` was missing at first; brute force fell off the end and returned `None` instead of raising `ValueError`. All 62 tests pass now. Next revisit: Sun 2026-12-20 (first Sunday on or after one calendar month after Sat 2026-11-14, i.e. 2026-12-14). |
+| 1 | 2026-11-14 | 2026-11-14 | Needed help | Hash-map version returned `[idx, seen[complement]]` (wrong order: the earlier index comes first); `_validate` was missing at first; brute force fell off the end and returned `None` instead of raising `ValueError`. All 62 tests pass now. Next revisit: eligible from 2026-12-14 (one calendar month after 2026-11-14); it takes the next free Saturday or Sunday slot in the dashboard queue. |
 
 ## Mistakes / edge cases
 - Tested: basic case, can't reuse the same index, duplicates, negatives, zeros, no solution, empty list, wrong types.
