@@ -36,7 +36,7 @@ Run the tests: pytest 03-math-and-strings/parse-log-lines -k revisit -v
 Approach 1: Split | Time: O(c) | Space: O(k) | Result: needed help
 Approach 2: Regular expression | Time: O(c) | Space: O(k) | Result: needed help
 c = total characters in all lines, k = number of valid lines (records returned).
-Overall: needed help (done Mon 2026-12-21, logged for the due Saturday 2026-11-28).
+Overall: needed help (done Sat 2026-11-28).
 """
 
 from datetime import datetime

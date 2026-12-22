@@ -170,7 +170,7 @@ Review notes:
 
 | # | Due day | Done on | Result | Notes |
 |--:|---|---|---|---|
-| 1 | 2026-11-28 | 2026-12-21 | Needed help | All 3 approaches (string reversal, math with the range check at the end, math with the overflow check before each step) passed all 63 revisit tests on the first run; Atharva rated it "needed help". Approach 3 correctly uses `rev > INT_MAX // 10 or (rev == INT_MAX // 10 and digit > 7)` and a negative input cannot produce a magnitude of 2**31 because its reverse would not fit the input range. Next revisit: Sun 2027-01-24 (the first Sunday on or after one calendar month after Mon 2026-12-21). |
+| 1 | 2026-11-28 | 2026-11-28 | Needed help | All 3 approaches (string reversal, math with the range check at the end, math with the overflow check before each step) passed all 63 revisit tests on the first run; Atharva rated it "needed help". Approach 3 correctly uses `rev > INT_MAX // 10 or (rev == INT_MAX // 10 and digit > 7)` and a negative input cannot produce a magnitude of 2**31 because its reverse would not fit the input range. Next revisit: Sun 2027-01-03 (the first Sunday on or after one calendar month after Sat 2026-11-28). |
 
 ## Mistakes / edge cases
 - Checking the range on the input instead of on the result: the input always fits, the result may not.

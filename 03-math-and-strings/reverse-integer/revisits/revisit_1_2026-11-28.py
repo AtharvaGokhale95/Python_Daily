@@ -21,7 +21,7 @@ Approach 1: String reversal | Time: O(d) | Space: O(d) | Result: needed help
 Approach 2: Digit by digit with math, range check at the end | Time: O(d) | Space: O(1) | Result: needed help
 Approach 3: Digit by digit with math, overflow check before each step | Time: O(d) | Space: O(1) | Result: needed help
 d = number of digits (at most 10 here).
-Overall: needed help (done Mon 2026-12-21, logged for the due Saturday 2026-11-28).
+Overall: needed help (done Sat 2026-11-28).
 """
 
 
