@@ -65,3 +65,17 @@ class Solution:
     def _validate(text: str) -> None:
         # TODO: raise TypeError when text is not a str
         raise NotImplementedError
+
+
+if __name__ == "__main__":
+    s = Solution()
+    text = "the cat and the hat. The END!"
+    # [("the", 3), ("and", 1), ("cat", 1), ("end", 1), ("hat", 1)]
+    # wordFrequency_plain_dict
+    print(s.wordFrequency_plain_dict(text))
+    # wordFrequency_dict_get
+    print(s.wordFrequency_dict_get(text))
+    # wordFrequency_defaultdict
+    print(s.wordFrequency_defaultdict(text))
+    # wordFrequency_counter
+    print(s.wordFrequency_counter(text))
