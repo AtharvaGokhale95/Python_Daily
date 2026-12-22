@@ -15,7 +15,7 @@ Run the tests: pytest 06-arrays-and-hashing/two-sum -k revisit -v
 
 Approach 1: Brute force | Time: O(n^2) | Space: O(1) | Result: needed help
 Approach 2: One-pass hash map | Time: O(n) | Space: O(n) | Result: needed help
-Overall: needed help (done Sun 2026-12-13, logged for the due Saturday 2026-11-14).
+Overall: needed help (done Sat 2026-11-14).
 """
 
 
