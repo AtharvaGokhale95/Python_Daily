@@ -214,6 +214,12 @@ Review notes:
 - The `if ... return False / return True` pair can be one line: `return len(set(nums)) != len(nums)`. A comparison already gives `True` or `False`, so return it directly.
 - Shortest and, for typical inputs, fastest in Python; approach 3 is better when duplicates tend to appear early or when the input is a stream that can't be held all at once.
 
+## Revisits
+
+| # | Due day | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-28 | 2026-11-28 | Clean | All 4 approaches (brute force, sort and compare neighbours, hash set, set length) re-solved from a blank file; all 222 tests in the folder pass. Two slips in `_validate` were corrected before logging: `TypeError(...)` was written without `raise`, so it was created and thrown away, and a bad element raised `ValueError` where the tests expect `TypeError`. Next revisit: eligible from 2026-12-28 (one calendar month after 2026-11-28); it takes the next free Saturday or Sunday slot in the dashboard queue. |
+
 ## Mistakes / edge cases
 - Starting the inner loop at `0` (`range(len(nums))`) makes `j` reach `i`, and `nums[i] == nums[i]` is always true: every non-empty list would return `True`. Starting at `i + 1` is what makes it correct.
 - `return False` must be **after** both loops. Indented inside the loops, it would return `False` after the very first comparison, so `[1, 2, 1]` would give the wrong answer.
@@ -222,6 +228,7 @@ Review notes:
 - Brute force is correct but too slow for 100,000 elements: n(n − 1) / 2 is about 5 billion comparisons.
 - (Sorting) `nums.sort()` returns `None` and changes the original; `sorted(nums)` returns a new list. Using `.sort()` breaks "leave `nums` unchanged".
 - (Sorting) The neighbour comparison only works **after** sorting; on an unsorted list it misses duplicates that are not adjacent (`[2, 1, 2]`).
+- Revisit 1 (`_validate`): an exception is only raised by `raise`; writing `TypeError(...)` on its own builds the object and does nothing else, so bad input slips through. Validation of a wrong *type* (list expected, or an element that is not an int) raises `TypeError`; `ValueError` is for the right type with a wrong value.
 
 ## Key takeaway
 "Have I seen this value before?" is the question behind this problem. Brute force answers it by re-scanning the rest of the list for every element: n(n − 1) / 2 comparisons, O(n²) time, O(1) space. Correct, and the baseline to beat. The next approaches change how the question is answered: sorting puts equal values side by side (O(n log n)), and a set answers "seen before?" in O(1) (O(n) overall).
