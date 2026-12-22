@@ -105,11 +105,20 @@ Review notes:
 - `LEVELS` is unused here; the comment next to it says it's for valid values, but the pattern lists the levels itself.
 - A regex matches a line in one step, but it is no faster than `split` here: see Complexity.
 
+## Revisits
+
+| # | Due day | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-11-28 | 2026-12-21 | Needed help | The regex approach passed the first time. The split approach had one bug and `_validate` another; 10 tests failed: the service check was written as `not (starts_with_bracket and ends_with_bracket or len(service_tag) > 2)`, where `and` binds tighter than `or`, so any tag longer than 2 characters passed even without brackets (it must be `... and len(service_tag) > 2`); and the error message used `type(lines).__name` instead of `type(lines).__name__` (inside a class a name starting with two underscores is rewritten to `_Solution__name`, so an `AttributeError` replaced the `TypeError`). After the corrections all 148 tests in the folder pass. Next revisit: Sun 2027-01-24 (the first Sunday on or after one calendar month after Mon 2026-12-21). |
+
 ## Mistakes / edge cases
 - `strptime` is lenient about digit counts; check the shape (lengths) first.
 - Unpack `parts` only after checking `len(parts) == 5`.
 - Regex: use `re.fullmatch` for "the whole line must fit" (`re.match` only checks the start) and a raw string `r"..."` for the pattern.
 - `split(" ", 4)`, not `split()`: the no-argument form would merge double spaces (hiding a malformed line) and break the message apart.
+- Revisit 1 (split approach): when mixing `and` and `or` in one condition, add parentheses; `A and B or C` means `(A and B) or C`. Brackets AND non-empty must both hold, so the last operator is `and`.
+- Revisit 1 (`_validate`): the dunder attribute is `__name__` (two trailing underscores); `__name` inside a class is name-mangled and raises `AttributeError`.
+- Putting the same quote type inside an f-string, as in `f"{match["date"]}"`, only parses on Python 3.12+; use `match['date']` inside a double-quoted f-string.
 
 ## Key takeaway
 Parse one line in a helper that returns a record or `None`, reject early on the first failed check, and let a library (`strptime`) validate what's hard to check by hand, after a cheap shape check that covers its blind spots.
