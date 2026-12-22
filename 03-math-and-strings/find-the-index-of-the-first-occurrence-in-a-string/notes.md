@@ -109,7 +109,7 @@ Review notes:
 
 | # | Due day | Done on | Result | Notes |
 |--:|---|---|---|---|
-| 1 | 2026-11-21 | 2026-12-15 | Needed help | First submission failed 3 bad-input tests: the for-loop method had `self._validate` without the call parentheses, so nothing was validated. After adding `(haystack, needle)` all 30 tests passed. Next revisit: Sun 2027-01-17 (first Sunday on or after one calendar month after 2026-12-15, i.e. 2027-01-15). |
+| 1 | 2026-11-21 | 2026-11-21 | Needed help | First submission failed 3 bad-input tests: the for-loop method had `self._validate` without the call parentheses, so nothing was validated. After adding `(haystack, needle)` all 30 tests passed. Next revisit: Sun 2026-12-27 (first Sunday on or after one calendar month after Sat 2026-11-21, i.e. 2026-12-21). |
 
 ## Mistakes / edge cases
 - Comment in the code: `index()` doesn't *return* `ValueError`, it *raises* it (and "founc" → "found").

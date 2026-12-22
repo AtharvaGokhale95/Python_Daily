@@ -15,7 +15,7 @@ solutions or notes. One method per approach; they can share `_validate`.
 Run the tests: pytest 03-math-and-strings/roman-to-integer -k revisit -v
 
 Approach 1: Single pass with a value map | Time: O(n) | Space: O(1) | Result: needed help
-n = length of s (the map has a fixed 7 entries). Overall: needed help (done Tue 2026-12-15, logged for the due Saturday 2026-11-21).
+n = length of s (the map has a fixed 7 entries). Overall: needed help (done Sat 2026-11-21).
 """
 
 

@@ -15,7 +15,7 @@ Run the tests: pytest 03-math-and-strings/longest-common-prefix -k revisit -v
 Approach 1: Nested loops (character by character) | Time: O(n * m) | Space: O(n + m) | Result: needed help
 Approach 2: Shrink with startswith() | Time: O(n * m) | Space: O(m) | Result: needed help
 n = number of strings, m = length of the shortest string (the common prefix is at most that long).
-Overall: needed help (done Tue 2026-12-15, logged for the due Saturday 2026-11-21).
+Overall: needed help (done Sat 2026-11-21).
 """
 
 

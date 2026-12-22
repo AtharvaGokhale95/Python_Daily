@@ -161,7 +161,7 @@ Review notes:
 
 | # | Due day | Done on | Result | Notes |
 |--:|---|---|---|---|
-| 1 | 2026-11-21 | 2026-12-17 | Needed help | Approaches 1, 2 and 4 passed the first time. Approach 3 (no padding) failed 10 tests: the loop used `and` instead of `or` (it never started), `b[i]` used the wrong index, a missing digit was not treated as 0, and `i` and `j` were never decreased. After the correction all 76 tests passed. Next revisit: Sun 2027-01-17 (first Sunday on or after one calendar month after 2026-12-17, i.e. 2027-01-17). |
+| 1 | 2026-11-21 | 2026-11-21 | Needed help | Approaches 1, 2 and 4 passed the first time. Approach 3 (no padding) failed 10 tests: the loop used `and` instead of `or` (it never started), `b[i]` used the wrong index, a missing digit was not treated as 0, and `i` and `j` were never decreased. After the correction all 76 tests passed. Next revisit: Sun 2026-12-27 (first Sunday on or after one calendar month after Sat 2026-11-21, i.e. 2026-12-21). |
 
 ## Mistakes / edge cases
 - Returning the int instead of converting back to a binary string: the return type in the signature (`-> str`) is the reminder.

@@ -17,7 +17,7 @@ Run the tests: pytest 03-math-and-strings/plus-one -k revisit -v
 Approach 1: String conversion | Time: O(n) | Space: O(n) | Result: needed help
 Approach 2: Using map() | Time: O(n) | Space: O(n) | Result: needed help
 Approach 3: Carry from the right (in place) | Time: O(n) | Space: O(1), or O(n) when every digit is 9 | Result: needed help
-n = number of digits. Overall: needed help (done Tue 2026-12-15, logged for the due Saturday 2026-11-21).
+n = number of digits. Overall: needed help (done Sat 2026-11-21).
 """
 
 

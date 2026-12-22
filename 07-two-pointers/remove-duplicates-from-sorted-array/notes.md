@@ -166,7 +166,7 @@ All 14 tests pass. Also checked against `list(dict.fromkeys(nums))` on 20,000 ra
 
 | # | Due day | Done on | Result | Notes |
 |--:|---|---|---|---|
-| 1 | 2026-11-21 | 2026-12-16 | Needed help | Took 3 rounds: first submission failed 10 of 38 tests (approach 3 never added to `seen`, so nothing was skipped; approach 2 returned 1 for an empty list), then the empty-list check went into approach 3 instead of approach 2, and the third try passed all 38. Next revisit: Sun 2027-01-17 (first Sunday on or after one calendar month after 2026-12-16, i.e. 2027-01-16). |
+| 1 | 2026-11-21 | 2026-11-21 | Needed help | Took 3 rounds: first submission failed 10 of 38 tests (approach 3 never added to `seen`, so nothing was skipped; approach 2 returned 1 for an empty list), then the empty-list check went into approach 3 instead of approach 2, and the third try passed all 38. Next revisit: Sun 2026-12-27 (first Sunday on or after one calendar month after Sat 2026-11-21, i.e. 2026-12-21). |
 
 ## Mistakes / edge cases
 - Approach 3: `return len(nums[: write_idx])` copies part of the list just to measure it; `return write_idx` gives the same number in O(1).

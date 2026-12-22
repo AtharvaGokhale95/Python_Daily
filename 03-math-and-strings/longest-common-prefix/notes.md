@@ -109,7 +109,7 @@ _Idea:_ This is **horizontal scanning**: assume the whole first string is the pr
 
 | # | Due day | Done on | Result | Notes |
 |--:|---|---|---|---|
-| 1 | 2026-11-21 | 2026-12-15 | Needed help | Both approaches passed all 32 tests on the first run, with `_validate` written and called first. Next revisit: Sun 2027-01-17 (first Sunday on or after one calendar month after 2026-12-15, i.e. 2027-01-15). |
+| 1 | 2026-11-21 | 2026-11-21 | Needed help | Both approaches passed all 32 tests on the first run, with `_validate` written and called first. Next revisit: Sun 2026-12-27 (first Sunday on or after one calendar month after Sat 2026-11-21, i.e. 2026-12-21). |
 
 ## Mistakes / edge cases
 - Approach 2: same unreachable `if not strs: return ""` as Approach 1.

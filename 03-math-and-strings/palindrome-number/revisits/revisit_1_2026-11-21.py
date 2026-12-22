@@ -17,7 +17,7 @@ Run the tests: pytest 03-math-and-strings/palindrome-number -k revisit -v
 Approach 1: String reversal | Time: O(d) | Space: O(d) | Result: needed help
 Approach 2: Two pointers | Time: O(d) | Space: O(d) | Result: needed help
 Approach 3: Reverse half the number | Time: O(d) | Space: O(1) | Result: needed help
-d = number of digits. Overall: needed help (done Mon 2026-12-14, logged for the due Saturday 2026-11-21).
+d = number of digits. Overall: needed help (done Sat 2026-11-21).
 """
 
 

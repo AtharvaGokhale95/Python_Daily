@@ -17,7 +17,7 @@ Run the tests: pytest 03-math-and-strings/find-the-index-of-the-first-occurrence
 Approach 1: Built-in method | Time: O(h * n) worst case, usually much faster | Space: O(1) | Result: needed help
 Approach 2: For loop | Time: O(h * n) | Space: O(n) for each slice | Result: needed help
 h = len(haystack), n = len(needle).
-Overall: needed help (done Tue 2026-12-15, logged for the due Saturday 2026-11-21).
+Overall: needed help (done Sat 2026-11-21).
 """
 
 

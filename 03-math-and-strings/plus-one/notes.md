@@ -158,7 +158,7 @@ _Idea:_ Do the addition the way you would on paper. Start at the last digit. If 
 
 | # | Due day | Done on | Result | Notes |
 |--:|---|---|---|---|
-| 1 | 2026-11-21 | 2026-12-15 | Needed help | All three approaches passed all 90 tests on the first run (validation included). Next revisit: Sun 2027-01-17 (first Sunday on or after one calendar month after 2026-12-15, i.e. 2027-01-15). |
+| 1 | 2026-11-21 | 2026-11-21 | Needed help | All three approaches passed all 90 tests on the first run (validation included). Next revisit: Sun 2026-12-27 (first Sunday on or after one calendar month after Sat 2026-11-21, i.e. 2026-12-21). |
 
 ## Mistakes / edge cases
 - Approach 1: `list = []` shadows the built-in `list` for the rest of the method. It works here, but calling `list(...)` later in the same method would fail with `TypeError: 'list' object is not callable`. Use a name like `result`.

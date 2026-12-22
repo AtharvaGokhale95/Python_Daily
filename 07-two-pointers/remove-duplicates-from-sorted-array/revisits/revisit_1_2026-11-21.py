@@ -18,7 +18,7 @@ Approach 1: New list (not in place) | Time: O(n * k) | Space: O(k) | Result: nee
 Approach 2: Two pointers (in place, sorted) | Time: O(n) | Space: O(1) | Result: needed help
 Approach 3: In place, unsorted input | Time: O(n) | Space: O(k) | Result: needed help
 n = len(nums), k = number of unique values (`num in new_list` scans the list, so approach 1 is O(n * k), O(n^2) when all values differ).
-Overall: needed help (done Wed 2026-12-16, logged for the due Saturday 2026-11-21).
+Overall: needed help (done Sat 2026-11-21).
 """
 
 

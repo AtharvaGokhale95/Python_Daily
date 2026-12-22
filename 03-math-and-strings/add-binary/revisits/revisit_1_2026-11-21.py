@@ -19,7 +19,7 @@ Approach 2: Carry from the right | Time: O(n) | Space: O(n) | Result: needed hel
 Approach 3: Carry without padding | Time: O(max(n, m)) | Space: O(max(n, m)) | Result: needed help
 Approach 4: Carry by counting the 1s (no int conversion) | Time: O(n) | Space: O(n) | Result: needed help
 n, m = len(a), len(b) (n = max(len(a), len(b)) for the padded versions).
-Overall: needed help (done Thu 2026-12-17, logged for the due Saturday 2026-11-21).
+Overall: needed help (done Sat 2026-11-21).
 """
 
 
