@@ -119,10 +119,19 @@ Review notes:
 - Clean and short. The comment explaining the list-comprehension syntax is a good one to keep.
 - `word.strip("'")` runs twice per word (once for the value, once in the `if`). It's harmless here; a generator inside `Counter(...)` or the walrus operator `(w := word.strip("'"))` would strip once.
 
+## Revisits
+
+| # | Due day | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-12-05 | 2026-12-05 | Needed help | All 4 approaches (plain dict with an `in` check, `dict.get`, `defaultdict(int)`, `Counter`) were re-solved from a blank file and pass all 184 tests in the folder (92 for the revisit). Next revisit: eligible from 2027-01-05 (one calendar month after 2026-12-05); it takes the next free Saturday or Sunday slot in the dashboard queue. |
+
 ## Mistakes / edge cases
 - `counts[w] += 1` on a key that doesn't exist yet raises `KeyError`: the `in` check (or `.get`, `defaultdict`, `Counter` in the other approaches) is what prevents it.
 - Ties: `Counter.most_common()` orders equal counts by first appearance, not alphabetically, so the explicit `(-count, word)` sort key is needed.
 - Strip apostrophes from the ends after `findall`, and drop words that become empty.
+- Revisit 1: the apostrophe strip has to happen per word, after `re.findall`, and the empty result must be dropped (`if not final_word: continue`): `"' ''"` yields only empty words. The check is on emptiness, not `None`.
+- Revisit 1: `self._validate(text)` placed above the `"""Approach N"""` string means the string is no longer a docstring; put the docstring first, then the validate call.
+- Revisit 1: all four approaches share the same split-and-strip step and differ only in how they count; sorting with `key=lambda item: (-item[1], item[0])` is what gives count descending, then word ascending.
 
 ## Key takeaway
 All four approaches differ only in how they count (`in`/`else`, `.get`, `defaultdict`, `Counter`); the split and the sort are the same. Counting with a dict is "look up, then add or create"; sorting by several things at once is a key that returns a tuple, with a minus sign to flip a number into descending order.
