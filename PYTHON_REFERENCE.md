@@ -250,6 +250,12 @@ datetime.strptime("2026-11-24 10:41:07", "%Y-%m-%d %H:%M:%S")
 
 **`@classmethod` and `cls`**: a method whose first parameter is the class it was called on (`cls`), not an object (`self`). `Gradebook.from_dict(...)` gets `cls = Gradebook`, and on a subclass it gets that subclass, so `cls(...)` builds the right type. Used for alternative constructors ("make an object from something else").
 
+**`@property` (read-only attribute)**: a method you read like an attribute, without parentheses. `@property` on `def balance(self): return self._balance` makes `acct.balance` run that method. With no setter, `acct.balance = 5` raises `AttributeError`. Keep the real data in a private attribute (`self._balance`) and write to that one inside the class: a getter that returns `self.balance` would call itself forever. A setter is added with `@balance.setter` (same name, getter first) and runs on assignment, so it can validate.
+
+**Private attribute `self._x`**: a leading underscore means "internal, don't touch from outside"; Python does not enforce it. The class controls changes by routing them through methods (`deposit`, `withdraw`). `self.__x` (two underscores) triggers name mangling and is rarely needed.
+
+**Custom exception**: `class InsufficientFundsError(Exception): pass` (a docstring is enough as the body). The parentheses mean inheritance, so it behaves like any exception: `raise InsufficientFundsError("message")`, `except InsufficientFundsError as e:`, `str(e)` is the message. Subclass `ValueError` instead of `Exception` when callers should be able to catch it with `except ValueError`.
+
 **Dunder methods `__len__`, `__repr__`, `__str__`**: Python calls them for you. `len(obj)` runs `obj.__len__()` (return an int), `repr(obj)` runs `__repr__` (developer text, e.g. `Gradebook('Math', students=2)`) and `str(obj)` / `print(obj)` runs `__str__` (friendly text). Inside the class `len(self)` also works once `__len__` exists. Without `__str__`, `print` falls back to `__repr__`.
 
 **`self` and instance attributes**: `self.x = x` in `__init__` stores a value on that one object; every method of the object reads it as `self.x`. Two objects never share their attributes (unless the attribute is a class attribute).
