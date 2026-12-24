@@ -102,6 +102,12 @@ Review notes:
 - `statistics.mean`, `fmean`, `median`, `multimode`, `stdev`, `pstdev` and `quantiles` all raise `StatisticsError` for empty data, but `_validate` has already refused an empty list with `ValueError`.
 - Library code is the answer to use at work; the from-scratch version is what an interviewer wants to see.
 
+## Revisits
+
+| # | Due day | Done on | Result | Notes |
+|--:|---|---|---|---|
+| 1 | 2026-12-05 | 2026-12-05 | Needed help | Both approaches (from scratch with loops and `sorted`, and the `statistics` module) were re-solved from a blank file and pass all 300 tests in the folder (150 for the revisit, numpy cross-checks included). One slip was corrected before logging: `median_from_scratch` returned `data_sorted[mid]` for an odd count, which is an int for an int list, but the rules say median returns a float (now `float(data_sorted[mid])`). Next revisit: eligible from 2027-01-05 (one calendar month after 2026-12-05); it takes the next free Saturday or Sunday slot in the dashboard queue. |
+
 ## Mistakes / edge cases
 - A function's `return` type is part of the rules: returning a list where a value is expected fails every test even when the counting is right.
 - `median` of an odd count returns an item of the list, which can be an int; the even case is a float because of `/ 2`.
@@ -109,6 +115,8 @@ Review notes:
 - Float comparison: use `pytest.approx` in tests; `0.1 + 0.2 + 0.3` is not exactly `0.6`.
 - `sorted()` for a copy, never `data.sort()`: the rules say the list is not changed.
 - Library edge cases: `quantiles` has no 0th or 100th cut point (a negative index like `cuts[-1]` silently gives the wrong one) and needs 2+ values; `statistics.median` of an odd count returns the item's own type.
+- Revisit 1: a function documented to return a float must return a float on every path: the middle element of a list of ints is an int, so wrap it with `float(...)`. The mean branch already gave a float, which hid the problem for even counts.
+- Revisit 1: `statistics.quantiles` has no 0th or 100th percentile and needs at least 2 values, so q = 0, q = 100 and a one-element list are handled before calling it.
 
 ## Key takeaway
 Every statistic is a few lines once you know the definition: sum and count for the mean, the middle of a sorted copy for the median, a dict of counts for the mode, squared distances from the mean for std, and interpolation between two sorted neighbours for percentiles. Read the return rule (value vs list, float vs int) as carefully as the maths. The `statistics` module does all of it in one line each, but check its edge cases (percentiles at 0 and 100, a single value, int vs float results) against your rules.
